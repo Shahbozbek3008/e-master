@@ -1,5 +1,7 @@
 {
-  "NSLocationWhenInUseUsageDescription": "Obyekt joyini tez belgilash va yaqin e’lonlarni ko‘rsatish uchun.",
-  "NSPhotoLibraryUsageDescription": "Rasm va videolarni e’lon yoki profilga qo‘shish uchun.",
-  "NSCameraUsageDescription": "E’lon va ishlaringiz rasmlarini olish uchun."
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Obyekt joyini tez belgilash va yaqin e’lonlarni ko‘rsatish uchun.",
+    "NSPhotoLibraryUsageDescription": "Rasm va videolarni e’lon yoki profilga qo‘shish uchun.",
+    "NSCameraUsageDescription": "E’lon va ishlaringiz rasmlarini olish uchun."
+  }
 }

@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { MapPinned, Megaphone, Images, type LucideIcon } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,15 +7,11 @@ import { useRequireAuth } from '@/entities/session';
 import { usePrefs } from '@/shared/store/prefs';
 import { radius, space, useColors } from '@/shared/theme';
 import { Button, Text } from '@/shared/ui';
+import { SlideArt, type SlideKey } from './slide-art';
 
-const MARK = 96;
-const SQUIRCLE = 0.225;
+const ART_MAX = 360;
 
-const SLIDES: { key: 'masters' | 'post' | 'jobs'; icon: LucideIcon }[] = [
-  { key: 'masters', icon: Images },
-  { key: 'post', icon: Megaphone },
-  { key: 'jobs', icon: MapPinned },
-];
+const SLIDES: { key: SlideKey }[] = [{ key: 'masters' }, { key: 'post' }, { key: 'jobs' }];
 
 export function Onboarding() {
   const t = useTranslations('app.onboarding');
@@ -56,8 +51,8 @@ export function Onboarding() {
         onMomentumScrollEnd={(event) => setIndex(Math.round(event.nativeEvent.contentOffset.x / width))}
         renderItem={({ item }) => (
           <View style={[styles.slide, { width }]}>
-            <View style={[styles.mark, { backgroundColor: colors.accentSoft }]}>
-              <item.icon size={44} color={colors.accentText} />
+            <View style={styles.art}>
+              <SlideArt name={item.key} width={Math.min(width - space[6] * 2, ART_MAX)} />
             </View>
             <View style={styles.copy}>
               <Text variant="largeTitle" accessibilityRole="header">
@@ -95,7 +90,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   top: { height: 48, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: space[2] },
   slide: { flex: 1, paddingHorizontal: space[6], justifyContent: 'center', gap: space[8] },
-  mark: { width: MARK, height: MARK, borderRadius: MARK * SQUIRCLE, alignItems: 'center', justifyContent: 'center' },
+  art: { alignItems: 'center' },
   copy: { gap: space[3] },
   footer: { paddingHorizontal: space[5], gap: space[2] },
   dots: { flexDirection: 'row', gap: space[1.5], justifyContent: 'center', marginBottom: space[4] },
