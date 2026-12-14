@@ -1,0 +1,5 @@
+{
+  "NSLocationWhenInUseUsageDescription": "Чтобы быстро отметить объект и показать заказы поблизости.",
+  "NSPhotoLibraryUsageDescription": "Чтобы добавлять фото и видео в заказ или профиль.",
+  "NSCameraUsageDescription": "Чтобы снимать фото для заказов и ваших работ."
+}

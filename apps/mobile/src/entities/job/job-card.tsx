@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { CategoryIcon } from '@/entities/category';
-import { districtLabel } from '@/entities/district';
+import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
 import { makeStyles, useColors } from '@/shared/theme';
 import { MediaImage, Tap, Text } from '@/shared/ui';
@@ -14,6 +14,7 @@ type JobCardProps = { job: JobSummary; now: number; onPress: (id: string) => voi
 
 export const JobCard = memo(function JobCard({ job, now, onPress, selected }: JobCardProps) {
   const t = useTranslations();
+  const districtLabel = useDistrictLabel();
   const ago = useRelativeTime();
   const colors = useColors();
   const styles = useStyles();

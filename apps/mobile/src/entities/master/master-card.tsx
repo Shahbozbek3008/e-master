@@ -3,7 +3,7 @@ import { MapPin, Play } from 'lucide-react-native';
 import { memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { districtLabel } from '@/entities/district';
+import { useDistrictLabel } from '@/entities/district';
 import { makeStyles, useColors } from '@/shared/theme';
 import { Avatar, Badge, Card, MediaImage, Text } from '@/shared/ui';
 import { MasterRating } from './master-rating';
@@ -41,6 +41,7 @@ function PriceRow({ service }: { service: Service }) {
 
 export const MasterCard = memo(function MasterCard({ master, onPress, action }: MasterCardProps) {
   const t = useTranslations();
+  const districtLabel = useDistrictLabel();
   const colors = useColors();
   const styles = useStyles();
   const cover = master.thumbs[0];

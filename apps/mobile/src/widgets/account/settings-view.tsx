@@ -1,4 +1,5 @@
 import { formatPhone } from '@e-master/api';
+import { LOCALE_LABELS, LOCALES, type Locale } from '@e-master/i18n';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Bell, CircleCheck, FileText, Globe, LogOut, MapPin, Moon, Send, Shield, Trash2, UserRound } from 'lucide-react-native';
@@ -24,15 +25,19 @@ export function SettingsView() {
   const requireAuth = useRequireAuth();
   const theme = usePrefs((state) => state.theme);
   const setTheme = usePrefs((state) => state.setTheme);
+  const locale = usePrefs((state) => state.locale);
+  const setLocale = usePrefs((state) => state.setLocale);
   const notifyNearby = usePrefs((state) => state.notifyNearby);
   const notifyStatus = usePrefs((state) => state.notifyStatus);
   const setNotify = usePrefs((state) => state.setNotify);
   const push = usePushPermission();
   const themeSheet = useSheet();
+  const languageSheet = useSheet();
   const scheme = useTheme().scheme;
   const system = useColorScheme() === 'light' ? 'light' : 'dark';
   const transition = useThemeTransition();
   const pendingTheme = useRef<ThemePreference | null>(null);
+  const pendingLanguage = useRef<Locale | null>(null);
   const master = user?.role === 'MASTER';
   const pushOn = push.status === 'granted';
 
@@ -43,6 +48,12 @@ export function SettingsView() {
     const nextScheme = next === 'system' ? system : next;
     if (nextScheme === scheme) setTheme(next);
     else transition(() => setTheme(next));
+  };
+
+  const applyPendingLanguage = () => {
+    const next = pendingLanguage.current;
+    pendingLanguage.current = null;
+    if (next && next !== locale) setLocale(next);
   };
 
   const togglePush = () => (pushOn ? void Linking.openSettings() : void push.request());
@@ -77,7 +88,7 @@ export function SettingsView() {
 
       <ListGroup title={t('app.settings.appearance')}>
         <ListRow icon={Moon} tint="purple" title={t('app.settings.theme')} value={t(`app.settings.themes.${theme}`)} onPress={() => themeSheet.current?.open()} />
-        <ListRow icon={Globe} tint="blue" title={t('app.settings.language')} value={t('app.settings.languageName')} />
+        <ListRow icon={Globe} tint="blue" title={t('app.settings.language')} value={LOCALE_LABELS[locale]} onPress={() => languageSheet.current?.open()} />
       </ListGroup>
 
       {user && (
@@ -128,6 +139,17 @@ export function SettingsView() {
           pendingTheme.current = next;
         }}
         onClose={applyPendingTheme}
+      />
+
+      <SelectSheet
+        ref={languageSheet}
+        title={t('app.settings.language')}
+        options={LOCALES.map((value) => ({ value, label: LOCALE_LABELS[value] }))}
+        value={locale}
+        onSelect={(next) => {
+          pendingLanguage.current = next;
+        }}
+        onClose={applyPendingLanguage}
       />
     </ScrollView>
   );

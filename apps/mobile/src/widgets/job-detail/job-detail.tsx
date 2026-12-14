@@ -4,7 +4,7 @@ import { Flag, Navigation, Pencil, Share2 } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Circle, Marker } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
-import { districtLabel } from '@/entities/district';
+import { useDistrictLabel } from '@/entities/district';
 import { JobStatusBadge } from '@/entities/job';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { ContactBar } from '@/features/contact';
@@ -36,6 +36,7 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 export function JobDetailView({ job }: { job: JobDetail }) {
   const t = useTranslations();
+  const districtLabel = useDistrictLabel();
   const colors = useColors();
   const now = useNow();
   const ago = useRelativeTime();

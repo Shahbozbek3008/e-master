@@ -1,2 +1,2 @@
-export { ALL_DISTRICTS, districtAt, districtLabel, isInsideRegion, REGION, regionCenter, regionLabel } from './region';
-export { useDistrictName, useDistrictOptions } from './use-district-options';
+export { ALL_DISTRICTS, districtAt, isInsideRegion, REGION, regionCenter } from './region';
+export { useDistrictLabel, useDistrictName, useDistrictOptions } from './use-district-options';

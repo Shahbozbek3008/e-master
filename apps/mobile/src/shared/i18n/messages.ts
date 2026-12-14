@@ -1,8 +1,6 @@
 import { MESSAGES, type Locale } from '@e-master/i18n';
-import { appMessages } from './app-messages';
+import { APP_MESSAGES, type AppMessages } from './app-messages';
 
-export const LOCALE: Locale = 'uz';
+export type Messages = (typeof MESSAGES)[Locale] & { app: AppMessages };
 
-export const messages = { ...MESSAGES[LOCALE], app: appMessages };
-
-export type Messages = typeof messages;
+export const messagesFor = (locale: Locale) => ({ ...MESSAGES[locale], app: APP_MESSAGES[locale] }) as Messages;

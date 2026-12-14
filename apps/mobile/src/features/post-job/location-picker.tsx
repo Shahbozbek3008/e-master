@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Marker } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
-import { districtAt, districtLabel, isInsideRegion, regionCenter } from '@/entities/district';
+import { districtAt, useDistrictLabel, isInsideRegion, regionCenter } from '@/entities/district';
 import { useLocate } from '@/features/location';
 import { haptics } from '@/shared/lib/haptics';
 import { size, useColors } from '@/shared/theme';
@@ -18,6 +18,7 @@ type LocationPickerProps = { value: GeoPoint | null; onChange: (point: GeoPoint)
 
 export function LocationPicker({ value, onChange, error }: LocationPickerProps) {
   const t = useTranslations();
+  const districtLabel = useDistrictLabel();
   const colors = useColors();
   const map = useRef<MapHandle>(null);
   const { locate, busy } = useLocate();

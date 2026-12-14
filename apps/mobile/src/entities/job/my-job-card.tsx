@@ -2,7 +2,7 @@ import type { MyJob } from '@e-master/api';
 import { MoreHorizontal } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { districtLabel } from '@/entities/district';
+import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
 import { makeStyles, useColors } from '@/shared/theme';
 import { Card, IconButton, Text } from '@/shared/ui';
@@ -14,6 +14,7 @@ type MyJobCardProps = { job: MyJob; now: number; onPress: (job: MyJob) => void; 
 
 export function MyJobCard({ job, now, onPress, onActions }: MyJobCardProps) {
   const t = useTranslations();
+  const districtLabel = useDistrictLabel();
   const ago = useRelativeTime();
   const colors = useColors();
   const styles = useStyles();

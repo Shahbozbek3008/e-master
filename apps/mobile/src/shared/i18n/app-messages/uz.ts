@@ -1,4 +1,4 @@
-export const appMessages = {
+export const uz = {
   tabs: {
     masters: 'Ustalar',
     jobs: 'E’lonlar',
@@ -173,7 +173,6 @@ export const appMessages = {
     appearance: 'Ko‘rinish',
     theme: 'Mavzu',
     language: 'Til',
-    languageName: 'O‘zbekcha',
     notifyNearby: 'Tumanimdagi yangi e’lonlar',
     notifyJobStatus: 'E’lon holati',
     notifyProfileStatus: 'Profil holati',
@@ -187,9 +186,7 @@ export const appMessages = {
     support: 'Telegram orqali yozish',
     terms: 'Foydalanish shartlari',
     privacy: 'Maxfiylik siyosati',
-    agreementLead: 'Davom etib,',
-    agreementAnd: 'va',
-    agreementTail: 'ga rozilik bildirasiz.',
+    agreement: 'Davom etib, <terms>Foydalanish shartlari</terms> va <privacy>Maxfiylik siyosati</privacy>ga rozilik bildirasiz.',
     logout: 'Chiqish',
     logoutTitle: 'Akkauntdan chiqasizmi?',
     logoutText: 'E’lonlaringiz va profilingiz saqlanib qoladi.',
@@ -205,5 +202,3 @@ export const appMessages = {
     done: 'Tayyor',
   },
 } as const;
-
-export type AppMessages = typeof appMessages;

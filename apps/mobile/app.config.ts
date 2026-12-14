@@ -48,6 +48,7 @@ const config: ExpoConfig = {
       },
     ],
   },
+  locales: { uz: './locales/uz.json', ru: './locales/ru.json', en: './locales/en.json' },
   plugins: [
     './plugins/with-short-cxx-path',
     'expo-router',

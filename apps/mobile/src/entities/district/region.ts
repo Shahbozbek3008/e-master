@@ -1,5 +1,5 @@
 import { ALL_DISTRICTS, DEFAULT_REGION, districtName, districtsOf, getRegion, nearestDistrict, regionName, type GeoPoint } from '@e-master/api';
-import { LOCALE } from '@/shared/i18n';
+import type { Locale } from '@e-master/i18n';
 
 export const REGION = DEFAULT_REGION;
 
@@ -7,9 +7,9 @@ export { ALL_DISTRICTS };
 
 export const regionCenter = () => getRegion(REGION).center;
 
-export const districtLabel = (slug: string) => districtName(slug, LOCALE);
+export const districtLabel = (slug: string, locale: Locale) => districtName(slug, locale);
 
-export const regionLabel = (variant: 'full' | 'short' = 'short') => regionName(REGION, LOCALE, variant);
+export const regionLabel = (locale: Locale, variant: 'full' | 'short' = 'short') => regionName(REGION, locale, variant);
 
 export const regionDistricts = () => districtsOf(REGION);
 

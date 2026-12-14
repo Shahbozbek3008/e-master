@@ -1,6 +1,6 @@
 import { weekdayRuns, WEEKDAYS, type MasterDetail } from '@e-master/api';
 import { useTranslations } from 'use-intl';
-import { districtLabel } from '@/entities/district';
+import { useDistrictLabel } from '@/entities/district';
 import { usePrice } from '@/shared/i18n';
 
 const MONTH = 30 * 86_400_000;
@@ -9,6 +9,7 @@ export type Highlight = { key: string; title: string; text: string };
 
 export function useMasterTerms(master: MasterDetail, now: number) {
   const t = useTranslations();
+  const districtLabel = useDistrictLabel();
   const price = usePrice();
 
   const highlights: Highlight[] = [
