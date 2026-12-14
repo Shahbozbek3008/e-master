@@ -1,6 +1,7 @@
 import { formatRating, type Rating } from '@e-master/api';
 import { StyleSheet, View } from 'react-native';
 import { useLocale, useTranslations } from 'use-intl';
+import { space } from '@/shared/theme';
 import { RatingStars, Text } from '@/shared/ui';
 
 export function MasterRating({ rating }: { rating: Rating | null }) {
@@ -34,6 +35,6 @@ export function MasterRating({ rating }: { rating: Rating | null }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space[1.5] },
   shrink: { flexShrink: 1 },
 });

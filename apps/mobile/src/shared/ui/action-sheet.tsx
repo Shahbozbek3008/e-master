@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActionSheetIOS, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { isIOS, useColors, useTheme } from '@/shared/theme';
+import { isIOS, radius, space, useColors, useTheme } from '@/shared/theme';
 import { Sheet, type SheetHandle } from './sheet';
 import { Tap } from './tap';
 import { Text } from './text';
@@ -90,6 +90,6 @@ function ActionRow({ option, onPress }: { option: ActionOption; onPress: () => v
 }
 
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: 8 },
-  row: { minHeight: 52, paddingHorizontal: 12, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 16, overflow: 'hidden' },
+  list: { paddingHorizontal: space[2] },
+  row: { minHeight: 52, paddingHorizontal: space[3], borderRadius: radius.xl, flexDirection: 'row', alignItems: 'center', gap: space[4], overflow: 'hidden' },
 });

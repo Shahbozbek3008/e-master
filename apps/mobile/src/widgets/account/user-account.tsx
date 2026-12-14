@@ -8,7 +8,7 @@ import { useTranslations } from 'use-intl';
 import { MyJobCard, useMyJobs } from '@/entities/job';
 import { useJobActions } from '@/features/manage-job';
 import { useNow } from '@/shared/lib/use-now';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Button, EmptyState, ErrorState, Skeleton, SkeletonList, Text } from '@/shared/ui';
 
 const SEPARATOR = 12;
@@ -32,7 +32,7 @@ export function UserAccount() {
       ListHeaderComponent={items.length > 0 ? <Button label={t('profile.newJob')} icon={<Plus size={18} color={colors.onAccent} />} block onPress={newJob} style={styles.cta} /> : null}
       ListEmptyComponent={
         jobs.isPending ? (
-          <SkeletonList count={3} render={() => <Skeleton height={120} radius={14} style={{ marginBottom: SEPARATOR }} />} />
+          <SkeletonList count={3} render={() => <Skeleton height={120} radius={radius.xxl} style={{ marginBottom: SEPARATOR }} />} />
         ) : jobs.isError ? (
           <ErrorState onRetry={() => void jobs.refetch()} />
         ) : (
@@ -56,7 +56,7 @@ export function UserAccount() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16 },
-  cta: { marginBottom: 16 },
-  note: { marginTop: 20 },
+  content: { padding: space[4] },
+  cta: { marginBottom: space[4] },
+  note: { marginTop: space[5] },
 });

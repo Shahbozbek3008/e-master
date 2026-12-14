@@ -17,7 +17,7 @@ import { useSession } from '@/entities/session';
 import { bindQueryLifecycle, queryClient, queryPersister } from '@/shared/api';
 import { AppIntlProvider } from '@/shared/i18n';
 import { ThemeProvider, ThemeTransition, useTheme } from '@/shared/theme';
-import { ActionSheetProvider, OfflineBanner, ToastHost, useStackOptions } from '@/shared/ui';
+import { ActionSheetProvider, IconProvider, OfflineBanner, ToastHost, useStackOptions } from '@/shared/ui';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -84,13 +84,15 @@ export default function RootLayout() {
         <PersistQueryClientProvider client={queryClient} persistOptions={{ persister: queryPersister, maxAge: PERSIST_MAX_AGE }}>
           <AppIntlProvider>
             <ThemeProvider>
-              <NavigationTheme>
-                <BottomSheetModalProvider>
-                  <ActionSheetProvider>
-                    <RootStack />
-                  </ActionSheetProvider>
-                </BottomSheetModalProvider>
-              </NavigationTheme>
+              <IconProvider>
+                <NavigationTheme>
+                  <BottomSheetModalProvider>
+                    <ActionSheetProvider>
+                      <RootStack />
+                    </ActionSheetProvider>
+                  </BottomSheetModalProvider>
+                </NavigationTheme>
+              </IconProvider>
             </ThemeProvider>
           </AppIntlProvider>
         </PersistQueryClientProvider>

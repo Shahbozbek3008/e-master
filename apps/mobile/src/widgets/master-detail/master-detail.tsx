@@ -10,7 +10,7 @@ import { useShare } from '@/features/share';
 import { usePrice } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Avatar, Badge, BOTTOM_BAR_HEIGHT, Button, Chip, IconButton, MediaPager, Section, Text, useSheet } from '@/shared/ui';
 import { useMasterTerms } from './use-master-terms';
 
@@ -161,18 +161,18 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  body: { padding: 16, gap: 24 },
-  identity: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  identityText: { flex: 1, gap: 2 },
-  badges: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: -12 },
-  verified: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  highlights: { borderRadius: 14, borderWidth: 1, overflow: 'hidden' },
-  highlight: { paddingHorizontal: 14, paddingVertical: 12, gap: 2 },
-  service: { flexDirection: 'row', alignItems: 'baseline', gap: 12, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
+  body: { padding: space[4], gap: space[6] },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: space[3.5] },
+  identityText: { flex: 1, gap: space[0.5] },
+  badges: { flexDirection: 'row', alignItems: 'center', gap: space[3], flexWrap: 'wrap', marginTop: -space[3] },
+  verified: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
+  highlights: { borderRadius: radius.xxl, borderWidth: 1, overflow: 'hidden' },
+  highlight: { paddingHorizontal: space[3.5], paddingVertical: space[3], gap: space[0.5] },
+  service: { flexDirection: 'row', alignItems: 'baseline', gap: space[3], paddingVertical: space[2.5], borderBottomWidth: StyleSheet.hairlineWidth },
   serviceTitle: { flex: 1 },
-  overview: { flexDirection: 'row', gap: 10 },
+  overview: { flexDirection: 'row', gap: space[2.5] },
   overviewIcon: { marginTop: 3 },
   overviewText: { flex: 1 },
-  report: { alignSelf: 'flex-start', marginLeft: -12 },
+  report: { alignSelf: 'flex-start', marginLeft: -space[3] },
 });

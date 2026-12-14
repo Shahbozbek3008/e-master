@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import { useColors } from '@/shared/theme';
+import { space, useColors } from '@/shared/theme';
 
 const SHIMMER_MS = 1400;
 
@@ -21,4 +21,4 @@ export function SkeletonList({ count = 4, render }: { count?: number; render: (i
   return <View style={styles.list}>{Array.from({ length: count }, (_, index) => <View key={index}>{render(index)}</View>)}</View>;
 }
 
-const styles = StyleSheet.create({ list: { gap: 10 } });
+const styles = StyleSheet.create({ list: { gap: space[2.5] } });

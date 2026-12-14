@@ -9,7 +9,7 @@ export function NotificationsButton() {
   const colors = useColors();
   return (
     <IconButton label={t('open')} onPress={() => router.push('/notifications')}>
-      <Bell size={22} color={colors.fg} strokeWidth={1.7} />
+      <Bell size={22} color={colors.fg} />
     </IconButton>
   );
 }

@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { api, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
-import { useColors } from '@/shared/theme';
+import { icon, radius, space, useColors } from '@/shared/theme';
 import { Button, Sheet, Tap, Text, TextField, toast, type SheetHandle } from '@/shared/ui';
 
 type ReportSheetProps = { ref: RefObject<SheetHandle | null>; target: { type: ReportTarget; id: string; name: string } };
@@ -54,7 +54,7 @@ export function ReportSheet({ ref, target }: ReportSheetProps) {
               <Text variant="bodyLarge" style={styles.label}>
                 {t(`reportReasons.${item}`)}
               </Text>
-              {selected && <Check size={20} color={colors.accentText} strokeWidth={2.5} />}
+              {selected && <Check size={20} color={colors.accentText} strokeWidth={icon.stroke.strong} />}
             </Tap>
           );
         })}
@@ -68,8 +68,8 @@ export function ReportSheet({ ref, target }: ReportSheetProps) {
 }
 
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: 8 },
-  row: { minHeight: 52, paddingHorizontal: 12, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 12, overflow: 'hidden' },
+  list: { paddingHorizontal: space[2] },
+  row: { minHeight: 52, paddingHorizontal: space[3], borderRadius: radius.xl, flexDirection: 'row', alignItems: 'center', gap: space[3], overflow: 'hidden' },
   label: { flex: 1 },
-  footer: { paddingHorizontal: 16, paddingTop: 8, gap: 12 },
+  footer: { paddingHorizontal: space[4], paddingTop: space[2], gap: space[3] },
 });

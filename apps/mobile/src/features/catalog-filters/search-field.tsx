@@ -2,7 +2,7 @@ import { Search, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { MAX_FONT_SCALE, textStyle, useColors } from '@/shared/theme';
+import { MAX_FONT_SCALE, radius, space, textStyle, useColors } from '@/shared/theme';
 import { Tap } from '@/shared/ui';
 
 const DEBOUNCE = 300;
@@ -45,6 +45,6 @@ export function SearchField({ value, onChange }: { value: string; onChange: (val
 }
 
 const styles = StyleSheet.create({
-  box: { height: 38, borderRadius: 11, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  box: { height: 38, borderRadius: radius.lg, paddingHorizontal: space[2.5], flexDirection: 'row', alignItems: 'center', gap: space[2.5] },
   input: { flex: 1, padding: 0, includeFontPadding: false },
 });

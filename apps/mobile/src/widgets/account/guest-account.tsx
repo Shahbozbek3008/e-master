@@ -2,7 +2,7 @@ import { FilePlus2, MapPin, Phone, type LucideIcon } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRequireAuth } from '@/entities/session';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Button, Text } from '@/shared/ui';
 
 const UNLOCKS: { key: 'phone' | 'post' | 'address'; icon: LucideIcon }[] = [
@@ -41,9 +41,9 @@ export function GuestAccount() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 20, gap: 28 },
-  head: { gap: 8 },
-  list: { gap: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  icon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  content: { padding: space[5], gap: space[7] },
+  head: { gap: space[2] },
+  list: { gap: space[3.5] },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  icon: { width: 36, height: 36, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
 });

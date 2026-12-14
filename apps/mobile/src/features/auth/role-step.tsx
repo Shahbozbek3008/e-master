@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { api, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
-import { makeStyles, useColors } from '@/shared/theme';
+import { makeStyles, radius, space, useColors } from '@/shared/theme';
 import { Button, Tap, Text, toast } from '@/shared/ui';
 import { AuthStep } from './auth-step';
 import { useAuthFlow } from './flow-store';
@@ -79,13 +79,13 @@ export function RoleStep() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  list: { gap: 12 },
-  option: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 14, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, overflow: 'hidden' as const },
+  list: { gap: space[3] },
+  option: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space[3.5], padding: space[4], borderRadius: radius.xxl, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, overflow: 'hidden' as const },
   selected: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
-  icon: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.s3, alignItems: 'center' as const, justifyContent: 'center' as const },
+  icon: { width: 44, height: 44, borderRadius: radius.xl, backgroundColor: colors.s3, alignItems: 'center' as const, justifyContent: 'center' as const },
   iconSelected: { backgroundColor: colors.accent },
-  copy: { flex: 1, gap: 2 },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.line2, alignItems: 'center' as const, justifyContent: 'center' as const },
+  copy: { flex: 1, gap: space[0.5] },
+  radio: { width: 22, height: 22, borderRadius: radius.pill, borderWidth: 2, borderColor: colors.line2, alignItems: 'center' as const, justifyContent: 'center' as const },
   radioOn: { borderColor: colors.accent },
-  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.accent },
+  radioDot: { width: 10, height: 10, borderRadius: radius.pill, backgroundColor: colors.accent },
 }));

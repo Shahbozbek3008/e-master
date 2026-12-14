@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { haptics } from '@/shared/lib/haptics';
-import { textStyle, useColors } from '@/shared/theme';
+import { icon, radius, space, textStyle, useColors } from '@/shared/theme';
 import { Sheet, type SheetHandle } from './sheet';
 import { Tap } from './tap';
 import { Text } from './text';
@@ -36,7 +36,7 @@ export function SelectSheet<T extends string>({ ref, title, options, value, onSe
   };
   const search = searchable && (
     <View style={[styles.search, { backgroundColor: colors.s2, borderColor: colors.line2 }]}>
-      <Search size={17} color={colors.fg3} strokeWidth={1.8} />
+      <Search size={17} color={colors.fg3} />
       <BottomSheetTextInput
         value={query}
         onChangeText={setQuery}
@@ -85,7 +85,7 @@ export function SelectSheet<T extends string>({ ref, title, options, value, onSe
                 <Text variant="bodyLarge" weight={selected ? 'semibold' : 'regular'} style={[styles.label, { color: tint }]} numberOfLines={1}>
                   {option.label}
                 </Text>
-                {selected && <Check size={18} color={colors.accentText} strokeWidth={2.6} />}
+                {selected && <Check size={18} color={colors.accentText} strokeWidth={icon.stroke.strong} />}
               </Tap>
             </View>
           );
@@ -96,11 +96,11 @@ export function SelectSheet<T extends string>({ ref, title, options, value, onSe
 }
 
 const styles = StyleSheet.create({
-  search: { marginHorizontal: 16, marginBottom: 8, height: 44, borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  search: { marginHorizontal: space[4], marginBottom: space[2], height: 44, borderRadius: radius.xl, borderWidth: 1, paddingHorizontal: space[3], flexDirection: 'row', alignItems: 'center', gap: space[2] },
   searchInput: { flex: 1, padding: 0 },
-  list: { paddingHorizontal: 8 },
-  empty: { paddingVertical: 24 },
-  group: { paddingHorizontal: 12, paddingTop: 14, paddingBottom: 4 },
-  row: { minHeight: 52, paddingHorizontal: 12, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 14, overflow: 'hidden' },
+  list: { paddingHorizontal: space[2] },
+  empty: { paddingVertical: space[6] },
+  group: { paddingHorizontal: space[3], paddingTop: space[3.5], paddingBottom: space[1] },
+  row: { minHeight: 52, paddingHorizontal: space[3], borderRadius: radius.xl, flexDirection: 'row', alignItems: 'center', gap: space[3.5], overflow: 'hidden' },
   label: { flex: 1 },
 });

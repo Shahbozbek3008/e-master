@@ -4,6 +4,7 @@ import { useTranslations } from 'use-intl';
 import { ALL, useCategoryOptions, type CategoryValue } from '@/entities/category';
 import { ALL_DISTRICTS, useDistrictName, useDistrictOptions } from '@/entities/district';
 import { haptics } from '@/shared/lib/haptics';
+import { space } from '@/shared/theme';
 import { PickerField, SelectSheet, useSheet } from '@/shared/ui';
 
 type FilterBarProps = {
@@ -43,5 +44,5 @@ export function FilterBar({ category, district, onChange, trailing }: FilterBarP
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  row: { flexDirection: 'row', gap: space[2], alignItems: 'center' },
 });

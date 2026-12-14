@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { makeStyles } from '@/shared/theme';
+import { focusRing, makeStyles, radius, space } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
 type CodeInputProps = { length: number; value: string; onChange: (value: string) => void; error?: boolean; label: string; disabled?: boolean };
@@ -44,8 +44,8 @@ export function CodeInput({ length, value, onChange, error, label, disabled }: C
 }
 
 const useStyles = makeStyles((colors) => ({
-  row: { flexDirection: 'row' as const, gap: 8 },
-  cell: { flex: 1, aspectRatio: 0.86, maxWidth: 56, borderRadius: 12, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, alignItems: 'center' as const, justifyContent: 'center' as const },
-  active: { borderColor: colors.accent, boxShadow: `0 0 0 3px ${colors.accentSoft}` },
+  row: { flexDirection: 'row' as const, gap: space[2] },
+  cell: { flex: 1, aspectRatio: 0.86, maxWidth: 56, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, alignItems: 'center' as const, justifyContent: 'center' as const },
+  active: { borderColor: colors.accent, boxShadow: focusRing(colors.accentSoft) },
   error: { borderColor: colors.bad },
 }));

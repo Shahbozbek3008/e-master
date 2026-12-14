@@ -2,21 +2,35 @@ import { Platform } from 'react-native';
 
 export const isIOS = Platform.OS === 'ios';
 
-export const space = { 1: 4, 1.5: 6, 2: 8, 2.5: 10, 3: 12, 4: 16, 5: 20, 6: 24, 7: 28, 8: 32 } as const;
+export const space = { 0.5: 2, 1: 4, 1.5: 6, 2: 8, 2.5: 10, 3: 12, 3.5: 14, 4: 16, 5: 20, 6: 24, 7: 28, 8: 32, 10: 40, 12: 48 } as const;
+
+export const radius = { xs: 4, sm: 6, md: 8, lg: 10, xl: 12, xxl: 14, sheet: 20, pill: 999 } as const;
 
 export const size = {
   touch: isIOS ? 44 : 48,
-  button: { height: isIOS ? 50 : 48, radius: isIOS ? 14 : 999 },
-  buttonSmall: { height: 36, radius: isIOS ? 10 : 999 },
-  input: { height: isIOS ? 46 : 52, radius: 12 },
-  card: { radius: isIOS ? 14 : 16 },
-  sheet: { radius: isIOS ? 14 : 28 },
-  control: { height: 46, radius: 12 },
-  screenPadding: 16,
-  icon: isIOS ? 22 : 24,
-  tabIcon: isIOS ? 25 : 24,
+  button: { height: 50, radius: radius.xxl },
+  buttonSmall: { height: 36, radius: radius.lg },
+  input: { height: 48, radius: radius.xl },
+  card: { radius: radius.xxl },
+  sheet: { radius: radius.sheet },
+  control: { height: 46, radius: radius.xl },
+  row: 48,
+  screenPadding: space[4],
   hairline: 1,
 } as const;
+
+export const icon = {
+  size: { xs: 14, sm: 16, md: 18, lg: 20, xl: 22, tab: 24 },
+  stroke: { regular: 1.6, strong: 2.2 },
+} as const;
+
+export const elevation = {
+  raised: '0 1px 3px rgba(0,0,0,0.2)',
+  knob: '0 1px 3px rgba(0,0,0,0.25)',
+  floating: '0 10px 30px rgba(0,0,0,0.3)',
+} as const;
+
+export const focusRing = (color: string) => `0 0 0 3px ${color}`;
 
 export const motion = {
   fast: 150,

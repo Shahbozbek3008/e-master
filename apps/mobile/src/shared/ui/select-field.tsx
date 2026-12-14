@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { size, useColors } from '@/shared/theme';
+import { size, space, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -36,7 +36,7 @@ export function SelectField({ label, value, placeholder, icon, error, onPress }:
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 6 },
-  box: { height: size.input.height, borderWidth: 1, borderRadius: size.input.radius, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 10, overflow: 'hidden' },
+  wrap: { gap: space[1.5] },
+  box: { height: size.input.height, borderWidth: 1, borderRadius: size.input.radius, paddingHorizontal: space[3.5], flexDirection: 'row', alignItems: 'center', gap: space[2.5], overflow: 'hidden' },
   value: { flex: 1 },
 });

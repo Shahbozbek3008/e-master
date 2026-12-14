@@ -1,7 +1,7 @@
 import { MOD_STATUS_TONE, type MyMasterProfile } from '@e-master/api';
 import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { makeStyles, toneColors, useColors } from '@/shared/theme';
+import { makeStyles, radius, space, toneColors, useColors } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
 export function StatusCard({ profile }: { profile: MyMasterProfile | null }) {
@@ -39,7 +39,7 @@ export function StatusCard({ profile }: { profile: MyMasterProfile | null }) {
 }
 
 const useStyles = makeStyles(() => ({
-  card: { flexDirection: 'row' as const, gap: 12, padding: 14, borderRadius: 14 },
-  dot: { width: 8, height: 8, borderRadius: 4, marginTop: 7 },
-  copy: { flex: 1, gap: 2 },
+  card: { flexDirection: 'row' as const, gap: space[3], padding: space[3.5], borderRadius: radius.xxl },
+  dot: { width: 8, height: 8, borderRadius: radius.pill, marginTop: space[1.5] },
+  copy: { flex: 1, gap: space[0.5] },
 }));

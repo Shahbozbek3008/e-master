@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { size, useColors } from '@/shared/theme';
+import { size, space, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -19,20 +19,19 @@ export function PickerField({ caption, value, active, onPress }: PickerFieldProp
       ]}
     >
       <View style={styles.text}>
-        <Text variant="caption" tone="fg3" style={styles.caption} numberOfLines={1}>
+        <Text variant="micro" weight="regular" tone="fg3" numberOfLines={1}>
           {caption}
         </Text>
         <Text variant="callout" weight="semibold" tone={active ? 'accent' : 'fg'} numberOfLines={1}>
           {value}
         </Text>
       </View>
-      <ChevronDown size={16} color={colors.fg3} strokeWidth={1.8} />
+      <ChevronDown size={16} color={colors.fg3} />
     </Tap>
   );
 }
 
 const styles = StyleSheet.create({
-  field: { flex: 1, minWidth: 0, height: size.control.height, borderRadius: size.control.radius, borderWidth: 1, paddingLeft: 12, paddingRight: 10, flexDirection: 'row', alignItems: 'center', gap: 6, overflow: 'hidden' },
+  field: { flex: 1, minWidth: 0, height: size.control.height, borderRadius: size.control.radius, borderWidth: 1, paddingLeft: space[3], paddingRight: space[2.5], flexDirection: 'row', alignItems: 'center', gap: space[1.5], overflow: 'hidden' },
   text: { flex: 1, minWidth: 0 },
-  caption: { fontSize: 11, lineHeight: 14 },
 });

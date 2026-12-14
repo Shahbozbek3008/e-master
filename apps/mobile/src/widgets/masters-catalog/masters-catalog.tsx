@@ -9,7 +9,7 @@ import { useDistrictName } from '@/entities/district';
 import { CallMasterButton } from '@/features/contact';
 import { FilterBar, isFiltered, SearchField, toMastersQuery, useDebounced, useFilters } from '@/features/catalog-filters';
 import { NotificationsButton } from '@/features/notifications';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { EmptyState, ErrorState, SearchHeader, Skeleton, SkeletonList, Text, useSearchHeader } from '@/shared/ui';
 
 const SEPARATOR = 12;
@@ -18,7 +18,7 @@ function CardSkeleton() {
   return (
     <View style={styles.skeleton}>
       <View style={styles.skeletonHead}>
-        <Skeleton width={68} height={68} radius={10} />
+        <Skeleton width={68} height={68} radius={radius.lg} />
         <View style={styles.skeletonLines}>
           <Skeleton height={16} width="60%" />
           <Skeleton height={12} width="45%" />
@@ -102,9 +102,9 @@ export function MastersCatalog() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { paddingHorizontal: 16, paddingBottom: 24 },
-  header: { gap: 10, paddingTop: 2, paddingBottom: 14 },
-  skeleton: { gap: 12, marginBottom: 20 },
-  skeletonHead: { flexDirection: 'row', gap: 12 },
-  skeletonLines: { flex: 1, gap: 8, paddingTop: 2 },
+  content: { paddingHorizontal: space[4], paddingBottom: space[6] },
+  header: { gap: space[2.5], paddingTop: space[0.5], paddingBottom: space[3.5] },
+  skeleton: { gap: space[3], marginBottom: space[5] },
+  skeletonHead: { flexDirection: 'row', gap: space[3] },
+  skeletonLines: { flex: 1, gap: space[2], paddingTop: space[0.5] },
 });

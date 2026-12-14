@@ -4,7 +4,7 @@ import { memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useDistrictLabel } from '@/entities/district';
-import { makeStyles, useColors } from '@/shared/theme';
+import { makeStyles, media, radius, space, useColors } from '@/shared/theme';
 import { Avatar, Badge, Card, MediaImage, Text } from '@/shared/ui';
 import { MasterRating } from './master-rating';
 
@@ -57,7 +57,7 @@ export const MasterCard = memo(function MasterCard({ master, onPress, action }: 
           {cover ? (
             <>
               <MediaImage source={{ uri: cover.posterUrl ?? cover.url }} style={StyleSheet.absoluteFill} />
-              {cover.kind === 'VIDEO' && <Play size={18} color="#FFFFFF" fill="#FFFFFF" />}
+              {cover.kind === 'VIDEO' && <Play size={18} color={media.fg} fill={media.fg} />}
             </>
           ) : (
             <Avatar name={master.name} seed={master.id} size={THUMB} radius={0} />
@@ -76,7 +76,7 @@ export const MasterCard = memo(function MasterCard({ master, onPress, action }: 
             {category}
           </Text>
           <View style={styles.areas}>
-            <MapPin size={12} color={colors.fg3} strokeWidth={1.8} />
+            <MapPin size={12} color={colors.fg3} />
             <Text variant="caption" tone="fg3" numberOfLines={1} style={styles.shrink}>
               {master.districts.map(districtLabel).join(', ')}
             </Text>
@@ -98,24 +98,24 @@ export const MasterCard = memo(function MasterCard({ master, onPress, action }: 
 });
 
 const useStyles = makeStyles((colors) => ({
-  header: { flexDirection: 'row' as const, alignItems: 'flex-start' as const, gap: 12 },
+  header: { flexDirection: 'row' as const, alignItems: 'flex-start' as const, gap: space[3] },
   thumb: {
     width: THUMB,
     height: THUMB,
-    borderRadius: 10,
+    borderRadius: radius.lg,
     borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden' as const,
     backgroundColor: colors.s3,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
   },
-  identity: { flex: 1, minWidth: 0, paddingTop: 2 },
-  rating: { marginVertical: 2 },
-  areas: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 4, marginTop: 4 },
+  identity: { flex: 1, minWidth: 0, paddingTop: space[0.5] },
+  rating: { marginVertical: space[0.5] },
+  areas: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space[1], marginTop: space[1] },
   shrink: { flexShrink: 1 },
-  badges: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: 6, marginTop: 10, marginBottom: 12 },
-  prices: { gap: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.line },
-  priceRow: { flexDirection: 'row' as const, alignItems: 'baseline' as const, gap: 8 },
+  badges: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: space[1.5], marginTop: space[2.5], marginBottom: space[3] },
+  prices: { gap: space[1.5], paddingTop: space[2.5], borderTopWidth: 1, borderTopColor: colors.line },
+  priceRow: { flexDirection: 'row' as const, alignItems: 'baseline' as const, gap: space[2] },
   serviceTitle: { flexShrink: 1 },
   leader: { flex: 1, minWidth: 16, overflow: 'hidden' as const },
   dots: { letterSpacing: 1, opacity: 0.6 },

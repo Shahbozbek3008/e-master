@@ -13,7 +13,7 @@ import { env } from '@/shared/config/env';
 import { links } from '@/shared/config/links';
 import { confirm } from '@/shared/lib/confirm';
 import { usePrefs, type ThemePreference } from '@/shared/store/prefs';
-import { useColors, useThemeTransition, type Point } from '@/shared/theme';
+import { type Point, space, useColors, useThemeTransition } from '@/shared/theme';
 import { ListGroup, ListRow, SelectSheet, Text, toast, useSheet } from '@/shared/ui';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
@@ -158,5 +158,5 @@ export function SettingsView() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingTop: 8, paddingBottom: 40 },
+  content: { paddingTop: space[2], paddingBottom: space[10] },
 });

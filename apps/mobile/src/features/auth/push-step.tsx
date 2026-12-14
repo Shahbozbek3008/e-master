@@ -4,7 +4,7 @@ import { useTranslations } from 'use-intl';
 import { useViewer } from '@/entities/session';
 import { usePushPermission } from '@/features/notifications';
 import { usePrefs } from '@/shared/store/prefs';
-import { makeStyles, useColors } from '@/shared/theme';
+import { icon, makeStyles, radius, space, useColors } from '@/shared/theme';
 import { Button, Text } from '@/shared/ui';
 import { AuthStep } from './auth-step';
 import { useFinishAuth } from './use-complete-sign-in';
@@ -38,7 +38,7 @@ export function PushStep() {
         {perks.map((perk) => (
           <View key={perk} style={styles.row}>
             <View style={styles.check}>
-              <Check size={16} color={colors.ok} strokeWidth={2.5} />
+              <Check size={16} color={colors.ok} strokeWidth={icon.stroke.strong} />
             </View>
             <Text variant="bodyLarge" style={styles.text}>
               {perk}
@@ -51,8 +51,8 @@ export function PushStep() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  list: { gap: 14 },
-  row: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 12 },
-  check: { width: 28, height: 28, borderRadius: 14, backgroundColor: colors.okSoft, alignItems: 'center' as const, justifyContent: 'center' as const },
+  list: { gap: space[3.5] },
+  row: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space[3] },
+  check: { width: 28, height: 28, borderRadius: radius.pill, backgroundColor: colors.okSoft, alignItems: 'center' as const, justifyContent: 'center' as const },
   text: { flex: 1 },
 }));

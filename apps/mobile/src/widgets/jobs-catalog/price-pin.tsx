@@ -2,7 +2,7 @@ import { shortBudget, type JobSummary } from '@e-master/api';
 import { memo, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Marker } from 'react-native-maps';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
 const REDRAW_MS = 300;
@@ -42,6 +42,6 @@ export const PricePin = memo(function PricePin({ job, selected, fallback, onPres
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center' },
-  pill: { maxWidth: 120, paddingHorizontal: 9, height: 26, borderRadius: 13, borderWidth: 1, justifyContent: 'center' },
+  pill: { maxWidth: 120, paddingHorizontal: space[2.5], height: 26, borderRadius: radius.pill, borderWidth: 1, justifyContent: 'center' },
   tip: { width: 0, height: 0, borderLeftWidth: 5, borderRightWidth: 5, borderTopWidth: 6, borderLeftColor: 'transparent', borderRightColor: 'transparent', marginTop: -1 },
 });

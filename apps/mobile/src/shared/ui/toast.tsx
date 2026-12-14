@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
-import { isIOS, motion, useColors } from '@/shared/theme';
+import { elevation, motion, radius, space, useColors } from '@/shared/theme';
 import { Text } from './text';
 
 type ToastState = { message: string | null; id: number; offset: number; show: (message: string) => void; hide: () => void; setOffset: (offset: number) => void };
@@ -38,7 +38,7 @@ export function ToastHost() {
   if (!message) return null;
   return (
     <View pointerEvents="none" style={[styles.host, { bottom: insets.bottom + 16 + offset }]}>
-      <Animated.View key={id} entering={FadeInDown.duration(motion.base)} exiting={FadeOutDown.duration(motion.fast)} accessibilityLiveRegion="polite" accessibilityRole="alert" style={[styles.toast, { backgroundColor: colors.fg, borderRadius: isIOS ? 14 : 8 }]}>
+      <Animated.View key={id} entering={FadeInDown.duration(motion.base)} exiting={FadeOutDown.duration(motion.fast)} accessibilityLiveRegion="polite" accessibilityRole="alert" style={[styles.toast, { backgroundColor: colors.fg, borderRadius: radius.xxl }]}>
         <Text variant="callout" weight="medium" tone="inverse">
           {message}
         </Text>
@@ -49,5 +49,5 @@ export function ToastHost() {
 
 const styles = StyleSheet.create({
   host: { position: 'absolute', left: 16, right: 16, alignItems: 'center', zIndex: 200 },
-  toast: { minHeight: 44, paddingHorizontal: 16, paddingVertical: 11, justifyContent: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.3)' },
+  toast: { minHeight: 44, paddingHorizontal: space[4], paddingVertical: space[3], justifyContent: 'center', boxShadow: elevation.floating },
 });

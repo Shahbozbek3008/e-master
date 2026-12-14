@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
-import { useColors } from '@/shared/theme';
+import { space, useColors } from '@/shared/theme';
 
 type ScreenProps = ScrollViewProps & {
   children: ReactNode;
@@ -28,4 +28,4 @@ export function Screen({ children, padded = true, bottomInset = 24, refreshing, 
   );
 }
 
-const styles = StyleSheet.create({ padded: { paddingHorizontal: 16, paddingTop: 8 } });
+const styles = StyleSheet.create({ padded: { paddingHorizontal: space[4], paddingTop: space[2] } });

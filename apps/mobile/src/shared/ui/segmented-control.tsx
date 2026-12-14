@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { haptics } from '@/shared/lib/haptics';
-import { useColors } from '@/shared/theme';
+import { elevation, radius, space, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -38,7 +38,7 @@ export function SegmentedControl<T extends string>({ segments, value, onChange, 
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', padding: 2, gap: 2, borderRadius: 9 },
-  segment: { flex: 1, height: 30, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
-  selected: { boxShadow: '0 1px 3px rgba(0,0,0,0.2)' },
+  track: { flexDirection: 'row', padding: space[0.5], gap: space[0.5], borderRadius: radius.lg },
+  segment: { flex: 1, height: 30, borderRadius: radius.lg - space[0.5], alignItems: 'center', justifyContent: 'center' },
+  selected: { boxShadow: elevation.raised },
 });

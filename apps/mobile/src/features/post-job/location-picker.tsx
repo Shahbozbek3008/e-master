@@ -7,7 +7,7 @@ import { useTranslations } from 'use-intl';
 import { districtAt, useDistrictLabel, isInsideRegion, regionCenter } from '@/entities/district';
 import { useLocate } from '@/features/location';
 import { haptics } from '@/shared/lib/haptics';
-import { size, useColors } from '@/shared/theme';
+import { radius, size, space, useColors } from '@/shared/theme';
 import { Map, regionAround, Tap, Text, toast, type MapHandle } from '@/shared/ui';
 
 const MAP_HEIGHT = 240;
@@ -79,9 +79,9 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 8 },
-  frame: { height: MAP_HEIGHT, borderRadius: 14, borderWidth: 1, overflow: 'hidden' },
-  locate: { position: 'absolute', right: 10, bottom: 10, width: size.touch, height: size.touch, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  status: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  wrap: { gap: space[2] },
+  frame: { height: MAP_HEIGHT, borderRadius: radius.xxl, borderWidth: 1, overflow: 'hidden' },
+  locate: { position: 'absolute', right: 10, bottom: 10, width: size.touch, height: size.touch, borderRadius: radius.xl, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  status: { flexDirection: 'row', alignItems: 'center', gap: space[1.5] },
   statusText: { flex: 1 },
 });

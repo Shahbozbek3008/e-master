@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
-import { makeStyles, useColors } from '@/shared/theme';
+import { makeStyles, space, useColors } from '@/shared/theme';
 import { Card, IconButton, Text } from '@/shared/ui';
 import { JobStatusBadge } from './status-badge';
 
@@ -50,5 +50,5 @@ export function MyJobCard({ job, now, onPress, onActions }: MyJobCardProps) {
 }
 
 const useStyles = makeStyles(() => ({
-  head: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const, marginTop: -6, marginBottom: 4 },
+  head: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const, marginTop: -space[1.5], marginBottom: space[1] },
 }));

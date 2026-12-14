@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { size, useColors, type Colors } from '@/shared/theme';
+import { type Colors, size, space, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -59,6 +59,6 @@ export function Button({ label, onPress, variant = 'primary', compact, icon, loa
 const styles = StyleSheet.create({
   base: { borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   block: { alignSelf: 'stretch' },
-  content: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  content: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   hidden: { opacity: 0 },
 });

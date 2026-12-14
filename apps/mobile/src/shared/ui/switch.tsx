@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { haptics } from '@/shared/lib/haptics';
-import { motion, useColors } from '@/shared/theme';
+import { elevation, media, motion, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 
 const WIDTH = 51;
@@ -47,6 +47,6 @@ export function Switch({ value, onChange, label, disabled }: SwitchProps) {
 
 const styles = StyleSheet.create({
   track: { width: WIDTH, height: HEIGHT, borderRadius: HEIGHT / 2, padding: PADDING },
-  knob: { width: KNOB, height: KNOB, borderRadius: KNOB / 2, backgroundColor: '#FFFFFF', boxShadow: '0 1px 3px rgba(0,0,0,0.25)' },
+  knob: { width: KNOB, height: KNOB, borderRadius: KNOB / 2, backgroundColor: media.fg, boxShadow: elevation.knob },
   disabled: { opacity: 0.4 },
 });

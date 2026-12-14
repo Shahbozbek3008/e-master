@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { space } from '@/shared/theme';
 import { Text } from './text';
 
 type SectionProps = { title: string; aside?: string; children: ReactNode; style?: StyleProp<ViewStyle> };
@@ -23,6 +24,6 @@ export function Section({ title, aside, children, style }: SectionProps) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
-  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 },
+  section: { gap: space[2] },
+  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space[3] },
 });

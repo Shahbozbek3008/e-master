@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { size } from '@/shared/theme';
+import { radius, size } from '@/shared/theme';
 import { Tap } from './tap';
 
 type IconButtonProps = {
@@ -24,5 +24,5 @@ export function IconButton({ label, onPress, children, badge, badgeColor, style,
 
 const styles = StyleSheet.create({
   base: { width: size.touch, height: size.touch, borderRadius: size.touch / 2, alignItems: 'center', justifyContent: 'center' },
-  badge: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: 4 },
+  badge: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: radius.pill },
 });

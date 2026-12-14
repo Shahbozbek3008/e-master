@@ -5,7 +5,7 @@ import { useTranslations } from 'use-intl';
 import { CategoryIcon } from '@/entities/category';
 import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
-import { makeStyles, useColors } from '@/shared/theme';
+import { makeStyles, media, radius, space, useColors } from '@/shared/theme';
 import { MediaImage, Tap, Text } from '@/shared/ui';
 
 const THUMB = 88;
@@ -30,7 +30,7 @@ export const JobCard = memo(function JobCard({ job, now, onPress, selected }: Jo
         )}
         {job.photoCount > 0 && (
           <View style={styles.count}>
-            <Text weight="medium" style={styles.countText} tabular>
+            <Text variant="micro" style={styles.countText} tabular>
               {t('common.photos', { count: job.photoCount })}
             </Text>
           </View>
@@ -65,17 +65,17 @@ export const JobCard = memo(function JobCard({ job, now, onPress, selected }: Jo
 });
 
 const useStyles = makeStyles((colors) => ({
-  card: { flexDirection: 'row' as const, gap: 12, padding: 10, borderRadius: 14, backgroundColor: colors.s1, borderWidth: 1, borderColor: colors.line },
+  card: { flexDirection: 'row' as const, gap: space[3], padding: space[2.5], borderRadius: radius.xxl, backgroundColor: colors.s1, borderWidth: 1, borderColor: colors.line },
   selected: { borderColor: colors.accent },
-  thumb: { width: THUMB, height: THUMB, borderRadius: 10, overflow: 'hidden' as const, backgroundColor: colors.s3, alignItems: 'center' as const, justifyContent: 'center' as const },
+  thumb: { width: THUMB, height: THUMB, borderRadius: radius.lg, overflow: 'hidden' as const, backgroundColor: colors.s3, alignItems: 'center' as const, justifyContent: 'center' as const },
   cover: { position: 'absolute' as const, top: 0, left: 0, right: 0, bottom: 0 },
-  count: { position: 'absolute' as const, left: 5, bottom: 5, height: 18, paddingHorizontal: 6, borderRadius: 5, justifyContent: 'center' as const, backgroundColor: 'rgba(0,0,0,0.6)' },
-  countText: { color: '#FFFFFF', fontSize: 10, lineHeight: 13 },
-  body: { flex: 1, gap: 3, paddingTop: 1 },
-  top: { flexDirection: 'row' as const, gap: 8 },
+  count: { position: 'absolute' as const, left: space[1], bottom: space[1], height: 20, paddingHorizontal: space[1.5], borderRadius: radius.xs, justifyContent: 'center' as const, backgroundColor: media.scrim },
+  countText: { color: media.fg },
+  body: { flex: 1, gap: space[1], paddingTop: 1 },
+  top: { flexDirection: 'row' as const, gap: space[2] },
   grow: { flex: 1 },
   title: { lineHeight: 20 },
-  meta: { flexDirection: 'row' as const, gap: 6, marginTop: 'auto' as const, alignItems: 'center' as const },
+  meta: { flexDirection: 'row' as const, gap: space[1.5], marginTop: 'auto' as const, alignItems: 'center' as const },
   district: { flexShrink: 1 },
   budget: { flexShrink: 0 },
 }));

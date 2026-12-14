@@ -11,7 +11,7 @@ import { useSession } from '@/entities/session';
 import { MediaGrid, useMediaUploads } from '@/features/media-upload';
 import { api, queryKeys, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
-import { useColors } from '@/shared/theme';
+import { space, useColors } from '@/shared/theme';
 import { BottomBar, Button, ChipGroup, Section, SelectField, SelectSheet, Text, TextField, toast, useSheet, type TextFieldProps } from '@/shared/ui';
 import { ABOUT_MAX, NAME_MAX, profileSchema, toProfileForm, toProfileInput, WORKS_MAX, type ProfileForm, type ProfileValues } from './schema';
 import { SkillsInput } from './skills-input';
@@ -242,8 +242,8 @@ export function ProfileEditor({ profile, header, bottomInset }: ProfileEditorPro
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { padding: 16, gap: 28 },
-  row: { flexDirection: 'row', gap: 12 },
+  content: { padding: space[4], gap: space[7] },
+  row: { flexDirection: 'row', gap: space[3] },
   cell: { flex: 1 },
   unsaved: { flex: 1 },
 });

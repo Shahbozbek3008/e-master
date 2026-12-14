@@ -11,7 +11,7 @@ export function RatingStars({ value, size = 12 }: { value: number; size?: number
     <View style={styles.row} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {Array.from({ length: STARS }, (_, index) => {
         const on = index < filled;
-        return <Star key={index} size={size} color={on ? colors.accent : colors.line2} fill={on ? colors.accent : 'transparent'} strokeWidth={1.6} />;
+        return <Star key={index} size={size} color={on ? colors.accent : colors.line2} fill={on ? colors.accent : 'transparent'} />;
       })}
     </View>
   );

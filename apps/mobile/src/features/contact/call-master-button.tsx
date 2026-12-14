@@ -44,7 +44,7 @@ export function CallMasterButton({ masterId, name }: { masterId: string; name: s
       onPress={() => requireAuth('reveal-phone', () => void reveal())}
       style={[styles.button, { backgroundColor: colors.accent }]}
     >
-      {busy ? <ActivityIndicator color={colors.onAccent} /> : <Phone size={18} color={colors.onAccent} strokeWidth={1.9} />}
+      {busy ? <ActivityIndicator color={colors.onAccent} /> : <Phone size={18} color={colors.onAccent} />}
     </Tap>
   );
 }

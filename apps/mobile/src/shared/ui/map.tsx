@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import MapView, { type Region } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
 import { env } from '@/shared/config/env';
-import { useColors, useTheme } from '@/shared/theme';
+import { space, useColors, useTheme } from '@/shared/theme';
 import { Text } from './text';
 
 const KM_PER_DEGREE = 111;
@@ -53,5 +53,5 @@ export function Map({ ref, ...props }: MapProps) {
 }
 
 const styles = StyleSheet.create({
-  fallback: { alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16 },
+  fallback: { alignItems: 'center', justifyContent: 'center', gap: space[2], padding: space[4] },
 });

@@ -1,3 +1,5 @@
+export const media = { scrim: 'rgba(0,0,0,0.6)', veil: 'rgba(0,0,0,0.45)', surface: '#000000', control: 'rgba(255,255,255,0.12)', fg: '#FFFFFF' };
+
 const shared = {
   onAccent: '#1A1206',
   scrim: 'rgba(0,0,0,0.55)',
@@ -5,6 +7,8 @@ const shared = {
   location: '#3B82F6',
   white: '#FFFFFF',
   black: '#000000',
+  media,
+  tile: { fg: '#FFFFFF', blue: '#3B82F6', green: '#34A853', gray: '#8E8E93', red: '#E5484D', purple: '#8B5CF6' },
 };
 
 export const dark = {

@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { space } from '@/shared/theme';
 import { Chip } from './chip';
 import { Text } from './text';
 
@@ -34,6 +35,6 @@ export function ChipGroup<T extends string>({ label, options, value, onChange, e
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 8 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  wrap: { gap: space[2] },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
 });

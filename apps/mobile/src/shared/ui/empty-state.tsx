@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { space } from '@/shared/theme';
 import { Button } from './button';
 import { Text } from './text';
 
@@ -21,6 +22,6 @@ export function EmptyState({ title, text, action }: EmptyStateProps) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingVertical: 48, paddingHorizontal: 24, alignItems: 'center', gap: 6 },
-  action: { marginTop: 10 },
+  wrap: { paddingVertical: space[12], paddingHorizontal: space[6], alignItems: 'center', gap: space[1.5] },
+  action: { marginTop: space[2.5] },
 });

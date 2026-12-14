@@ -9,7 +9,7 @@ import { JobCard } from '@/entities/job';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { useLocate } from '@/features/location';
 import { useNow } from '@/shared/lib/use-now';
-import { size, useColors } from '@/shared/theme';
+import { radius, size, space, useColors } from '@/shared/theme';
 import { Map, regionAround, Tap, Text, type MapHandle } from '@/shared/ui';
 import { PricePin } from './price-pin';
 
@@ -83,7 +83,7 @@ export function JobsMap({ jobs, onOpen, bottomInset }: JobsMapProps) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  notice: { position: 'absolute', top: 10, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
-  bottom: { position: 'absolute', left: 12, right: 12, gap: 10 },
-  locate: { alignSelf: 'flex-end', width: size.touch, height: size.touch, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  notice: { position: 'absolute', top: 10, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: space[1.5], paddingHorizontal: space[3], paddingVertical: space[2], borderRadius: radius.pill, borderWidth: 1 },
+  bottom: { position: 'absolute', left: 12, right: 12, gap: space[2.5] },
+  locate: { alignSelf: 'flex-end', width: size.touch, height: size.touch, borderRadius: radius.xl, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

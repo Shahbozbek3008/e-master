@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { useColors } from '@/shared/theme';
+import { icon, radius, space, useColors } from '@/shared/theme';
 import { haptics } from '@/shared/lib/haptics';
 import { Tap } from './tap';
 import { Text } from './text';
@@ -16,7 +16,7 @@ export function Chip({ label, selected, onPress, checkable, removeLabel }: ChipP
   const color = selected ? colors.accentText : colors.fg;
   const content = (
     <>
-      {checkable && selected && <Check size={13} strokeWidth={3} color={color} />}
+      {checkable && selected && <Check size={13} strokeWidth={icon.stroke.strong} color={color} />}
       <Text variant="footnote" weight="medium" style={{ color }}>
         {label}
       </Text>
@@ -41,6 +41,6 @@ export function Chip({ label, selected, onPress, checkable, removeLabel }: ChipP
 }
 
 const styles = StyleSheet.create({
-  chip: { height: 34, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 5, overflow: 'hidden' },
+  chip: { height: 34, paddingHorizontal: space[3], borderRadius: radius.pill, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: space[1.5], overflow: 'hidden' },
   static: { height: 30 },
 });

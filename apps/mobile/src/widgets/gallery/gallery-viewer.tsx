@@ -8,6 +8,7 @@ import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslations } from 'use-intl';
 import { useGallery } from '@/shared/store/gallery';
+import { media as mediaColors, space } from '@/shared/theme';
 import { IconButton, MediaImage, Text } from '@/shared/ui';
 
 function VideoSlide({ media, active }: { media: Media; active: boolean }) {
@@ -53,7 +54,7 @@ export function GalleryViewer() {
       />
       <View style={[styles.top, { paddingTop: insets.top + 4 }]} pointerEvents="box-none">
         <IconButton label={t('ui.close')} onPress={() => router.back()} style={styles.close}>
-          <X size={22} color="#FFFFFF" />
+          <X size={22} color={mediaColors.fg} />
         </IconButton>
         {media.length > 1 && (
           <Text variant="callout" weight="semibold" style={styles.counter} tabular>
@@ -67,10 +68,10 @@ export function GalleryViewer() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#000000' },
-  image: { backgroundColor: '#000000' },
-  top: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8 },
-  close: { backgroundColor: 'rgba(255,255,255,0.12)' },
-  counter: { color: '#FFFFFF' },
+  root: { flex: 1, backgroundColor: mediaColors.surface },
+  image: { backgroundColor: mediaColors.surface },
+  top: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space[2] },
+  close: { backgroundColor: mediaColors.control },
+  counter: { color: mediaColors.fg },
   spacer: { width: 44 },
 });

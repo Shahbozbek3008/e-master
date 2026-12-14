@@ -2,7 +2,7 @@ import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView, type Bott
 import { useCallback, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { isIOS, size, useColors } from '@/shared/theme';
+import { size, space, useColors } from '@/shared/theme';
 import { Text } from './text';
 
 const MAX_HEIGHT = 0.78;
@@ -50,16 +50,16 @@ export function Sheet({ ref, title, subtitle, children, header, onClose, scrolla
       onDismiss={onClose}
       enablePanDownToClose
       backgroundStyle={{ backgroundColor: colors.s1, borderRadius: size.sheet.radius }}
-      handleIndicatorStyle={{ backgroundColor: colors.line2, width: isIOS ? 36 : 32, height: isIOS ? 5 : 4 }}
+      handleIndicatorStyle={{ backgroundColor: colors.line2, width: 36, height: 5 }}
       keyboardBehavior="interactive"
       keyboardBlurBehavior="restore"
     >
       {scrollable ? (
-        <BottomSheetScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 12 }} keyboardShouldPersistTaps="handled">
+        <BottomSheetScrollView contentContainerStyle={{ paddingBottom: insets.bottom + space[3] }} keyboardShouldPersistTaps="handled">
           {body}
         </BottomSheetScrollView>
       ) : (
-        <View style={{ paddingBottom: insets.bottom + 12 }}>{body}</View>
+        <View style={{ paddingBottom: insets.bottom + space[3] }}>{body}</View>
       )}
     </BottomSheetModal>
   );
@@ -68,5 +68,5 @@ export function Sheet({ ref, title, subtitle, children, header, onClose, scrolla
 export const useSheet = () => useRef<SheetHandle>(null);
 
 const styles = StyleSheet.create({
-  head: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 10, gap: 2 },
+  head: { paddingHorizontal: space[5], paddingTop: space[1], paddingBottom: space[2.5], gap: space[0.5] },
 });

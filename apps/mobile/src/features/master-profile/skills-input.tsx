@@ -2,6 +2,7 @@ import { MASTER_SKILL_LENGTH_MAX, MASTER_SKILLS_MAX } from '@e-master/api';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
+import { space } from '@/shared/theme';
 import { Chip, Text, TextField } from '@/shared/ui';
 
 type SkillsInputProps = { value: string[]; onChange: (value: string[]) => void };
@@ -49,6 +50,6 @@ export function SkillsInput({ value, onChange }: SkillsInputProps) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 10 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  wrap: { gap: space[2.5] },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
 });

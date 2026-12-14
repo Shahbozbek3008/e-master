@@ -2,7 +2,7 @@ import { Camera, ImagePlus, RotateCw, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { makeStyles, useColors } from '@/shared/theme';
+import { makeStyles, media, radius, space, useColors } from '@/shared/theme';
 import { MediaImage, Tap, Text, toast, useActionSheet } from '@/shared/ui';
 import { pickMedia, type MediaSource } from './pick';
 import type { MediaUploads } from './use-media-uploads';
@@ -45,16 +45,16 @@ export function MediaGrid({ uploads, max, videos }: MediaGridProps) {
           <MediaImage source={{ uri: item.preview }} style={StyleSheet.absoluteFill} />
           {item.status === 'uploading' && (
             <View style={styles.veil}>
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={media.fg} />
             </View>
           )}
           {item.status === 'failed' && (
             <Tap accessibilityRole="button" accessibilityLabel={t('app.postJob.uploadRetry')} onPress={() => uploads.retry(item.key)} style={styles.veil}>
-              <RotateCw size={20} color="#FFFFFF" />
+              <RotateCw size={20} color={media.fg} />
             </Tap>
           )}
           <Tap accessibilityRole="button" accessibilityLabel={t('postJob.removePhoto')} hitSlop={8} onPress={() => uploads.remove(item.key)} style={styles.remove}>
-            <X size={14} color="#FFFFFF" strokeWidth={2.5} />
+            <X size={14} color={media.fg} strokeWidth={2.5} />
           </Tap>
         </View>
       ))}
@@ -72,8 +72,8 @@ export function MediaGrid({ uploads, max, videos }: MediaGridProps) {
 
 const useStyles = makeStyles((colors) => ({
   grid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: GAP },
-  cell: { aspectRatio: 1, borderRadius: 12, overflow: 'hidden' as const, backgroundColor: colors.s3 },
-  add: { borderWidth: 1, borderStyle: 'dashed' as const, borderColor: colors.line2, backgroundColor: colors.s1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 4 },
-  veil: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center' as const, justifyContent: 'center' as const },
-  remove: { position: 'absolute' as const, top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center' as const, justifyContent: 'center' as const },
+  cell: { aspectRatio: 1, borderRadius: radius.xl, overflow: 'hidden' as const, backgroundColor: colors.s3 },
+  add: { borderWidth: 1, borderStyle: 'dashed' as const, borderColor: colors.line2, backgroundColor: colors.s1, alignItems: 'center' as const, justifyContent: 'center' as const, gap: space[1] },
+  veil: { ...StyleSheet.absoluteFill, backgroundColor: media.veil, alignItems: 'center' as const, justifyContent: 'center' as const },
+  remove: { position: 'absolute' as const, top: space[1], right: space[1], width: 22, height: 22, borderRadius: radius.pill, backgroundColor: media.scrim, alignItems: 'center' as const, justifyContent: 'center' as const },
 }));

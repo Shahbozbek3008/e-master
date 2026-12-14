@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRole } from '@/entities/session';
 import { usePushPermission } from '@/features/notifications';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Button, EmptyState, Text } from '@/shared/ui';
 
 export function NotificationsView() {
@@ -34,7 +34,7 @@ export function NotificationsView() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 16 },
-  banner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, borderWidth: 1 },
-  bannerText: { flex: 1, gap: 2 },
+  content: { padding: space[4], gap: space[4] },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[3.5], borderRadius: radius.xxl, borderWidth: 1 },
+  bannerText: { flex: 1, gap: space[0.5] },
 });

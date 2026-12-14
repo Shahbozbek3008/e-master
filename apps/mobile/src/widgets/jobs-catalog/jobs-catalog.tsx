@@ -9,7 +9,7 @@ import { JobCard, useJobsList } from '@/entities/job';
 import { useSession } from '@/entities/session';
 import { FilterBar, isFiltered, toJobsQuery, useFilters } from '@/features/catalog-filters';
 import { useNow } from '@/shared/lib/use-now';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { EmptyState, ErrorState, SegmentedControl, Skeleton, SkeletonList, Text } from '@/shared/ui';
 import { JobsMap } from './jobs-map';
 
@@ -69,7 +69,7 @@ export function JobsCatalog() {
           ListHeaderComponent={filterBar}
           ListEmptyComponent={
             list.isPending ? (
-              <SkeletonList count={6} render={() => <Skeleton height={110} radius={14} style={{ marginBottom: SEPARATOR }} />} />
+              <SkeletonList count={6} render={() => <Skeleton height={110} radius={radius.xxl} style={{ marginBottom: SEPARATOR }} />} />
             ) : list.isError ? (
               <ErrorState onRetry={() => void list.refetch()} />
             ) : (
@@ -82,7 +82,7 @@ export function JobsCatalog() {
           onRefresh={() => void list.refetch()}
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={styles.content}
-          ListFooterComponent={list.isFetchingNextPage ? <Skeleton height={110} radius={14} style={{ marginTop: SEPARATOR }} /> : null}
+          ListFooterComponent={list.isFetchingNextPage ? <Skeleton height={110} radius={radius.xxl} style={{ marginTop: SEPARATOR }} /> : null}
         />
       )}
     </View>
@@ -91,7 +91,7 @@ export function JobsCatalog() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { paddingHorizontal: 16, paddingBottom: 24 },
-  filters: { gap: 10, paddingTop: 8, paddingBottom: 14 },
-  mapFilters: { paddingHorizontal: 16 },
+  content: { paddingHorizontal: space[4], paddingBottom: space[6] },
+  filters: { gap: space[2.5], paddingTop: space[2], paddingBottom: space[3.5] },
+  mapFilters: { paddingHorizontal: space[4] },
 });

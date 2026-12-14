@@ -3,11 +3,11 @@ import { ClipboardList, Megaphone, Settings, UserRound, Users, Wrench, type Luci
 import type { ColorValue } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRole } from '@/entities/session';
-import { FONTS, isIOS, useColors } from '@/shared/theme';
+import { FONTS, icon, isIOS, useColors } from '@/shared/theme';
 
-const icon = (Icon: LucideIcon) =>
+const tabIcon = (Icon: LucideIcon) =>
   function TabIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
-    return <Icon size={24} color={typeof color === 'string' ? color : undefined} strokeWidth={focused ? 2.2 : 1.8} />;
+    return <Icon size={icon.size.tab} color={typeof color === 'string' ? color : undefined} strokeWidth={focused ? icon.stroke.strong : icon.stroke.regular} />;
   };
 
 export default function TabsLayout() {
@@ -26,10 +26,10 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: FONTS.medium, fontSize: isIOS ? 10 : 12 },
       }}
     >
-      <Tabs.Screen name="masters" options={{ title: t('masters'), tabBarIcon: icon(Users) }} />
-      <Tabs.Screen name="jobs" options={{ title: t('jobs'), tabBarIcon: icon(Megaphone) }} />
-      <Tabs.Screen name="account" options={{ title: account.title, tabBarIcon: icon(account.Icon) }} />
-      <Tabs.Screen name="settings" options={{ title: t('settings'), tabBarIcon: icon(Settings) }} />
+      <Tabs.Screen name="masters" options={{ title: t('masters'), tabBarIcon: tabIcon(Users) }} />
+      <Tabs.Screen name="jobs" options={{ title: t('jobs'), tabBarIcon: tabIcon(Megaphone) }} />
+      <Tabs.Screen name="account" options={{ title: account.title, tabBarIcon: tabIcon(account.Icon) }} />
+      <Tabs.Screen name="settings" options={{ title: t('settings'), tabBarIcon: tabIcon(Settings) }} />
     </Tabs>
   );
 }

@@ -7,6 +7,7 @@ import { useTranslations } from 'use-intl';
 import { api, isApiError, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
 import { useCountdown } from '@/shared/lib/use-countdown';
+import { space } from '@/shared/theme';
 import { Button, Text, toast } from '@/shared/ui';
 import { AuthStep } from './auth-step';
 import { CodeInput } from './code-input';
@@ -71,7 +72,7 @@ export function CodeStep() {
         )
       }
     >
-      <View style={{ gap: 10 }}>
+      <View style={{ gap: space[2.5] }}>
         <CodeInput length={CODE_LENGTH} value={value} onChange={change} error={!!error} label={t('auth.codeLabel')} disabled={verify.isPending} />
         {error && (
           <Text variant="footnote" tone="bad" accessibilityLiveRegion="polite">
@@ -79,7 +80,7 @@ export function CodeStep() {
           </Text>
         )}
       </View>
-      <Button label={t('auth.changePhone')} variant="ghost" compact onPress={() => router.back()} style={{ alignSelf: 'flex-start', marginLeft: -12 }} />
+      <Button label={t('auth.changePhone')} variant="ghost" compact onPress={() => router.back()} style={{ alignSelf: 'flex-start', marginLeft: -space[3] }} />
     </AuthStep>
   );
 }

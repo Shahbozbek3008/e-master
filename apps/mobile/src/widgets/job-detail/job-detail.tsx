@@ -14,7 +14,7 @@ import { useShare } from '@/features/share';
 import { useRelativeTime } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { BOTTOM_BAR_HEIGHT, Button, Card, IconButton, Map, MediaPager, regionAround, Section, Text, useSheet } from '@/shared/ui';
 
 const PAGER_HEIGHT = 260;
@@ -146,12 +146,12 @@ export function JobDetailView({ job }: { job: JobDetail }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  body: { padding: 16, gap: 24 },
-  head: { gap: 6 },
-  facts: { flexDirection: 'row', flexWrap: 'wrap', borderRadius: 14, borderWidth: 1, paddingVertical: 6 },
-  fact: { width: '50%', paddingHorizontal: 14, paddingVertical: 8, gap: 2 },
-  map: { height: MAP_HEIGHT, borderRadius: 14, borderWidth: 1, overflow: 'hidden' },
+  body: { padding: space[4], gap: space[6] },
+  head: { gap: space[1.5] },
+  facts: { flexDirection: 'row', flexWrap: 'wrap', borderRadius: radius.xxl, borderWidth: 1, paddingVertical: space[1.5] },
+  fact: { width: '50%', paddingHorizontal: space[3.5], paddingVertical: space[2], gap: space[0.5] },
+  map: { height: MAP_HEIGHT, borderRadius: radius.xxl, borderWidth: 1, overflow: 'hidden' },
   inline: { alignSelf: 'flex-start' },
-  ownerButton: { alignSelf: 'flex-start', marginTop: 10 },
-  report: { alignSelf: 'flex-start', marginLeft: -12 },
+  ownerButton: { alignSelf: 'flex-start', marginTop: space[2.5] },
+  report: { alignSelf: 'flex-start', marginLeft: -space[3] },
 });

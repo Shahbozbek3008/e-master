@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { EmptyState, ErrorState, Skeleton } from '@/shared/ui';
 
 type DetailStateProps = { status: 'loading' | 'error' | 'missing'; missingTitle: string; onRetry: () => void };
@@ -14,7 +14,7 @@ export function DetailState({ status, missingTitle, onRetry }: DetailStateProps)
           <View style={styles.lines}>
             <Skeleton height={26} width="70%" />
             <Skeleton height={16} width="45%" />
-            <Skeleton height={96} radius={14} />
+            <Skeleton height={96} radius={radius.xxl} />
           </View>
         </View>
       ) : status === 'error' ? (
@@ -29,5 +29,5 @@ export function DetailState({ status, missingTitle, onRetry }: DetailStateProps)
 const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: 'center' },
   skeleton: { flex: 1 },
-  lines: { padding: 16, gap: 12 },
+  lines: { padding: space[4], gap: space[3] },
 });

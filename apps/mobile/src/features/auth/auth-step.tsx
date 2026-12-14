@@ -33,7 +33,7 @@ export function AuthStep({ title, text, children, footer }: AuthStepProps) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { padding: 20, gap: 24 },
-  head: { gap: 8 },
-  footer: { paddingHorizontal: 20, paddingTop: 8, gap: 12 },
+  content: { padding: space[5], gap: space[6] },
+  head: { gap: space[2] },
+  footer: { paddingHorizontal: space[5], paddingTop: space[2], gap: space[3] },
 });

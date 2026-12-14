@@ -11,7 +11,7 @@ import { useCategoryOptions, type CategoryValue } from '@/entities/category';
 import { MediaGrid, useMediaUploads } from '@/features/media-upload';
 import { api, queryKeys, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
-import { useColors } from '@/shared/theme';
+import { space, useColors } from '@/shared/theme';
 import { Button, PathIcon, Section, SelectField, SelectSheet, Text, TextField, toast, useSheet } from '@/shared/ui';
 import { jobDraft } from './draft';
 import { LocationPicker } from './location-picker';
@@ -265,7 +265,7 @@ export function PostJobForm({ job }: PostJobFormProps) {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  content: { padding: 16, gap: 28, paddingBottom: 32 },
-  photosHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 },
-  footer: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  content: { padding: space[4], gap: space[7], paddingBottom: space[8] },
+  photosHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: space[1] },
+  footer: { paddingHorizontal: space[4], paddingTop: space[2.5], borderTopWidth: StyleSheet.hairlineWidth },
 });

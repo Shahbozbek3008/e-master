@@ -8,6 +8,7 @@ export { Chip } from './chip';
 export { EmptyState } from './empty-state';
 export { ErrorState } from './error-state';
 export { IconButton } from './icon-button';
+export { IconProvider } from './icon-provider';
 export { ListGroup, ListRow, type TileTint } from './list-group';
 export { MediaImage } from './media-image';
 export { OfflineBanner } from './offline-banner';

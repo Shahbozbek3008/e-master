@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { toneColors, useColors, type Tone } from '@/shared/theme';
+import { radius, space, type Tone, toneColors, useColors } from '@/shared/theme';
 import { Text } from './text';
 
 type BadgeProps = { label: string; tone?: Tone; dot?: boolean };
@@ -18,6 +18,6 @@ export function Badge({ label, tone = 'muted', dot }: BadgeProps) {
 }
 
 const styles = StyleSheet.create({
-  badge: { alignSelf: 'flex-start', height: 22, paddingHorizontal: 8, borderRadius: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
-  dot: { width: 6, height: 6, borderRadius: 3 },
+  badge: { alignSelf: 'flex-start', height: 22, paddingHorizontal: space[2], borderRadius: radius.sm, flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  dot: { width: 6, height: 6, borderRadius: radius.pill },
 });

@@ -1,7 +1,7 @@
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { MAX_FONT_SCALE, size, textStyle, useColors } from '@/shared/theme';
+import { focusRing, MAX_FONT_SCALE, size, space, textStyle, useColors } from '@/shared/theme';
 import { Text } from './text';
 
 export type TextFieldProps = TextInputProps & {
@@ -32,7 +32,7 @@ export function TextField({ ref, inSheet, label, optionalLabel, hint, error, pre
           styles.box,
           { borderColor: border, backgroundColor: colors.s1 },
           multiline ? styles.multiline : { height: size.input.height },
-          focused && !error && { boxShadow: `0 0 0 3px ${colors.accentSoft}` },
+          focused && !error && { boxShadow: focusRing(colors.accentSoft) },
         ]}
       >
         {prefix}
@@ -74,8 +74,8 @@ export function TextField({ ref, inSheet, label, optionalLabel, hint, error, pre
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 6 },
-  box: { borderWidth: 1, borderRadius: size.input.radius, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  multiline: { minHeight: 96, paddingVertical: 12, alignItems: 'flex-start' },
+  wrap: { gap: space[1.5] },
+  box: { borderWidth: 1, borderRadius: size.input.radius, paddingHorizontal: space[3.5], flexDirection: 'row', alignItems: 'center', gap: space[2.5] },
+  multiline: { minHeight: 96, paddingVertical: space[3], alignItems: 'flex-start' },
   input: { flex: 1, minWidth: 0, padding: 0, includeFontPadding: false },
 });

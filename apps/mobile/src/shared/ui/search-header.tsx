@@ -2,7 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { motion, useColors } from '@/shared/theme';
+import { motion, space, useColors } from '@/shared/theme';
 import { Text } from './text';
 
 const BAR = 56;
@@ -51,12 +51,10 @@ export function SearchHeader({ title, right, children, progress }: SearchHeaderP
       <Animated.View style={box}>
         <View style={styles.bar}>
           <Text
-            variant="title"
-            weight="semibold"
+            variant="headline"
             numberOfLines={1}
             accessibilityRole="header"
             onLayout={(event) => setTitleWidth(event.nativeEvent.layout.width)}
-            style={styles.title}
           >
             {title}
           </Text>
@@ -72,8 +70,7 @@ export function SearchHeader({ title, right, children, progress }: SearchHeaderP
 
 const styles = StyleSheet.create({
   root: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 },
-  bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: EDGE, paddingRight: 8 },
-  title: { fontSize: 17 },
+  bar: { height: BAR, flexDirection: 'row', alignItems: 'center', paddingLeft: EDGE, paddingRight: space[2] },
   spacer: { flex: 1 },
   field: { position: 'absolute', height: FIELD },
   divider: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth },

@@ -6,8 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslations } from 'use-intl';
 import { useRequireAuth } from '@/entities/session';
 import { usePrefs } from '@/shared/store/prefs';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Button, Text } from '@/shared/ui';
+
+const MARK = 96;
+const SQUIRCLE = 0.225;
 
 const SLIDES: { key: 'masters' | 'post' | 'jobs'; icon: LucideIcon }[] = [
   { key: 'masters', icon: Images },
@@ -54,7 +57,7 @@ export function Onboarding() {
         renderItem={({ item }) => (
           <View style={[styles.slide, { width }]}>
             <View style={[styles.mark, { backgroundColor: colors.accentSoft }]}>
-              <item.icon size={44} color={colors.accentText} strokeWidth={1.6} />
+              <item.icon size={44} color={colors.accentText} />
             </View>
             <View style={styles.copy}>
               <Text variant="largeTitle" accessibilityRole="header">
@@ -90,11 +93,11 @@ export function Onboarding() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  top: { height: 48, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: 8 },
-  slide: { flex: 1, paddingHorizontal: 24, justifyContent: 'center', gap: 32 },
-  mark: { width: 96, height: 96, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  copy: { gap: 12 },
-  footer: { paddingHorizontal: 20, gap: 8 },
-  dots: { flexDirection: 'row', gap: 6, justifyContent: 'center', marginBottom: 16 },
-  dot: { height: 6, borderRadius: 3 },
+  top: { height: 48, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: space[2] },
+  slide: { flex: 1, paddingHorizontal: space[6], justifyContent: 'center', gap: space[8] },
+  mark: { width: MARK, height: MARK, borderRadius: MARK * SQUIRCLE, alignItems: 'center', justifyContent: 'center' },
+  copy: { gap: space[3] },
+  footer: { paddingHorizontal: space[5], gap: space[2] },
+  dots: { flexDirection: 'row', gap: space[1.5], justifyContent: 'center', marginBottom: space[4] },
+  dot: { height: 6, borderRadius: radius.xs },
 });

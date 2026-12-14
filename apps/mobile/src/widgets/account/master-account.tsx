@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 import { useViewer } from '@/entities/session';
 import { ProfileEditor, StatusCard, useMyProfile, useToggleBusy } from '@/features/master-profile';
 import { useErrorMessage } from '@/shared/api';
-import { useColors } from '@/shared/theme';
+import { radius, space, useColors } from '@/shared/theme';
 import { Button, ErrorState, Skeleton, Switch, Text, toast } from '@/shared/ui';
 
 function BusyRow({ busy }: { busy: boolean }) {
@@ -44,9 +44,9 @@ export function MasterAccount() {
   if (profile.isPending) {
     return (
       <View style={[styles.loading, { backgroundColor: colors.bg, paddingTop: insets.top + 64 }]}>
-        <Skeleton height={64} radius={14} />
-        <Skeleton height={52} radius={12} />
-        <Skeleton height={52} radius={12} />
+        <Skeleton height={64} radius={radius.xxl} />
+        <Skeleton height={52} radius={radius.xl} />
+        <Skeleton height={52} radius={radius.xl} />
       </View>
     );
   }
@@ -72,9 +72,9 @@ export function MasterAccount() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  loading: { flex: 1, padding: 16, gap: 12 },
-  header: { gap: 12 },
-  busy: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, borderWidth: 1 },
-  busyText: { flex: 1, gap: 2 },
+  loading: { flex: 1, padding: space[4], gap: space[3] },
+  header: { gap: space[3] },
+  busy: { flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[3.5], borderRadius: radius.xxl, borderWidth: 1 },
+  busyText: { flex: 1, gap: space[0.5] },
   preview: { alignSelf: 'flex-start' },
 });
