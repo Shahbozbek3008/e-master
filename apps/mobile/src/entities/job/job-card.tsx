@@ -21,7 +21,7 @@ export const JobCard = memo(function JobCard({ job, now, onPress, selected }: Jo
   const budget = shortBudget(job.budget);
 
   return (
-    <Tap accessibilityRole="button" onPress={() => onPress(job.id)} style={[styles.card, selected && styles.selected]}>
+    <Tap accessibilityRole="button" feedback="scale" onPress={() => onPress(job.id)} style={[styles.card, selected && styles.selected]}>
       <View style={styles.thumb}>
         {job.cover ? (
           <MediaImage source={{ uri: job.cover.posterUrl ?? job.cover.url }} style={styles.cover} />

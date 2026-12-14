@@ -10,7 +10,7 @@ import { CallMasterButton } from '@/features/contact';
 import { FilterBar, isFiltered, SearchField, toMastersQuery, useDebounced, useFilters } from '@/features/catalog-filters';
 import { NotificationsButton } from '@/features/notifications';
 import { radius, space, useColors } from '@/shared/theme';
-import { EmptyState, ErrorState, SearchHeader, Skeleton, SkeletonList, Text, useSearchHeader } from '@/shared/ui';
+import { EmptyState, ErrorState, RefreshIndicator, SearchHeader, Skeleton, SkeletonList, Stagger, Text, useSearchHeader } from '@/shared/ui';
 
 const SEPARATOR = 12;
 
@@ -64,7 +64,11 @@ export function MastersCatalog() {
       <FlashList<MasterSummary>
         data={items}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <MasterCard master={item} onPress={open} action={<CallMasterButton masterId={item.id} name={item.name} />} />}
+        renderItem={({ item, index }) => (
+          <Stagger index={index}>
+            <MasterCard master={item} onPress={open} action={<CallMasterButton masterId={item.id} name={item.name} />} />
+          </Stagger>
+        )}
         ItemSeparatorComponent={() => <View style={{ height: SEPARATOR }} />}
         ListHeaderComponent={header}
         ListEmptyComponent={
@@ -74,6 +78,7 @@ export function MastersCatalog() {
             <ErrorState onRetry={() => void list.refetch()} />
           ) : (
             <EmptyState
+              illustration="search"
               title={t('ui.noResults')}
               text={t('masters.empty')}
               action={isFiltered(filters) || searching ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined}
@@ -82,9 +87,7 @@ export function MastersCatalog() {
         }
         onEndReached={() => list.hasNextPage && !list.isFetchingNextPage && void list.fetchNextPage()}
         onEndReachedThreshold={0.6}
-        refreshing={list.isRefetching && !list.isFetchingNextPage}
-        progressViewOffset={inset}
-        onRefresh={() => void list.refetch()}
+        refreshControl={<RefreshIndicator refreshing={list.isRefetching && !list.isFetchingNextPage} progressViewOffset={inset} onRefresh={() => void list.refetch()} />}
         keyboardDismissMode="on-drag"
         contentContainerStyle={[styles.content, { paddingTop: inset }]}
         ListFooterComponent={list.isFetchingNextPage ? <CardSkeleton /> : null}

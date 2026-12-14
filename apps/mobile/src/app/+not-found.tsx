@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <View style={{ flex: 1, justifyContent: 'center', backgroundColor: colors.bg }}>
       <Stack.Screen options={{ title: '' }} />
-      <EmptyState title={t('title')} text={t('text')} action={{ label: t('home'), onPress: () => router.replace('/masters') }} />
+      <EmptyState title={t('title')} illustration="notFound" text={t('text')} action={{ label: t('home'), onPress: () => router.replace('/masters') }} />
     </View>
   );
 }

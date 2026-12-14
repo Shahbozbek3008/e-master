@@ -38,6 +38,8 @@ export const uz = {
     loadFailed: 'Yuklab bo‘lmadi',
     loadFailedText: 'Internetni tekshirib, qayta urinib ko‘ring.',
     retry: 'Qayta urinish',
+    offlineTitle: 'Internet yo‘q',
+    offlineText: 'Ulanishni tekshirib, qayta urinib ko‘ring. Saqlangan ma’lumotlar ochiq qoladi.',
   },
   masters: {
     count: '{count, number} ta usta · {district}',

@@ -10,7 +10,7 @@ import { useSession } from '@/entities/session';
 import { FilterBar, isFiltered, toJobsQuery, useFilters } from '@/features/catalog-filters';
 import { useNow } from '@/shared/lib/use-now';
 import { radius, space, useColors } from '@/shared/theme';
-import { EmptyState, ErrorState, SegmentedControl, Skeleton, SkeletonList, Text } from '@/shared/ui';
+import { EmptyState, ErrorState, RefreshIndicator, SegmentedControl, Skeleton, SkeletonList, Stagger, Text } from '@/shared/ui';
 import { JobsMap } from './jobs-map';
 
 const SEPARATOR = 10;
@@ -64,7 +64,11 @@ export function JobsCatalog() {
         <FlashList<JobSummary>
           data={items}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => <JobCard job={item} now={now} onPress={open} />}
+          renderItem={({ item, index }) => (
+            <Stagger index={index}>
+              <JobCard job={item} now={now} onPress={open} />
+            </Stagger>
+          )}
           ItemSeparatorComponent={() => <View style={{ height: SEPARATOR }} />}
           ListHeaderComponent={filterBar}
           ListEmptyComponent={
@@ -73,13 +77,12 @@ export function JobsCatalog() {
             ) : list.isError ? (
               <ErrorState onRetry={() => void list.refetch()} />
             ) : (
-              <EmptyState title={t('ui.noResults')} text={t('jobs.empty')} action={isFiltered(filters) ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined} />
+              <EmptyState title={t('ui.noResults')} illustration="search" text={t('jobs.empty')} action={isFiltered(filters) ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined} />
             )
           }
           onEndReached={() => list.hasNextPage && !list.isFetchingNextPage && void list.fetchNextPage()}
           onEndReachedThreshold={0.6}
-          refreshing={list.isRefetching && !list.isFetchingNextPage}
-          onRefresh={() => void list.refetch()}
+          refreshControl={<RefreshIndicator refreshing={list.isRefetching && !list.isFetchingNextPage} onRefresh={() => void list.refetch()} />}
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={styles.content}
           ListFooterComponent={list.isFetchingNextPage ? <Skeleton height={110} radius={radius.xxl} style={{ marginTop: SEPARATOR }} /> : null}

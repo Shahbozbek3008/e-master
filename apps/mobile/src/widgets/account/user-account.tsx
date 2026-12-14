@@ -9,7 +9,7 @@ import { MyJobCard, useMyJobs } from '@/entities/job';
 import { useJobActions } from '@/features/manage-job';
 import { useNow } from '@/shared/lib/use-now';
 import { radius, space, useColors } from '@/shared/theme';
-import { Button, EmptyState, ErrorState, Skeleton, SkeletonList, Text } from '@/shared/ui';
+import { Button, EmptyState, ErrorState, RefreshIndicator, Skeleton, SkeletonList, Stagger, Text } from '@/shared/ui';
 
 const SEPARATOR = 12;
 
@@ -27,7 +27,11 @@ export function UserAccount() {
     <FlashList<MyJob>
       data={items}
       keyExtractor={(item) => item.id}
-      renderItem={({ item }) => <MyJobCard job={item} now={now} onPress={open} onActions={actions.open} />}
+      renderItem={({ item, index }) => (
+        <Stagger index={index}>
+          <MyJobCard job={item} now={now} onPress={open} onActions={actions.open} />
+        </Stagger>
+      )}
       ItemSeparatorComponent={() => <View style={{ height: SEPARATOR }} />}
       ListHeaderComponent={items.length > 0 ? <Button label={t('profile.newJob')} icon={<Plus size={18} color={colors.onAccent} />} block onPress={newJob} style={styles.cta} /> : null}
       ListEmptyComponent={
@@ -46,8 +50,7 @@ export function UserAccount() {
           </Text>
         ) : null
       }
-      refreshing={jobs.isRefetching}
-      onRefresh={() => void jobs.refetch()}
+      refreshControl={<RefreshIndicator refreshing={jobs.isRefetching} onRefresh={() => void jobs.refetch()} />}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.content}
       style={{ backgroundColor: colors.bg }}

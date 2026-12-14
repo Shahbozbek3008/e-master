@@ -40,6 +40,8 @@ export function CallMasterButton({ masterId, name }: { masterId: string; name: s
       accessibilityRole="button"
       accessibilityLabel={`${t('master.call')} — ${name}`}
       disabled={busy}
+      feedback="scale"
+      haptic
       hitSlop={4}
       onPress={() => requireAuth('reveal-phone', () => void reveal())}
       style={[styles.button, { backgroundColor: colors.accent }]}

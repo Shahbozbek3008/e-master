@@ -28,7 +28,7 @@ export function NotificationsView() {
           <Button label={t('enable')} compact onPress={() => void push.request()} />
         </View>
       )}
-      <EmptyState title={t('emptyTitle')} text={role === 'MASTER' ? t('emptyMaster') : t('emptyUser')} />
+      <EmptyState title={t('emptyTitle')} illustration="notifications" text={role === 'MASTER' ? t('emptyMaster') : t('emptyUser')} />
     </ScrollView>
   );
 }

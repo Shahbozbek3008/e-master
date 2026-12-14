@@ -32,12 +32,3 @@ export const elevation = {
 
 export const focusRing = (color: string) => `0 0 0 3px ${color}`;
 
-export const motion = {
-  fast: 150,
-  base: 250,
-  slow: 400,
-  listStagger: 30,
-  listStaggerMax: 8,
-  toast: 2600,
-  sheetSpring: { damping: 20, stiffness: 220 },
-} as const;

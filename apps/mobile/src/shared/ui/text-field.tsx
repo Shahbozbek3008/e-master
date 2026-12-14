@@ -18,6 +18,7 @@ export function TextField({ ref, inSheet, label, optionalLabel, hint, error, pre
   const colors = useColors();
   const [focused, setFocused] = useState(false);
   const Input = (inSheet ? BottomSheetTextInput : TextInput) as typeof TextInput;
+  const disabled = props.editable === false;
   const border = error ? colors.bad : focused ? colors.accent : colors.line2;
   return (
     <View style={styles.wrap}>
@@ -30,7 +31,7 @@ export function TextField({ ref, inSheet, label, optionalLabel, hint, error, pre
       <View
         style={[
           styles.box,
-          { borderColor: border, backgroundColor: colors.s1 },
+          { borderColor: border, backgroundColor: disabled ? colors.s2 : colors.s1 },
           multiline ? styles.multiline : { height: size.input.height },
           focused && !error && { boxShadow: focusRing(colors.accentSoft) },
         ]}
@@ -54,20 +55,14 @@ export function TextField({ ref, inSheet, label, optionalLabel, hint, error, pre
             setFocused(false);
             onBlur?.(event);
           }}
-          style={[textStyle('bodyLarge'), styles.input, { color: colors.fg }, style]}
+          style={[textStyle('bodyLarge'), styles.input, { color: disabled ? colors.fg3 : colors.fg }, style]}
           {...props}
         />
       </View>
-      {error ? (
-        <Text variant="caption" tone="bad" accessibilityLiveRegion="polite">
-          {error}
+      {(error || hint) && (
+        <Text variant="caption" tone={error ? 'bad' : 'fg3'} accessibilityLiveRegion={error ? 'polite' : undefined}>
+          {error ?? hint}
         </Text>
-      ) : (
-        hint && (
-          <Text variant="caption" tone="fg3">
-            {hint}
-          </Text>
-        )
       )}
     </View>
   );

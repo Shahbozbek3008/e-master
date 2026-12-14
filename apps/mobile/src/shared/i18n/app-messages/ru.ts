@@ -40,6 +40,8 @@ export const ru: AppDictionary = {
     loadFailed: 'Не удалось загрузить',
     loadFailedText: 'Проверьте интернет и попробуйте ещё раз.',
     retry: 'Повторить',
+    offlineTitle: 'Нет интернета',
+    offlineText: 'Проверьте подключение и попробуйте снова. Сохранённые данные останутся доступны.',
   },
   masters: {
     count: '{count, plural, one {# мастер} few {# мастера} other {# мастеров}} · {district}',

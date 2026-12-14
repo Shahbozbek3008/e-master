@@ -52,6 +52,7 @@ export function RoleStep() {
               key={value}
               accessibilityRole="radio"
               accessibilityState={{ checked: selected }}
+              feedback="scale"
               onPress={() => {
                 haptics.selection();
                 setRole(value);

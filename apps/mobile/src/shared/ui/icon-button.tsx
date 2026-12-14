@@ -15,7 +15,7 @@ type IconButtonProps = {
 
 export function IconButton({ label, onPress, children, badge, badgeColor, style, disabled }: IconButtonProps) {
   return (
-    <Tap accessibilityRole="button" accessibilityLabel={label} onPress={onPress} disabled={disabled} borderless hitSlop={4} style={[styles.base, style]}>
+    <Tap accessibilityRole="button" accessibilityLabel={label} onPress={onPress} disabled={disabled} feedback="scale" borderless hitSlop={4} style={[styles.base, style]}>
       {children}
       {badge && <View style={[styles.badge, { backgroundColor: badgeColor }]} />}
     </Tap>

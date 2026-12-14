@@ -37,6 +37,8 @@ export function Button({ label, onPress, variant = 'primary', compact, icon, loa
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       disabled={disabled || loading}
+      feedback="scale"
+      haptic
       onPress={onPress}
       style={[
         styles.base,

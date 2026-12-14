@@ -40,6 +40,8 @@ export const en: AppDictionary = {
     loadFailed: 'Couldn’t load',
     loadFailedText: 'Check your internet connection and try again.',
     retry: 'Try again',
+    offlineTitle: 'You’re offline',
+    offlineText: 'Check your connection and try again. Saved data stays available.',
   },
   masters: {
     count: '{count, plural, one {# craftsman} other {# craftsmen}} · {district}',

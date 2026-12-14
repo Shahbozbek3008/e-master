@@ -29,6 +29,7 @@ export function Chip({ label, selected, onPress, checkable, removeLabel }: ChipP
       accessibilityRole={checkable ? 'checkbox' : 'button'}
       accessibilityLabel={removeLabel}
       accessibilityState={checkable ? { checked: !!selected } : { selected: !!selected }}
+      feedback="scale"
       onPress={() => {
         haptics.selection();
         onPress();

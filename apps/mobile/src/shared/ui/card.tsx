@@ -10,7 +10,7 @@ export function Card({ children, onPress, style, padded, accessibilityLabel }: C
   const body = [styles.card, padded && styles.padded, style];
   if (!onPress) return <View style={body}>{children}</View>;
   return (
-    <Tap accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={body}>
+    <Tap accessibilityRole="button" accessibilityLabel={accessibilityLabel} feedback="scale" onPress={onPress} style={body}>
       {children}
     </Tap>
   );

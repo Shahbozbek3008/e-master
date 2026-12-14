@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { space, useColors } from '@/shared/theme';
+import { RefreshIndicator } from './refresh-indicator';
 
 type ScreenProps = ScrollViewProps & {
   children: ReactNode;
@@ -20,7 +21,7 @@ export function Screen({ children, padded = true, bottomInset = 24, refreshing, 
       keyboardDismissMode="interactive"
       style={{ backgroundColor: colors.bg }}
       contentContainerStyle={[padded && styles.padded, { paddingBottom: bottomInset }, contentStyle]}
-      refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.fg3} colors={[colors.accent]} progressBackgroundColor={colors.s1} /> : undefined}
+      refreshControl={onRefresh ? <RefreshIndicator refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined}
       {...props}
     >
       {children}
