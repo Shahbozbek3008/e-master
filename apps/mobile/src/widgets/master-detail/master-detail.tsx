@@ -1,0 +1,178 @@
+import type { MasterDetail } from '@e-master/api';
+import { Stack } from 'expo-router';
+import { BadgeCheck, Check, Flag, Share2 } from 'lucide-react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useTranslations } from 'use-intl';
+import { useRequireAuth, useSession } from '@/entities/session';
+import { ContactBar } from '@/features/contact';
+import { ReportSheet } from '@/features/report';
+import { useShare } from '@/features/share';
+import { usePrice } from '@/shared/i18n';
+import { openGallery } from '@/shared/lib/open-gallery';
+import { useNow } from '@/shared/lib/use-now';
+import { useColors } from '@/shared/theme';
+import { Avatar, Badge, BOTTOM_BAR_HEIGHT, Button, Chip, IconButton, MediaPager, Section, Text, useSheet } from '@/shared/ui';
+import { useMasterTerms } from './use-master-terms';
+
+const PAGER_HEIGHT = 300;
+
+export function MasterDetailView({ master }: { master: MasterDetail }) {
+  const t = useTranslations();
+  const colors = useColors();
+  const price = usePrice();
+  const now = useNow();
+  const share = useShare();
+  const requireAuth = useRequireAuth();
+  const guest = useSession((state) => state.status !== 'authed');
+  const reportSheet = useSheet();
+  const { highlights, overview, areas } = useMasterTerms(master, now);
+  const category = t(`categories.${master.category}`);
+
+  return (
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <Stack.Screen
+        options={{
+          title: master.name,
+          headerRight: () => (
+            <IconButton label={t('app.share.action')} onPress={() => share.master(master)}>
+              <Share2 size={20} color={colors.accentText} />
+            </IconButton>
+          ),
+        }}
+      />
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ paddingBottom: BOTTOM_BAR_HEIGHT + 48 }}>
+        {master.media.length > 0 && <MediaPager media={master.media} height={PAGER_HEIGHT} onOpen={(index) => openGallery(master.media, index)} openLabel={t('app.gallery.open')} />}
+        <View style={styles.body}>
+          <View style={styles.identity}>
+            <Avatar name={master.name} seed={master.id} size={56} />
+            <View style={styles.identityText}>
+              <Text variant="h2" accessibilityRole="header">
+                {master.name}
+              </Text>
+              <Text variant="callout" tone="fg2">
+                {category} · {t('common.experience', { years: master.experience })}
+              </Text>
+            </View>
+          </View>
+          <View style={styles.badges}>
+            {master.verified && (
+              <View style={styles.verified} accessibilityLabel={t('master.verifiedHint')}>
+                <BadgeCheck size={16} color={colors.ok} />
+                <Text variant="footnote" weight="medium" tone="ok">
+                  {t('master.verified')}
+                </Text>
+              </View>
+            )}
+            <Badge label={master.busy ? t('app.masters.availability.busy') : t('app.masters.availability.free')} tone={master.busy ? 'warn' : 'ok'} dot />
+          </View>
+          {master.busy && (
+            <Text variant="footnote" tone="fg2">
+              {t('master.busyNote')}
+            </Text>
+          )}
+
+          {master.skills.length > 0 && (
+            <Section title={t('master.skills')}>
+              <View style={styles.chips}>
+                {master.skills.map((skill) => (
+                  <Chip key={skill} label={skill} />
+                ))}
+              </View>
+            </Section>
+          )}
+
+          {highlights.length > 0 && (
+            <View style={[styles.highlights, { borderColor: colors.line, backgroundColor: colors.s1 }]}>
+              {highlights.map((item, index) => (
+                <View key={item.key} style={[styles.highlight, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line }]}>
+                  <Text variant="callout" weight="semibold">
+                    {item.title}
+                  </Text>
+                  <Text variant="footnote" tone="fg3">
+                    {item.text}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )}
+
+          {master.services.length > 0 && (
+            <Section title={t('master.prices')}>
+              {master.services.map((service) => (
+                <View key={service.id} style={[styles.service, { borderBottomColor: colors.line }]}>
+                  <Text variant="body" style={styles.serviceTitle}>
+                    {service.title}
+                  </Text>
+                  <Text variant="body" weight="semibold" tabular>
+                    {price.perUnit(service.price, service.unit)}
+                  </Text>
+                </View>
+              ))}
+            </Section>
+          )}
+
+          {master.about.trim().length > 0 && (
+            <Section title={t('master.about')}>
+              <Text variant="bodyLarge" tone="fg2">
+                {master.about}
+              </Text>
+            </Section>
+          )}
+
+          <Section title={t('master.details')}>
+            {overview.map((line) => (
+              <View key={line} style={styles.overview}>
+                <Check size={16} color={colors.ok} style={styles.overviewIcon} />
+                <Text variant="body" style={styles.overviewText}>
+                  {line}
+                </Text>
+              </View>
+            ))}
+          </Section>
+
+          <Section title={t('master.ovAreas')}>
+            <Text variant="body" tone="fg2">
+              {areas}
+            </Text>
+          </Section>
+
+          <Button
+            label={t('master.report')}
+            variant="ghost"
+            compact
+            icon={<Flag size={16} color={colors.fg2} />}
+            onPress={() => requireAuth('report', () => reportSheet.current?.open())}
+            style={styles.report}
+          />
+        </View>
+      </ScrollView>
+      <ContactBar
+        caption={t('app.contact.priceFrom')}
+        value={price.perUnit(master.priceFrom, master.priceUnit)}
+        contact={master.contact}
+        locked={guest}
+        revealLabel={t('master.revealPhone')}
+        onReveal={() => requireAuth('reveal-phone')}
+      />
+      <ReportSheet ref={reportSheet} target={{ type: 'MASTER', id: master.id, name: master.name }} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  body: { padding: 16, gap: 24 },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  identityText: { flex: 1, gap: 2 },
+  badges: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: -12 },
+  verified: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  highlights: { borderRadius: 14, borderWidth: 1, overflow: 'hidden' },
+  highlight: { paddingHorizontal: 14, paddingVertical: 12, gap: 2 },
+  service: { flexDirection: 'row', alignItems: 'baseline', gap: 12, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
+  serviceTitle: { flex: 1 },
+  overview: { flexDirection: 'row', gap: 10 },
+  overviewIcon: { marginTop: 3 },
+  overviewText: { flex: 1 },
+  report: { alignSelf: 'flex-start', marginLeft: -12 },
+});

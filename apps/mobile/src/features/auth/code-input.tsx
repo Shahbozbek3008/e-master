@@ -1,0 +1,51 @@
+import { useState } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
+import { makeStyles } from '@/shared/theme';
+import { Text } from '@/shared/ui';
+
+type CodeInputProps = { length: number; value: string; onChange: (value: string) => void; error?: boolean; label: string; disabled?: boolean };
+
+export function CodeInput({ length, value, onChange, error, label, disabled }: CodeInputProps) {
+  const styles = useStyles();
+  const [focused, setFocused] = useState(true);
+  const cells = Array.from({ length }, (_, index) => value[index] ?? '');
+
+  return (
+    <View style={styles.row}>
+      {cells.map((digit, index) => {
+        const active = focused && !disabled && (index === value.length || (index === length - 1 && value.length === length));
+        return (
+          <View key={index} style={[styles.cell, active && styles.active, error && styles.error]}>
+            <Text variant="h2" tabular>
+              {digit}
+            </Text>
+          </View>
+        );
+      })}
+      <TextInput
+        value={value}
+        onChangeText={(text) => onChange(text.replace(/\D/g, '').slice(0, length))}
+        maxLength={length}
+        keyboardType="number-pad"
+        textContentType="oneTimeCode"
+        autoComplete="sms-otp"
+        autoFocus
+        editable={!disabled}
+        caretHidden
+        accessibilityLabel={label}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={StyleSheet.absoluteFill}
+        selectionColor="transparent"
+        cursorColor="transparent"
+      />
+    </View>
+  );
+}
+
+const useStyles = makeStyles((colors) => ({
+  row: { flexDirection: 'row' as const, gap: 8 },
+  cell: { flex: 1, aspectRatio: 0.86, maxWidth: 56, borderRadius: 12, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, alignItems: 'center' as const, justifyContent: 'center' as const },
+  active: { borderColor: colors.accent, boxShadow: `0 0 0 3px ${colors.accentSoft}` },
+  error: { borderColor: colors.bad },
+}));

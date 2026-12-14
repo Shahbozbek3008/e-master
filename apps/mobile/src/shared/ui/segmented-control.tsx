@@ -1,0 +1,44 @@
+import { StyleSheet, View } from 'react-native';
+import { haptics } from '@/shared/lib/haptics';
+import { useColors } from '@/shared/theme';
+import { Tap } from './tap';
+import { Text } from './text';
+
+export type Segment<T extends string> = { value: T; label: string };
+
+type SegmentedControlProps<T extends string> = { segments: Segment<T>[]; value: T; onChange: (value: T) => void; label: string };
+
+export function SegmentedControl<T extends string>({ segments, value, onChange, label }: SegmentedControlProps<T>) {
+  const colors = useColors();
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={[styles.track, { backgroundColor: colors.s3 }]}>
+      {segments.map((segment) => {
+        const selected = segment.value === value;
+        return (
+          <Tap
+            key={segment.value}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: selected }}
+            feedback="none"
+            onPress={() => {
+              if (selected) return;
+              haptics.selection();
+              onChange(segment.value);
+            }}
+            style={[styles.segment, selected && [styles.selected, { backgroundColor: colors.s1 }]]}
+          >
+            <Text variant="callout" weight={selected ? 'semibold' : 'medium'}>
+              {segment.label}
+            </Text>
+          </Tap>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  track: { flexDirection: 'row', padding: 2, gap: 2, borderRadius: 9 },
+  segment: { flex: 1, height: 30, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  selected: { boxShadow: '0 1px 3px rgba(0,0,0,0.2)' },
+});
