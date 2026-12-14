@@ -2,12 +2,13 @@ import { formatPhone } from '@e-master/api';
 import { LOCALE_LABELS, LOCALES, type Locale } from '@e-master/i18n';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Bell, CircleCheck, FileText, Globe, LogOut, MapPin, Moon, Send, Shield, Trash2, UserRound } from 'lucide-react-native';
+import { Bell, CircleCheck, FileText, Globe, LogOut, MapPin, MapPinned, Moon, Send, Shield, Trash2, UserRound } from 'lucide-react-native';
 import { useRef } from 'react';
 import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { usePushPermission } from '@/features/notifications';
+import { RegionSheet, useRegionText } from '@/features/region-picker';
 import { useThemeSwitch } from '@/features/theme-switch';
 import { env } from '@/shared/config/env';
 import { links } from '@/shared/config/links';
@@ -33,6 +34,8 @@ export function SettingsView() {
   const push = usePushPermission();
   const themeSheet = useSheet();
   const languageSheet = useSheet();
+  const regionSheet = useSheet();
+  const regionText = useRegionText();
   const switchTheme = useThemeSwitch();
   const { lastTouch } = useThemeTransition();
   const themeOrigin = useRef<Point | null>(null);
@@ -90,7 +93,11 @@ export function SettingsView() {
 
       <ListGroup title={t('app.settings.appearance')}>
         <ListRow icon={Moon} tint="purple" title={t('app.settings.theme')} value={t(`app.settings.themes.${theme}`)} onPress={openThemeSheet} />
+      </ListGroup>
+
+      <ListGroup title={t('app.settings.languageRegion')} footer={t('app.settings.regionHint')}>
         <ListRow icon={Globe} tint="blue" title={t('app.settings.language')} value={LOCALE_LABELS[locale]} onPress={() => languageSheet.current?.open()} />
+        <ListRow icon={MapPinned} tint="green" title={t('app.settings.region')} value={regionText} onPress={() => regionSheet.current?.open()} />
       </ListGroup>
 
       {user && (
@@ -142,6 +149,8 @@ export function SettingsView() {
         }}
         onClose={applyPendingTheme}
       />
+
+      <RegionSheet ref={regionSheet} />
 
       <SelectSheet
         ref={languageSheet}

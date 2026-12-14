@@ -3,7 +3,7 @@ import * as Location from 'expo-location';
 import { useCallback, useState } from 'react';
 import { Alert, Linking } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { isInsideRegion } from '@/entities/district';
+import { isInsideCountry } from '@/entities/district';
 import { toast } from '@/shared/ui';
 
 export function useLocate() {
@@ -25,7 +25,7 @@ export function useLocate() {
       }
       const position = (await Location.getLastKnownPositionAsync({ maxAge: 60_000 })) ?? (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }));
       const point = { lat: position.coords.latitude, lng: position.coords.longitude };
-      if (!isInsideRegion(point)) {
+      if (!isInsideCountry(point)) {
         toast(t('app.location.outside'));
         return null;
       }

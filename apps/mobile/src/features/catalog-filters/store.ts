@@ -1,8 +1,8 @@
-import { DEFAULT_JOB_SORT, type JobSort, type JobsQuery, type MastersQuery } from '@e-master/api';
+import { DEFAULT_JOB_SORT, isDistrictIn, type JobSort, type JobsQuery, type MastersQuery, type RegionSlug } from '@e-master/api';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { ALL, type CategoryValue } from '@/entities/category';
-import { ALL_DISTRICTS, REGION } from '@/entities/district';
+import { ALL_DISTRICTS } from '@/entities/district';
 import { zustandStorage } from '@/shared/lib/storage';
 
 type CatalogFilters = { category: CategoryValue; district: string };
@@ -18,11 +18,11 @@ type FiltersState = {
   setJobs: (patch: Partial<JobsFilters>) => void;
   resetMasters: () => void;
   resetJobs: () => void;
+  followLocation: (district: string) => void;
 };
 
-const BASE: CatalogFilters = { category: ALL, district: ALL_DISTRICTS };
-const MASTERS: MastersFilters = { ...BASE, q: '' };
-const JOBS: JobsFilters = { ...BASE, sort: DEFAULT_JOB_SORT };
+const MASTERS: MastersFilters = { category: ALL, district: ALL_DISTRICTS, q: '' };
+const JOBS: JobsFilters = { category: ALL, district: ALL_DISTRICTS, sort: DEFAULT_JOB_SORT };
 
 export const useFilters = create<FiltersState>()(
   persist(
@@ -33,6 +33,7 @@ export const useFilters = create<FiltersState>()(
       setJobs: (patch) => set((state) => ({ jobs: { ...state.jobs, ...patch } })),
       resetMasters: () => set({ masters: MASTERS }),
       resetJobs: () => set((state) => ({ jobs: { ...JOBS, sort: state.jobs.sort } })),
+      followLocation: (district) => set((state) => ({ masters: { ...state.masters, district }, jobs: { ...state.jobs, district } })),
     }),
     {
       name: 'filters',
@@ -42,14 +43,15 @@ export const useFilters = create<FiltersState>()(
   ),
 );
 
-const base = ({ category, district }: CatalogFilters) => ({
-  region: REGION,
-  category: category === ALL ? undefined : category,
-  district: district === ALL_DISTRICTS ? undefined : district,
-});
+export const activeDistrict = (region: RegionSlug, district: string) => (isDistrictIn(region, district) ? district : ALL_DISTRICTS);
 
-export const toMastersQuery = (filters: MastersFilters, q: string): MastersQuery => ({ ...base(filters), q: q.trim() || undefined });
+const base = ({ category, district }: CatalogFilters, region: RegionSlug) => {
+  const active = activeDistrict(region, district);
+  return { region, category: category === ALL ? undefined : category, district: active === ALL_DISTRICTS ? undefined : active };
+};
 
-export const toJobsQuery = (filters: JobsFilters): JobsQuery => ({ ...base(filters), sort: filters.sort });
+export const toMastersQuery = (filters: MastersFilters, q: string, region: RegionSlug): MastersQuery => ({ ...base(filters, region), q: q.trim() || undefined });
 
-export const isFiltered = ({ category, district }: CatalogFilters) => category !== ALL || district !== ALL_DISTRICTS;
+export const toJobsQuery = (filters: JobsFilters, region: RegionSlug): JobsQuery => ({ ...base(filters, region), sort: filters.sort });
+
+export const isFiltered = ({ category, district }: CatalogFilters, region: RegionSlug) => category !== ALL || activeDistrict(region, district) !== ALL_DISTRICTS;

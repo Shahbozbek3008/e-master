@@ -5,9 +5,9 @@ import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { MasterCard, useMastersList } from '@/entities/master';
-import { useDistrictName } from '@/entities/district';
+import { useDistrictName, useRegion } from '@/entities/district';
 import { CallMasterButton } from '@/features/contact';
-import { FilterBar, isFiltered, SearchField, toMastersQuery, useDebounced, useFilters } from '@/features/catalog-filters';
+import { activeDistrict, FilterBar, isFiltered, SearchField, toMastersQuery, useDebounced, useFilters } from '@/features/catalog-filters';
 import { NotificationsButton } from '@/features/notifications';
 import { radius, space, useColors } from '@/shared/theme';
 import { EmptyState, ErrorState, RefreshIndicator, SearchHeader, Skeleton, SkeletonList, Stagger, Text, useSearchHeader } from '@/shared/ui';
@@ -38,8 +38,10 @@ export function MastersCatalog() {
   const setFilters = useFilters((state) => state.setMasters);
   const resetFilters = useFilters((state) => state.resetMasters);
   const districtName = useDistrictName();
+  const region = useRegion();
+  const district = activeDistrict(region, filters.district);
   const q = useDebounced(filters.q);
-  const query = useMemo(() => toMastersQuery(filters, q), [filters, q]);
+  const query = useMemo(() => toMastersQuery(filters, q, region), [filters, q, region]);
   const list = useMastersList(query);
   const items = useMemo(() => list.data?.pages.flatMap((page) => page.items) ?? [], [list.data]);
   const total = list.data?.pages[0]?.total ?? 0;
@@ -50,10 +52,10 @@ export function MastersCatalog() {
 
   const header = (
     <View style={styles.header}>
-      <FilterBar category={filters.category} district={filters.district} onChange={setFilters} />
+      <FilterBar category={filters.category} district={district} onChange={setFilters} />
       {list.isSuccess && (
         <Text variant="footnote" tone="fg3" tabular>
-          {t('app.masters.count', { count: total, district: districtName(filters.district) })}
+          {t('app.masters.count', { count: total, district: districtName(district) })}
         </Text>
       )}
     </View>
@@ -81,7 +83,7 @@ export function MastersCatalog() {
               illustration="search"
               title={t('ui.noResults')}
               text={t('masters.empty')}
-              action={isFiltered(filters) || searching ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined}
+              action={isFiltered(filters, region) || searching ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined}
             />
           )
         }

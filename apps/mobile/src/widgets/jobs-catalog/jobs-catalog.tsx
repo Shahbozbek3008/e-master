@@ -4,10 +4,10 @@ import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { useDistrictName } from '@/entities/district';
+import { useDistrictName, useRegion } from '@/entities/district';
 import { JobCard, useJobsList } from '@/entities/job';
 import { useSession } from '@/entities/session';
-import { FilterBar, isFiltered, toJobsQuery, useFilters } from '@/features/catalog-filters';
+import { activeDistrict, FilterBar, isFiltered, toJobsQuery, useFilters } from '@/features/catalog-filters';
 import { useNow } from '@/shared/lib/use-now';
 import { radius, space, useColors } from '@/shared/theme';
 import { EmptyState, ErrorState, RefreshIndicator, SegmentedControl, Skeleton, SkeletonList, Stagger, Text } from '@/shared/ui';
@@ -26,8 +26,10 @@ export function JobsCatalog() {
   const setFilters = useFilters((state) => state.setJobs);
   const resetFilters = useFilters((state) => state.resetJobs);
   const districtName = useDistrictName();
+  const region = useRegion();
+  const district = activeDistrict(region, filters.district);
   const [mode, setMode] = useState<Mode>('list');
-  const query = useMemo(() => toJobsQuery(filters), [filters]);
+  const query = useMemo(() => toJobsQuery(filters, region), [filters, region]);
   const list = useJobsList(query, viewer);
   const items = useMemo(() => list.data?.pages.flatMap((page) => page.items) ?? [], [list.data]);
   const total = list.data?.pages[0]?.total ?? 0;
@@ -44,10 +46,10 @@ export function JobsCatalog() {
         value={mode}
         onChange={setMode}
       />
-      <FilterBar category={filters.category} district={filters.district} onChange={setFilters} />
+      <FilterBar category={filters.category} district={district} onChange={setFilters} />
       {list.isSuccess && (
         <Text variant="footnote" tone="fg3" tabular>
-          {t('app.jobs.count', { count: total, district: districtName(filters.district) })}
+          {t('app.jobs.count', { count: total, district: districtName(district) })}
         </Text>
       )}
     </View>
@@ -77,7 +79,7 @@ export function JobsCatalog() {
             ) : list.isError ? (
               <ErrorState onRetry={() => void list.refetch()} />
             ) : (
-              <EmptyState title={t('ui.noResults')} illustration="search" text={t('jobs.empty')} action={isFiltered(filters) ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined} />
+              <EmptyState title={t('ui.noResults')} illustration="search" text={t('jobs.empty')} action={isFiltered(filters, region) ? { label: t('common.resetFilters'), onPress: resetFilters } : undefined} />
             )
           }
           onEndReached={() => list.hasNextPage && !list.isFetchingNextPage && void list.fetchNextPage()}

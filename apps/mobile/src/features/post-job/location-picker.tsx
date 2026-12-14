@@ -4,14 +4,13 @@ import { useRef } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Marker } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
-import { districtAt, useDistrictLabel, isInsideRegion, regionCenter } from '@/entities/district';
+import { districtAt, isInsideCountry, regionCenter, regionSpanKm, useDistrictLabel, useRegion } from '@/entities/district';
 import { useLocate } from '@/features/location';
 import { haptics } from '@/shared/lib/haptics';
 import { radius, size, space, useColors } from '@/shared/theme';
 import { Map, regionAround, Tap, Text, toast, type MapHandle } from '@/shared/ui';
 
 const MAP_HEIGHT = 240;
-const CITY_KM = 22;
 const PIN_KM = 2;
 
 type LocationPickerProps = { value: GeoPoint | null; onChange: (point: GeoPoint) => void; error?: string };
@@ -22,10 +21,11 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
   const colors = useColors();
   const map = useRef<MapHandle>(null);
   const { locate, busy } = useLocate();
+  const region = useRegion();
   const district = value ? districtAt(value) : null;
 
   const place = (point: GeoPoint) => {
-    if (!isInsideRegion(point)) {
+    if (!isInsideCountry(point)) {
       toast(t('app.location.outside'));
       return;
     }
@@ -46,7 +46,7 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
         <Map
           ref={map}
           style={StyleSheet.absoluteFill}
-          initialRegion={regionAround(value ?? regionCenter(), value ? PIN_KM : CITY_KM)}
+          initialRegion={regionAround(value ?? regionCenter(region), value ? PIN_KM : regionSpanKm(region))}
           onPress={(event) => place({ lat: event.nativeEvent.coordinate.latitude, lng: event.nativeEvent.coordinate.longitude })}
         >
           {value && (

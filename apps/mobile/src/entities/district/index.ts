@@ -1,2 +1,3 @@
-export { ALL_DISTRICTS, districtAt, isInsideRegion, REGION, regionCenter } from './region';
-export { useDistrictLabel, useDistrictName, useDistrictOptions } from './use-district-options';
+export { useLocation, useRegion } from './location';
+export { ALL_DISTRICTS, districtAt, isInsideCountry, regionCenter, regionLabel, regionSpanKm } from './region';
+export { useDistrictKindLabel, useDistrictLabel, useDistrictName, useDistrictOptions, workRegionOf } from './use-district-options';

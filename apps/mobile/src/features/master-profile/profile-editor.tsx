@@ -6,7 +6,7 @@ import { Controller, useForm, type Control } from 'react-hook-form';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { CategoryIcon, useCategoryOptions, type CategoryValue } from '@/entities/category';
-import { useDistrictOptions } from '@/entities/district';
+import { useDistrictOptions, useRegion, workRegionOf } from '@/entities/district';
 import { useSession } from '@/entities/session';
 import { MediaGrid, useMediaUploads } from '@/features/media-upload';
 import { api, queryKeys, useErrorMessage } from '@/shared/api';
@@ -53,7 +53,8 @@ export function ProfileEditor({ profile, header, bottomInset }: ProfileEditorPro
   const categorySheet = useSheet();
   const unitSheet = useSheet();
   const categories = useCategoryOptions({ withAll: false });
-  const districts = useDistrictOptions({ withAll: false });
+  const region = useRegion();
+  const districts = useDistrictOptions({ withAll: false, region: workRegionOf(profile?.districts, region) });
   const uploads = useMediaUploads(profile?.media ?? []);
   const [savedMedia, setSavedMedia] = useState(() => uploads.mediaIds.join());
 

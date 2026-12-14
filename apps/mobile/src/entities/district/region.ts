@@ -1,26 +1,22 @@
-import { ALL_DISTRICTS, DEFAULT_REGION, districtName, districtsOf, getRegion, nearestDistrict, regionName, type GeoPoint } from '@e-master/api';
+import { ALL_DISTRICTS, DEFAULT_REGION, districtName, getDistrict, getRegion, nearestDistrict, regionName, type GeoPoint, type RegionSlug } from '@e-master/api';
 import type { Locale } from '@e-master/i18n';
-
-export const REGION = DEFAULT_REGION;
 
 export { ALL_DISTRICTS };
 
-export const regionCenter = () => getRegion(REGION).center;
+const COUNTRY = { south: 37.1, north: 45.6, west: 55.9, east: 73.2 };
+const CITY_KM = 22;
+const REGION_KM = 140;
+
+export const regionCenter = (region: RegionSlug) => getRegion(region).center;
+
+export const regionSpanKm = (region: RegionSlug) => (region === DEFAULT_REGION ? CITY_KM : REGION_KM);
 
 export const districtLabel = (slug: string, locale: Locale) => districtName(slug, locale);
 
-export const regionLabel = (locale: Locale, variant: 'full' | 'short' = 'short') => regionName(REGION, locale, variant);
+export const isCity = (slug: string) => getDistrict(slug)?.kind === 'city';
 
-export const regionDistricts = () => districtsOf(REGION);
+export const regionLabel = (region: RegionSlug, locale: Locale, variant: 'full' | 'short' = 'short') => regionName(region, locale, variant);
 
-export const districtAt = (point: GeoPoint) => nearestDistrict(point, REGION).slug;
+export const districtAt = (point: GeoPoint) => nearestDistrict(point).slug;
 
-const BOUNDS_KM = 35;
-const KM_PER_DEGREE = 111;
-
-export function isInsideRegion(point: GeoPoint) {
-  const center = regionCenter();
-  const dLat = (point.lat - center.lat) * KM_PER_DEGREE;
-  const dLng = (point.lng - center.lng) * KM_PER_DEGREE * Math.cos((center.lat * Math.PI) / 180);
-  return Math.hypot(dLat, dLng) <= BOUNDS_KM;
-}
+export const isInsideCountry = ({ lat, lng }: GeoPoint) => lat >= COUNTRY.south && lat <= COUNTRY.north && lng >= COUNTRY.west && lng <= COUNTRY.east;

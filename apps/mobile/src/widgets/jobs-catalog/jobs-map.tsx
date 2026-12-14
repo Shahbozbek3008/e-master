@@ -1,10 +1,10 @@
 import { APPROXIMATE_RADIUS_METERS, type JobSummary } from '@e-master/api';
 import { LocateFixed, Lock } from 'lucide-react-native';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Circle } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
-import { regionCenter } from '@/entities/district';
+import { regionCenter, regionSpanKm, useRegion } from '@/entities/district';
 import { JobCard } from '@/entities/job';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { useLocate } from '@/features/location';
@@ -13,7 +13,6 @@ import { radius, size, space, useColors } from '@/shared/theme';
 import { Map, regionAround, Tap, Text, type MapHandle } from '@/shared/ui';
 import { PricePin } from './price-pin';
 
-const CITY_KM = 24;
 const LOCATE_KM = 4;
 
 type JobsMapProps = { jobs: JobSummary[]; onOpen: (id: string) => void; bottomInset: number };
@@ -27,6 +26,11 @@ export function JobsMap({ jobs, onOpen, bottomInset }: JobsMapProps) {
   const requireAuth = useRequireAuth();
   const { locate, busy } = useLocate();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const region = useRegion();
+
+  useEffect(() => {
+    map.current?.animateToRegion(regionAround(regionCenter(region), regionSpanKm(region)), 400);
+  }, [region]);
   const selected = jobs.find((job) => job.id === selectedId) ?? null;
   const negotiable = t('common.negotiable');
 
@@ -37,7 +41,7 @@ export function JobsMap({ jobs, onOpen, bottomInset }: JobsMapProps) {
 
   return (
     <View style={styles.root}>
-      <Map ref={map} style={StyleSheet.absoluteFill} initialRegion={regionAround(regionCenter(), CITY_KM)} onPress={() => setSelectedId(null)}>
+      <Map ref={map} style={StyleSheet.absoluteFill} initialRegion={regionAround(regionCenter(region), regionSpanKm(region))} onPress={() => setSelectedId(null)}>
         {jobs.map((job) =>
           job.approximate ? (
             <Circle
