@@ -4,15 +4,16 @@ import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Bell, CircleCheck, FileText, Globe, LogOut, MapPin, Moon, Send, Shield, Trash2, UserRound } from 'lucide-react-native';
 import { useRef } from 'react';
-import { Linking, ScrollView, StyleSheet, useColorScheme } from 'react-native';
+import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { usePushPermission } from '@/features/notifications';
+import { useThemeSwitch } from '@/features/theme-switch';
 import { env } from '@/shared/config/env';
 import { links } from '@/shared/config/links';
 import { confirm } from '@/shared/lib/confirm';
 import { usePrefs, type ThemePreference } from '@/shared/store/prefs';
-import { useColors, useTheme, useThemeTransition } from '@/shared/theme';
+import { useColors, useThemeTransition, type Point } from '@/shared/theme';
 import { ListGroup, ListRow, SelectSheet, Text, toast, useSheet } from '@/shared/ui';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
@@ -24,7 +25,6 @@ export function SettingsView() {
   const signOut = useSession((state) => state.signOut);
   const requireAuth = useRequireAuth();
   const theme = usePrefs((state) => state.theme);
-  const setTheme = usePrefs((state) => state.setTheme);
   const locale = usePrefs((state) => state.locale);
   const setLocale = usePrefs((state) => state.setLocale);
   const notifyNearby = usePrefs((state) => state.notifyNearby);
@@ -33,21 +33,23 @@ export function SettingsView() {
   const push = usePushPermission();
   const themeSheet = useSheet();
   const languageSheet = useSheet();
-  const scheme = useTheme().scheme;
-  const system = useColorScheme() === 'light' ? 'light' : 'dark';
-  const transition = useThemeTransition();
+  const switchTheme = useThemeSwitch();
+  const { lastTouch } = useThemeTransition();
+  const themeOrigin = useRef<Point | null>(null);
   const pendingTheme = useRef<ThemePreference | null>(null);
   const pendingLanguage = useRef<Locale | null>(null);
   const master = user?.role === 'MASTER';
   const pushOn = push.status === 'granted';
 
+  const openThemeSheet = () => {
+    themeOrigin.current = lastTouch();
+    themeSheet.current?.open();
+  };
+
   const applyPendingTheme = () => {
     const next = pendingTheme.current;
     pendingTheme.current = null;
-    if (!next || next === theme) return;
-    const nextScheme = next === 'system' ? system : next;
-    if (nextScheme === scheme) setTheme(next);
-    else transition(() => setTheme(next));
+    if (next) switchTheme(next, themeOrigin.current ?? undefined);
   };
 
   const applyPendingLanguage = () => {
@@ -87,7 +89,7 @@ export function SettingsView() {
       </ListGroup>
 
       <ListGroup title={t('app.settings.appearance')}>
-        <ListRow icon={Moon} tint="purple" title={t('app.settings.theme')} value={t(`app.settings.themes.${theme}`)} onPress={() => themeSheet.current?.open()} />
+        <ListRow icon={Moon} tint="purple" title={t('app.settings.theme')} value={t(`app.settings.themes.${theme}`)} onPress={openThemeSheet} />
         <ListRow icon={Globe} tint="blue" title={t('app.settings.language')} value={LOCALE_LABELS[locale]} onPress={() => languageSheet.current?.open()} />
       </ListGroup>
 
