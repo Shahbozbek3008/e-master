@@ -35,7 +35,6 @@ const config: ExpoConfig = {
     package: id,
     permissions: ['ACCESS_FINE_LOCATION', 'CAMERA', 'POST_NOTIFICATIONS'],
     blockedPermissions: ['ACCESS_BACKGROUND_LOCATION', 'RECORD_AUDIO'],
-    config: { googleMaps: { apiKey: process.env.GOOGLE_MAPS_KEY } },
     intentFilters: [
       {
         action: 'VIEW',
@@ -58,13 +57,14 @@ const config: ExpoConfig = {
     'expo-web-browser',
     'expo-image',
     'expo-video',
+    '@maplibre/maplibre-react-native',
     ['expo-splash-screen', { backgroundColor: '#FAFAF8', dark: { backgroundColor: '#17212B' }, imageWidth: 120 }],
     ['expo-location', { locationWhenInUsePermission: 'Obyekt joyini tez belgilash va yaqin e’lonlarni ko‘rsatish uchun.' }],
     ['expo-image-picker', { photosPermission: 'Rasm va videolarni e’lon yoki profilga qo‘shish uchun.', cameraPermission: 'E’lon va ishlaringiz rasmlarini olish uchun.' }],
     ['expo-notifications', { color: '#F4A93B' }],
   ],
   experiments: { typedRoutes: true },
-  extra: { domain, apiMode: process.env.EXPO_PUBLIC_API_MODE ?? 'mock', androidMaps: Boolean(process.env.GOOGLE_MAPS_KEY) },
+  extra: { domain, apiMode: process.env.EXPO_PUBLIC_API_MODE ?? 'mock' },
 };
 
 export default config;

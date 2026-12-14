@@ -29,7 +29,7 @@ export { Tap } from './tap';
 export { Text, type TextProps, type TextTone } from './text';
 export { TextField, type TextFieldProps } from './text-field';
 export { toast, ToastHost, useToastOffset } from './toast';
-export { Map, regionAround, type MapHandle } from './map';
+export { Map, MapCircle, MapMarker, PinMark, type MapHandle } from './map';
 export { SelectField } from './select-field';
 export { ChipGroup } from './chip-group';
 export { MediaPager } from './media-pager';

@@ -2,13 +2,12 @@ import type { GeoPoint } from '@e-master/api';
 import { LocateFixed, MapPin } from 'lucide-react-native';
 import { useRef } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { Marker } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
 import { districtAt, isInsideCountry, regionCenter, regionSpanKm, useDistrictLabel, useRegion } from '@/entities/district';
 import { useLocate } from '@/features/location';
 import { haptics } from '@/shared/lib/haptics';
 import { radius, size, space, useColors } from '@/shared/theme';
-import { Map, regionAround, Tap, Text, toast, type MapHandle } from '@/shared/ui';
+import { Map, MapMarker, PinMark, Tap, Text, toast, type MapHandle } from '@/shared/ui';
 
 const MAP_HEIGHT = 240;
 const PIN_KM = 2;
@@ -37,7 +36,7 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
     const point = await locate();
     if (!point) return;
     place(point);
-    map.current?.animateToRegion(regionAround(point, PIN_KM), 350);
+    map.current?.flyTo(point, PIN_KM);
   };
 
   return (
@@ -46,16 +45,14 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
         <Map
           ref={map}
           style={StyleSheet.absoluteFill}
-          initialRegion={regionAround(value ?? regionCenter(region), value ? PIN_KM : regionSpanKm(region))}
-          onPress={(event) => place({ lat: event.nativeEvent.coordinate.latitude, lng: event.nativeEvent.coordinate.longitude })}
+          center={value ?? regionCenter(region)}
+          km={value ? PIN_KM : regionSpanKm(region)}
+          onPress={place}
         >
           {value && (
-            <Marker
-              coordinate={{ latitude: value.lat, longitude: value.lng }}
-              draggable
-              onDragEnd={(event) => place({ lat: event.nativeEvent.coordinate.latitude, lng: event.nativeEvent.coordinate.longitude })}
-              pinColor={colors.accent}
-            />
+            <MapMarker id="pin" point={value}>
+              <PinMark />
+            </MapMarker>
           )}
         </Map>
         <Tap

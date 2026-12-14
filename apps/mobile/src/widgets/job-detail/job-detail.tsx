@@ -2,7 +2,6 @@ import { APPROXIMATE_RADIUS_METERS, type JobDetail } from '@e-master/api';
 import { router, Stack } from 'expo-router';
 import { Flag, Navigation, Pencil, Share2 } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Circle, Marker } from 'react-native-maps';
 import { useTranslations } from 'use-intl';
 import { useDistrictLabel } from '@/entities/district';
 import { JobStatusBadge } from '@/entities/job';
@@ -15,7 +14,7 @@ import { useRelativeTime } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
 import { radius, space, useColors } from '@/shared/theme';
-import { BOTTOM_BAR_HEIGHT, Button, Card, IconButton, Map, MediaPager, regionAround, Section, Text, useSheet } from '@/shared/ui';
+import { BOTTOM_BAR_HEIGHT, Button, Card, IconButton, Map, MapCircle, MapMarker, MediaPager, PinMark, Section, Text, useSheet } from '@/shared/ui';
 
 const PAGER_HEIGHT = 260;
 const MAP_HEIGHT = 180;
@@ -45,7 +44,6 @@ export function JobDetailView({ job }: { job: JobDetail }) {
   const requireAuth = useRequireAuth();
   const guest = useSession((state) => state.status !== 'authed');
   const reportSheet = useSheet();
-  const point = { latitude: job.location.lat, longitude: job.location.lng };
 
   const facts = [
     { label: t('job.district'), value: districtLabel(job.district) },
@@ -95,11 +93,13 @@ export function JobDetailView({ job }: { job: JobDetail }) {
 
           <Section title={job.approximate ? t('jobs.approximateArea') : t('job.addressExact')}>
             <View style={[styles.map, { borderColor: colors.line }]}>
-              <Map style={StyleSheet.absoluteFill} initialRegion={regionAround(job.location, MAP_KM)} scrollEnabled={false} zoomEnabled={false} showsUserLocation={false}>
+              <Map style={StyleSheet.absoluteFill} center={job.location} km={MAP_KM} interactive={false} showsUser={false}>
                 {job.approximate ? (
-                  <Circle center={point} radius={APPROXIMATE_RADIUS_METERS} strokeColor={colors.accent} strokeWidth={1} fillColor={colors.accentSoft} />
+                  <MapCircle id="area" center={job.location} meters={APPROXIMATE_RADIUS_METERS} stroke={colors.accent} fill={colors.accentSoft} />
                 ) : (
-                  <Marker coordinate={point} pinColor={colors.accent} />
+                  <MapMarker id="pin" point={job.location}>
+                    <PinMark />
+                  </MapMarker>
                 )}
               </Map>
             </View>

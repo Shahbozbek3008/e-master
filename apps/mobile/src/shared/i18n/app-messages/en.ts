@@ -64,7 +64,6 @@ export const en: AppDictionary = {
     deniedText: 'You can allow it in your phone settings.',
     openSettings: 'Open Settings',
     failed: 'Couldn’t determine your location',
-    mapUnavailable: 'The map isn’t available yet',
   },
   contact: {
     priceFrom: 'Price from',

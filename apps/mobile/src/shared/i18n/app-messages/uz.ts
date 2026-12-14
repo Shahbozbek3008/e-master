@@ -62,7 +62,6 @@ export const uz = {
     deniedText: 'Ruxsatni telefon sozlamalarida yoqishingiz mumkin.',
     openSettings: 'Sozlamalarni ochish',
     failed: 'Joylashuvni aniqlab bo‘lmadi',
-    mapUnavailable: 'Xarita hozircha mavjud emas',
   },
   contact: {
     priceFrom: 'Narx, dan',

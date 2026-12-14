@@ -64,7 +64,6 @@ export const ru: AppDictionary = {
     deniedText: 'Разрешение можно включить в настройках телефона.',
     openSettings: 'Открыть настройки',
     failed: 'Не удалось определить местоположение',
-    mapUnavailable: 'Карта пока недоступна',
   },
   contact: {
     priceFrom: 'Цена, от',
