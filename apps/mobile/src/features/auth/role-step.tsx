@@ -9,7 +9,7 @@ import { haptics } from '@/shared/lib/haptics';
 import { makeStyles, radius, space, surface, useColors } from '@/shared/theme';
 import { Button, Tap, Text, toast } from '@/shared/ui';
 import { AuthStep } from './auth-step';
-import { useAuthFlow } from './flow-store';
+import { linkedGoogleTicket, useAuthFlow } from './flow-store';
 import { useCompleteSignIn } from './use-complete-sign-in';
 
 type PublicRole = Exclude<Role, 'ADMIN'>;
@@ -30,7 +30,7 @@ export function RoleStep() {
   const submit = useMutation({
     mutationFn: (picked: PublicRole) => {
       const { phone, code } = useAuthFlow.getState();
-      return api().auth.verifyOtp({ phone, code, role: picked });
+      return api().auth.verifyOtp({ phone, code, role: picked, googleTicket: linkedGoogleTicket() });
     },
     onSuccess: async (result) => {
       if (result.token && result.user) await complete(result.token, result.user, true);

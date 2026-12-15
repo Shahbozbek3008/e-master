@@ -69,6 +69,7 @@ export function RenameForm() {
             )}
           />
           <TextField label={t('profile.phoneLabel')} value={formatPhone(user.phone)} editable={false} hint={t('app.editProfile.phoneHint')} />
+          {user.email && <TextField label={t('app.editProfile.google')} value={user.email} editable={false} />}
         </Section>
         <Button label={t('common.save')} block loading={save.isPending} disabled={!formState.isDirty} onPress={() => void submit()} />
       </ScrollView>

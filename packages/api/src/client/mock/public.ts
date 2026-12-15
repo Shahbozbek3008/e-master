@@ -27,7 +27,8 @@ import {
   type MasterRow,
   type UserRow,
 } from "./fixtures";
-import { database, delay, nextId, sessions, uploads } from "./store";
+import { readGoogleIdToken } from "./google";
+import { database, delay, googleTickets, nextId, sessions, uploads } from "./store";
 
 const PAGE_SIZE = 20;
 const DAY = 86_400_000;
@@ -66,8 +67,15 @@ const toSession = (user: UserRow): SessionUser => ({
   id: user.id,
   phone: user.phone,
   name: user.name,
+  email: user.email ?? null,
   role: user.role,
 });
+
+const issueSession = (user: UserRow) => {
+  const issued = crypto.randomUUID();
+  sessions().set(issued, user.id);
+  return issued;
+};
 
 function paginate<T>(items: T[], cursor?: string): Page<T> {
   const start = cursor ? Number(cursor) : 0;
@@ -204,9 +212,12 @@ export function createMockPublicApi(token: string | null): PublicApi {
           throw new ApiError(422, "INVALID_PHONE", "Invalid phone number");
         return delay({ resendIn: RESEND_SECONDS });
       },
-      verifyOtp: async ({ phone, code, role }) => {
+      verifyOtp: async ({ phone, code, role, googleTicket }) => {
         if (!CODE_PATTERN.test(code))
           throw new ApiError(422, "INVALID_CODE", "Invalid code");
+        const google = googleTicket ? googleTickets().get(googleTicket) : undefined;
+        if (googleTicket && !google)
+          throw new ApiError(401, "INVALID_TOKEN", "Google sign-in expired");
         const number = fullPhone(phone);
         let user = db.users.find((item) => item.phone === number);
         if (user?.status === "BLOCKED")
@@ -224,13 +235,30 @@ export function createMockPublicApi(token: string | null): PublicApi {
           };
           db.users.push(user);
         }
-        const issued = crypto.randomUUID();
-        sessions().set(issued, user.id);
+        if (google) {
+          user.googleId = google.sub;
+          user.email = google.email;
+          user.name ??= google.name;
+          googleTickets().delete(googleTicket!);
+        }
         return delay({
-          token: issued,
+          token: issueSession(user),
           user: toSession(user),
           needsRole: false,
         });
+      },
+      google: async ({ idToken }) => {
+        const identity = readGoogleIdToken(idToken);
+        if (!identity)
+          throw new ApiError(401, "INVALID_TOKEN", "Invalid Google token");
+        const user = db.users.find((item) => item.googleId === identity.sub);
+        if (user?.status === "BLOCKED")
+          throw new ApiError(403, "BLOCKED", "Account is blocked");
+        if (user)
+          return delay({ token: issueSession(user), user: toSession(user), ticket: null, email: null });
+        const ticket = crypto.randomUUID();
+        googleTickets().set(ticket, identity);
+        return delay({ token: null, user: null, ticket, email: identity.email });
       },
       me: async () => {
         const user = viewer();

@@ -170,6 +170,7 @@ export const uz = {
     REASON_REQUIRED: 'Sababni tanlang',
     INVALID_CREDENTIALS: 'Email yoki parol noto‘g‘ri',
     VALIDATION: 'Maydonlarni to‘g‘ri to‘ldiring',
+    INVALID_TOKEN: 'Google orqali kirib bo‘lmadi. Qayta urinib ko‘ring.',
   },
   auth: {
     phoneTitle: 'Kirish',
@@ -194,6 +195,11 @@ export const uz = {
     welcomeUser: 'Xush kelibsiz! Endi raqam va manzillar ochiq.',
     welcomeMaster: 'Xush kelibsiz! Profilingizni to‘ldiring.',
     signedOut: 'Tizimdan chiqdingiz',
+    google: 'Google bilan davom etish',
+    or: 'yoki',
+    linkTitle: 'Raqamingizni bog‘lang',
+    linkDescription: '{email} uchun raqamingizni bir marta tasdiqlang. Keyingi safar Google bilan bir bosishda kirasiz.',
+    googleUnavailable: 'Google orqali kirish hozircha mavjud emas',
   },
   home: {
     badge: '{region} · foydalanish bepul',

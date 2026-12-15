@@ -8,6 +8,8 @@ import { Button, Text, TextField, toast } from '@/shared/ui';
 import { Agreement } from './agreement';
 import { AuthStep } from './auth-step';
 import { useAuthFlow } from './flow-store';
+import { GoogleButton, OrDivider } from './google-button';
+import { googleSignInAvailable } from './google-id-token';
 
 const PHONE_LENGTH = 9;
 
@@ -15,6 +17,7 @@ export function PhoneStep() {
   const t = useTranslations();
   const errorMessage = useErrorMessage();
   const setPhone = useAuthFlow((state) => state.setPhone);
+  const googleEmail = useAuthFlow((state) => state.googleEmail);
   const [value, setValue] = useState(() => maskPhoneInput(useAuthFlow.getState().phone));
   const [error, setError] = useState<string>();
   const digits = phoneDigits(value);
@@ -30,11 +33,17 @@ export function PhoneStep() {
 
   return (
     <AuthStep
-      title={t('app.auth.phoneTitle')}
-      text={t('app.auth.phoneText')}
+      title={googleEmail ? t('auth.linkTitle') : t('app.auth.phoneTitle')}
+      text={googleEmail ? t('auth.linkDescription', { email: googleEmail }) : t('app.auth.phoneText')}
       footer={
         <>
           <Button label={t('auth.sendCode')} block disabled={digits.length < PHONE_LENGTH} loading={send.isPending} onPress={() => send.mutate()} />
+          {!googleEmail && googleSignInAvailable && (
+            <>
+              <OrDivider />
+              <GoogleButton />
+            </>
+          )}
           <Agreement />
         </>
       }

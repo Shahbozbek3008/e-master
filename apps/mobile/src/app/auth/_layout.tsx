@@ -3,7 +3,7 @@ import { X } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { useTranslations } from 'use-intl';
 import { useAuthIntent } from '@/entities/session';
-import { useCloseAuth } from '@/features/auth';
+import { useAuthFlow, useCloseAuth } from '@/features/auth';
 import { useColors } from '@/shared/theme';
 import { IconButton, useStackOptions } from '@/shared/ui';
 
@@ -20,7 +20,13 @@ function CloseButton() {
 
 export default function AuthStack() {
   const options = useStackOptions();
-  useEffect(() => () => useAuthIntent.getState().set(null), []);
+  useEffect(
+    () => () => {
+      useAuthIntent.getState().set(null);
+      useAuthFlow.getState().clearGoogle();
+    },
+    [],
+  );
   return (
     <Stack screenOptions={{ ...options, title: '' }}>
       <Stack.Screen name="phone" options={{ headerLeft: () => <CloseButton /> }} />

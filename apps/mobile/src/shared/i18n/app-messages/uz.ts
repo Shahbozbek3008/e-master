@@ -169,6 +169,7 @@ export const uz = {
     title: 'Profilni tahrirlash',
     personal: 'Shaxsiy ma’lumotlar',
     namePlaceholder: 'Ismingiz va familiyangiz',
+    google: 'Google akkaunt',
     phoneHint: 'Raqamni o‘zgartirish uchun yordam xizmatiga yozing.',
   },
   settings: {

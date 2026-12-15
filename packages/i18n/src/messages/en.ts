@@ -172,6 +172,7 @@ export const en: Messages = {
     REASON_REQUIRED: 'Choose a reason',
     INVALID_CREDENTIALS: 'Wrong email or password',
     VALIDATION: 'Please fill in the fields correctly',
+    INVALID_TOKEN: 'Couldn’t sign in with Google. Please try again.',
   },
   auth: {
     phoneTitle: 'Sign in',
@@ -196,6 +197,11 @@ export const en: Messages = {
     welcomeUser: 'Welcome! Phone numbers and addresses are now visible.',
     welcomeMaster: 'Welcome! Please complete your profile.',
     signedOut: 'You have signed out',
+    google: 'Continue with Google',
+    or: 'or',
+    linkTitle: 'Add your phone number',
+    linkDescription: 'Confirm your number once for {email}. Next time, sign in with Google in one tap.',
+    googleUnavailable: 'Google sign-in isn’t available yet',
   },
   home: {
     badge: '{region} · free to use',

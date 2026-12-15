@@ -4,6 +4,8 @@ type Variant = 'development' | 'preview' | 'production';
 
 const variant = (process.env.APP_VARIANT ?? 'development') as Variant;
 const domain = process.env.APP_DOMAIN ?? 'e-usta.uz';
+const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
+const googleIosScheme = googleIosClientId ? `com.googleusercontent.apps.${googleIosClientId.replace('.apps.googleusercontent.com', '')}` : null;
 
 const VARIANTS: Record<Variant, { name: string; id: string }> = {
   development: { name: 'e-usta Dev', id: 'uz.eusta.app.dev' },
@@ -68,6 +70,7 @@ const config: ExpoConfig = {
     ['expo-location', { locationWhenInUsePermission: 'Obyekt joyini tez belgilash va yaqin e’lonlarni ko‘rsatish uchun.' }],
     ['expo-image-picker', { photosPermission: 'Rasm va videolarni e’lon yoki profilga qo‘shish uchun.', cameraPermission: 'E’lon va ishlaringiz rasmlarini olish uchun.' }],
     ['expo-notifications', { icon: './assets/images/notification-icon.png', color: '#F4A93B' }],
+    ...(googleIosScheme ? [['@react-native-google-signin/google-signin', { iosUrlScheme: googleIosScheme }] as [string, object]] : []),
   ],
   experiments: { typedRoutes: true },
   extra: { domain, apiMode: process.env.EXPO_PUBLIC_API_MODE ?? 'mock' },

@@ -34,7 +34,7 @@ export function buildMedia(prefix: string, category: Category | 'GENERAL', photo
   });
 }
 
-export type UserRow = { id: string; phone: string; name: string | null; role: Role; status: ModStatus; createdAt: string };
+export type UserRow = { id: string; phone: string; name: string | null; email?: string | null; googleId?: string | null; role: Role; status: ModStatus; createdAt: string };
 
 export type MasterRow = MasterTerms & {
   userId: string;

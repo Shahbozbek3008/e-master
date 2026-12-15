@@ -171,6 +171,7 @@ export const en: AppDictionary = {
     title: 'Edit profile',
     personal: 'Personal details',
     namePlaceholder: 'Your full name',
+    google: 'Google account',
     phoneHint: 'To change your number, contact support.',
   },
   settings: {

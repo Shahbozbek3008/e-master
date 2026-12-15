@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { CityPicker } from '@/features/city-picker/city-picker';
 import { routing } from '@/i18n/routing';
-import { getViewer } from '@/server/api';
+import { getViewer, googleAuthConfig } from '@/server/api';
 import { readDistrict } from '@/server/region';
 import { MobileTabBar } from '@/widgets/mobile-tab-bar/mobile-tab-bar';
 import { SiteFooter } from '@/widgets/site-footer/site-footer';
@@ -61,7 +61,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <body className="bg-bg pb-[72px] font-sans text-fg antialiased md:pb-0">
         {!store.has(PRELOADER_COOKIE) && <Preloader label={t('label')} />}
         <NextIntlClientProvider>
-          <Providers viewer={viewer} region={region} district={district}>
+          <Providers viewer={viewer} region={region} district={district} google={googleAuthConfig()}>
             {/* Mobile-only location strip above the header: the bar itself is too tight.
                 Not sticky — it scrolls away and the header sticks to the top. */}
             <div className="border-b border-line bg-bg-2 md:hidden">

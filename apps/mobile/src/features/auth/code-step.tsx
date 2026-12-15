@@ -11,7 +11,7 @@ import { space } from '@/shared/theme';
 import { Button, Text, toast } from '@/shared/ui';
 import { AuthStep } from './auth-step';
 import { CodeInput } from './code-input';
-import { useAuthFlow } from './flow-store';
+import { linkedGoogleTicket, useAuthFlow } from './flow-store';
 import { useCompleteSignIn } from './use-complete-sign-in';
 
 const CODE_LENGTH = 6;
@@ -26,7 +26,7 @@ export function CodeStep() {
   const [error, setError] = useState<string>();
 
   const verify = useMutation({
-    mutationFn: (code: string) => api().auth.verifyOtp({ phone, code }),
+    mutationFn: (code: string) => api().auth.verifyOtp({ phone, code, googleTicket: linkedGoogleTicket() }),
     onSuccess: async (result, code) => {
       if (result.needsRole) {
         setCode(code);

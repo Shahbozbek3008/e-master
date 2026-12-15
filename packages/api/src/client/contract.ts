@@ -29,9 +29,11 @@ import type {
 } from '../model';
 
 export type OtpRequest = { phone: string };
-export type OtpVerify = { phone: string; code: string; role?: Exclude<Role, 'ADMIN'> };
+export type OtpVerify = { phone: string; code: string; role?: Exclude<Role, 'ADMIN'>; googleTicket?: string };
 export type OtpResult = { resendIn: number };
 export type VerifyResult = { token: string | null; user: SessionUser | null; needsRole: boolean };
+export type GoogleSignIn = { idToken: string };
+export type GoogleResult = { token: string; user: SessionUser; ticket: null; email: null } | { token: null; user: null; ticket: string; email: string };
 
 export type UploadRequest = { kind: MediaKind; contentType: string; size: number };
 export type UploadTicket = { uploadUrl: string; media: Media };
@@ -40,6 +42,7 @@ export interface PublicApi {
   auth: {
     requestOtp(input: OtpRequest): Promise<OtpResult>;
     verifyOtp(input: OtpVerify): Promise<VerifyResult>;
+    google(input: GoogleSignIn): Promise<GoogleResult>;
     me(): Promise<SessionUser | null>;
     logout(): Promise<void>;
   };

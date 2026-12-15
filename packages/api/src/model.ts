@@ -127,6 +127,7 @@ export type SessionUser = {
   id: string;
   phone: string;
   name: string | null;
+  email: string | null;
   role: Role;
 };
 

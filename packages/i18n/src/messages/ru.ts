@@ -172,6 +172,7 @@ export const ru: Messages = {
     REASON_REQUIRED: 'Выберите причину',
     INVALID_CREDENTIALS: 'Неверный email или пароль',
     VALIDATION: 'Заполните поля корректно',
+    INVALID_TOKEN: 'Не удалось войти через Google. Попробуйте ещё раз.',
   },
   auth: {
     phoneTitle: 'Вход',
@@ -196,6 +197,11 @@ export const ru: Messages = {
     welcomeUser: 'Добро пожаловать! Номера и адреса теперь открыты.',
     welcomeMaster: 'Добро пожаловать! Заполните профиль.',
     signedOut: 'Вы вышли из системы',
+    google: 'Продолжить с Google',
+    or: 'или',
+    linkTitle: 'Привяжите номер',
+    linkDescription: 'Подтвердите номер для {email} один раз. Дальше будете входить через Google в одно касание.',
+    googleUnavailable: 'Вход через Google пока недоступен',
   },
   home: {
     badge: '{region} · бесплатно',

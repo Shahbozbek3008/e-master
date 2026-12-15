@@ -171,6 +171,7 @@ export const ru: AppDictionary = {
     title: 'Редактировать профиль',
     personal: 'Личные данные',
     namePlaceholder: 'Ваши имя и фамилия',
+    google: 'Аккаунт Google',
     phoneHint: 'Чтобы сменить номер, напишите в поддержку.',
   },
   settings: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { AuthDialog, AuthProvider, AuthUrlTrigger } from "@/features/auth";
+import { AuthDialog, AuthProvider, AuthUrlTrigger, type GoogleAuthConfig } from "@/features/auth";
 import { RegionProvider } from "@/shared/region";
 import { ProgressProvider } from "@bprogress/next/app";
 import type { RegionSlug, SessionUser } from "@e-master/api";
@@ -12,6 +12,7 @@ interface ProvidersProps {
   viewer: SessionUser | null;
   region: RegionSlug;
   district: string;
+  google: GoogleAuthConfig;
   children: ReactNode;
 }
 
@@ -41,6 +42,7 @@ export function Providers({
   viewer,
   region,
   district,
+  google,
   children,
 }: ProvidersProps) {
   return (
@@ -56,7 +58,7 @@ export function Providers({
           <RegionProvider initial={region} initialDistrict={district}>
             <AuthProvider viewer={viewer}>
               {children}
-              <AuthDialog />
+              <AuthDialog google={google} />
               <Suspense>
                 <AuthUrlTrigger />
               </Suspense>

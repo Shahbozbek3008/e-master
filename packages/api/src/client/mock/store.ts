@@ -1,7 +1,8 @@
 import type { Media } from '../../model';
+import type { GoogleIdentity } from './google';
 import { type Database, seedDatabase } from './fixtures';
 
-type MockState = { version: number; db: Database; sessions: Map<string, string>; uploads: Map<string, Media>; sequence: number };
+type MockState = { version: number; db: Database; sessions: Map<string, string>; uploads: Map<string, Media>; googleTickets?: Map<string, GoogleIdentity>; sequence: number };
 
 const GLOBAL_KEY = Symbol.for('e-master.mock');
 const LATENCY_MS = 220;
@@ -26,6 +27,12 @@ function state(): MockState {
 export const database = () => state().db;
 export const sessions = () => state().sessions;
 export const uploads = () => state().uploads;
+
+export function googleTickets() {
+  const current = state();
+  current.googleTickets ??= new Map();
+  return current.googleTickets;
+}
 
 export function nextId(prefix: string) {
   const current = state();

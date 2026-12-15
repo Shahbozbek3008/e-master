@@ -9,4 +9,6 @@ export const env = {
   apiUrl: process.env.EXPO_PUBLIC_API_URL ?? `https://${extra.domain ?? 'e-usta.uz'}`,
   webUrl: `https://${extra.domain ?? 'e-usta.uz'}`,
   appVersion: Constants.expoConfig?.version ?? '1.0.0',
+  googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? null,
+  googleIosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? null,
 };

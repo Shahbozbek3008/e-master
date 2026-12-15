@@ -71,6 +71,7 @@ export function createHttpPublicApi(options: HttpOptions): PublicApi {
     auth: {
       requestOtp: (input) => request('POST', '/auth/otp', input),
       verifyOtp: (input) => request('POST', '/auth/verify', input),
+      google: (input) => request('POST', '/auth/google', input),
       me: () => orNull(request('GET', '/me')),
       logout: () => request('POST', '/auth/logout'),
     },
