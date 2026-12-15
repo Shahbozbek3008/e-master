@@ -6,6 +6,7 @@ export const uz = {
     myJobs: 'E’lonlarim',
     myProfile: 'Profilim',
     settings: 'Sozlamalar',
+    post: 'E’lon berish',
   },
   onboarding: {
     skip: 'O‘tkazib yuborish',

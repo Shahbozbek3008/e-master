@@ -1,7 +1,7 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { Children, Fragment, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { type Colors, makeStyles, radius, size, space, useColors } from '@/shared/theme';
+import { type Colors, makeStyles, radius, size, space, surface, useColors } from '@/shared/theme';
 import { Switch } from './switch';
 import { Tap } from './tap';
 import { Text } from './text';
@@ -35,13 +35,15 @@ export function ListGroup({ title, children, footer }: ListGroupProps) {
           {title}
         </Text>
       )}
-      <View style={styles.card}>
-        {rows.map((row, index) => (
-          <Fragment key={index}>
-            {index > 0 && <View style={styles.separator} />}
-            {row}
-          </Fragment>
-        ))}
+      <View style={styles.shell}>
+        <View style={styles.card}>
+          {rows.map((row, index) => (
+            <Fragment key={index}>
+              {index > 0 && <View style={styles.separator} />}
+              {row}
+            </Fragment>
+          ))}
+        </View>
       </View>
       {footer && (
         <Text variant="caption" tone="fg3" style={styles.footer}>
@@ -112,8 +114,9 @@ const useStyles = makeStyles((colors) =>
   StyleSheet.create({
     group: { marginHorizontal: space[4], marginBottom: space[6] },
     title: { paddingHorizontal: space[4], paddingBottom: space[1.5] },
-    card: { borderRadius: radius.xl, backgroundColor: colors.s1, overflow: 'hidden' },
-    separator: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line2, marginLeft: ROW_PADDING + TILE + ROW_GAP },
+    shell: { ...surface(colors), borderRadius: radius.xxl },
+    card: { borderRadius: radius.xxl - 1, overflow: 'hidden' },
+    separator: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginLeft: ROW_PADDING + TILE + ROW_GAP },
     footer: { paddingHorizontal: space[4], paddingTop: space[1.5] },
     row: { minHeight: ROW_HEIGHT, paddingHorizontal: ROW_PADDING, paddingVertical: space[2], flexDirection: 'row', alignItems: 'center', gap: ROW_GAP },
     tile: { width: TILE, height: TILE, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },

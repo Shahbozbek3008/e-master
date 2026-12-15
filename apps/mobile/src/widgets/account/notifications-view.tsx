@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRole } from '@/entities/session';
 import { usePushPermission } from '@/features/notifications';
-import { radius, space, useColors } from '@/shared/theme';
+import { radius, space, surface, useColors } from '@/shared/theme';
 import { Button, EmptyState, Text } from '@/shared/ui';
 
 export function NotificationsView() {
@@ -15,7 +15,7 @@ export function NotificationsView() {
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content} style={{ backgroundColor: colors.bg }}>
       {off && (
-        <View style={[styles.banner, { backgroundColor: colors.s1, borderColor: colors.line }]}>
+        <View style={[styles.banner, surface(colors)]}>
           <BellOff size={20} color={colors.fg2} />
           <View style={styles.bannerText}>
             <Text variant="callout" weight="semibold">

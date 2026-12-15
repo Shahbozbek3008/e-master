@@ -64,7 +64,7 @@ const config: ExpoConfig = {
     'expo-image',
     'expo-video',
     '@maplibre/maplibre-react-native',
-    ['expo-splash-screen', { image: './assets/images/splash-icon.png', backgroundColor: '#FAFAF8', dark: { image: './assets/images/splash-icon-dark.png', backgroundColor: '#17212B' }, imageWidth: 120 }],
+    ['expo-splash-screen', { image: './assets/images/splash-icon.png', backgroundColor: '#F4F4F1', dark: { image: './assets/images/splash-icon-dark.png', backgroundColor: '#17212B' }, imageWidth: 120 }],
     ['expo-location', { locationWhenInUsePermission: 'Obyekt joyini tez belgilash va yaqin e’lonlarni ko‘rsatish uchun.' }],
     ['expo-image-picker', { photosPermission: 'Rasm va videolarni e’lon yoki profilga qo‘shish uchun.', cameraPermission: 'E’lon va ishlaringiz rasmlarini olish uchun.' }],
     ['expo-notifications', { icon: './assets/images/notification-icon.png', color: '#F4A93B' }],

@@ -20,6 +20,10 @@ export const dark = {
   s3: '#2B3846',
   line: 'rgba(112,132,153,0.16)',
   line2: 'rgba(112,132,153,0.28)',
+  cardBorder: 'rgba(112,132,153,0.16)',
+  cardShadow: '0 1px 2px rgba(0,0,0,0.28)',
+  raisedShadow: '0 12px 32px rgba(0,0,0,0.45)',
+  accentGlow: '0 6px 18px rgba(244,169,59,0.28)',
   fg: '#F5F5F5',
   fg2: '#AEBBC8',
   fg3: '#8799AC',
@@ -42,13 +46,17 @@ export type Colors = typeof dark;
 
 export const light: Colors = {
   ...shared,
-  bg: '#FAFAF8',
-  bg2: '#F3F3F0',
+  bg: '#F4F4F1',
+  bg2: '#ECECE8',
   s1: '#FFFFFF',
-  s2: '#F7F7F5',
-  s3: '#EEEEEB',
-  line: 'rgba(11,13,18,0.08)',
-  line2: 'rgba(11,13,18,0.13)',
+  s2: '#F8F8F6',
+  s3: '#EDEDE9',
+  line: 'rgba(11,13,18,0.07)',
+  line2: 'rgba(11,13,18,0.12)',
+  cardBorder: 'rgba(11,13,18,0.05)',
+  cardShadow: '0 1px 2px rgba(16,24,32,0.05), 0 4px 16px rgba(16,24,32,0.05)',
+  raisedShadow: '0 12px 32px rgba(16,24,32,0.14)',
+  accentGlow: '0 6px 18px rgba(242,161,58,0.38)',
   fg: '#0B0D12',
   fg2: '#525866',
   fg3: '#686D76',
@@ -63,11 +71,22 @@ export const light: Colors = {
   bad: '#B4402F',
   badSoft: 'rgba(180,64,47,0.09)',
   destructive: '#FF3B30',
-  nav: 'rgba(250,250,248,0.86)',
+  nav: 'rgba(244,244,241,0.9)',
   shadow: 'rgba(11,13,18,0.16)',
 };
 
-export type Tone = 'ok' | 'warn' | 'bad' | 'muted' | 'accent';
+export type SurfaceLevel = 'card' | 'raised';
+
+export function surface(colors: Colors, level: SurfaceLevel = 'card') {
+  return {
+    backgroundColor: colors.s1,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    boxShadow: level === 'card' ? colors.cardShadow : colors.raisedShadow,
+  };
+}
+
+export type Tone ='ok' | 'warn' | 'bad' | 'muted' | 'accent';
 
 export function toneColors(colors: Colors, tone: Tone) {
   switch (tone) {

@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { api, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
-import { makeStyles, radius, space, useColors } from '@/shared/theme';
+import { makeStyles, radius, space, surface, useColors } from '@/shared/theme';
 import { Button, Tap, Text, toast } from '@/shared/ui';
 import { AuthStep } from './auth-step';
 import { useAuthFlow } from './flow-store';
@@ -81,7 +81,7 @@ export function RoleStep() {
 
 const useStyles = makeStyles((colors) => ({
   list: { gap: space[3] },
-  option: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space[3.5], padding: space[4], borderRadius: radius.xxl, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, overflow: 'hidden' as const },
+  option: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space[3.5], padding: space[4], borderRadius: radius.xxl, ...surface(colors) },
   selected: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   icon: { width: 44, height: 44, borderRadius: radius.xl, backgroundColor: colors.s3, alignItems: 'center' as const, justifyContent: 'center' as const },
   iconSelected: { backgroundColor: colors.accent },

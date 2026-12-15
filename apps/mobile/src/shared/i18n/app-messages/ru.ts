@@ -8,6 +8,7 @@ export const ru: AppDictionary = {
     myJobs: 'Мои заказы',
     myProfile: 'Мой профиль',
     settings: 'Настройки',
+    post: 'Разместить',
   },
   onboarding: {
     skip: 'Пропустить',

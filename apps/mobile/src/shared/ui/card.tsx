@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
-import { makeStyles, size, space } from '@/shared/theme';
+import { makeStyles, size, space, surface } from '@/shared/theme';
 import { Tap } from './tap';
 
 type CardProps = { children: ReactNode; onPress?: () => void; style?: StyleProp<ViewStyle>; padded?: boolean; accessibilityLabel?: string };
@@ -17,6 +17,6 @@ export function Card({ children, onPress, style, padded, accessibilityLabel }: C
 }
 
 const useStyles = makeStyles((colors) => ({
-  card: { backgroundColor: colors.s1, borderColor: colors.line, borderWidth: 1, borderRadius: size.card.radius, overflow: 'hidden' as const },
+  card: { ...surface(colors), borderRadius: size.card.radius },
   padded: { padding: space[3.5] },
 }));

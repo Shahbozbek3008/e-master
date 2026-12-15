@@ -5,7 +5,7 @@ import { useTranslations } from 'use-intl';
 import { CategoryIcon } from '@/entities/category';
 import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
-import { makeStyles, media, radius, space, useColors } from '@/shared/theme';
+import { makeStyles, media, radius, space, surface, useColors } from '@/shared/theme';
 import { MediaImage, Tap, Text } from '@/shared/ui';
 
 const THUMB = 88;
@@ -65,7 +65,7 @@ export const JobCard = memo(function JobCard({ job, now, onPress, selected }: Jo
 });
 
 const useStyles = makeStyles((colors) => ({
-  card: { flexDirection: 'row' as const, gap: space[3], padding: space[2.5], borderRadius: radius.xxl, backgroundColor: colors.s1, borderWidth: 1, borderColor: colors.line },
+  card: { flexDirection: 'row' as const, gap: space[3], padding: space[2.5], borderRadius: radius.xxl, ...surface(colors) },
   selected: { borderColor: colors.accent },
   thumb: { width: THUMB, height: THUMB, borderRadius: radius.lg, overflow: 'hidden' as const, backgroundColor: colors.s3, alignItems: 'center' as const, justifyContent: 'center' as const },
   cover: { position: 'absolute' as const, top: 0, left: 0, right: 0, bottom: 0 },

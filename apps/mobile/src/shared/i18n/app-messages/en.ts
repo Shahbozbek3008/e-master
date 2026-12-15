@@ -8,6 +8,7 @@ export const en: AppDictionary = {
     myJobs: 'My jobs',
     myProfile: 'My profile',
     settings: 'Settings',
+    post: 'Post a job',
   },
   onboarding: {
     skip: 'Skip',

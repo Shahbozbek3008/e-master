@@ -10,7 +10,7 @@ import { useShare } from '@/features/share';
 import { usePrice } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { radius, space, useColors } from '@/shared/theme';
+import { radius, space, surface, useColors } from '@/shared/theme';
 import { Avatar, Badge, BOTTOM_BAR_HEIGHT, Button, Chip, IconButton, MediaPager, Section, Text, useSheet } from '@/shared/ui';
 import { useMasterTerms } from './use-master-terms';
 
@@ -82,7 +82,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
           )}
 
           {highlights.length > 0 && (
-            <View style={[styles.highlights, { borderColor: colors.line, backgroundColor: colors.s1 }]}>
+            <View style={[styles.highlights, surface(colors)]}>
               {highlights.map((item, index) => (
                 <View key={item.key} style={[styles.highlight, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line }]}>
                   <Text variant="callout" weight="semibold">

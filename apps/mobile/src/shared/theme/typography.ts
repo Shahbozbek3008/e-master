@@ -14,8 +14,9 @@ type Variant = { fontSize: number; lineHeight: number; weight: FontWeight; lette
 const ios = Platform.OS === 'ios';
 
 export const TEXT_VARIANTS = {
-  largeTitle: { fontSize: 32, lineHeight: 38, weight: 'bold', letterSpacing: -1.1 },
-  h1: { fontSize: 28, lineHeight: 34, weight: 'bold', letterSpacing: -0.9 },
+  largeTitle: { fontSize: 34, lineHeight: 40, weight: 'bold', letterSpacing: -1.3 },
+  h1: { fontSize: 28, lineHeight: 34, weight: 'bold', letterSpacing: -1 },
+  price: { fontSize: 17, lineHeight: 22, weight: 'bold', letterSpacing: -0.3 },
   h2: { fontSize: 22, lineHeight: 28, weight: 'semibold', letterSpacing: -0.6 },
   h3: { fontSize: 19, lineHeight: 24, weight: 'semibold', letterSpacing: -0.3 },
   headline: { fontSize: 17, lineHeight: 22, weight: 'semibold' },

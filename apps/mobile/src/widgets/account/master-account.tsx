@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 import { useViewer } from '@/entities/session';
 import { ProfileEditor, StatusCard, useMyProfile, useToggleBusy } from '@/features/master-profile';
 import { useErrorMessage } from '@/shared/api';
-import { radius, space, useColors } from '@/shared/theme';
+import { radius, space, surface, useColors } from '@/shared/theme';
 import { Button, ErrorState, Skeleton, Switch, Text, toast } from '@/shared/ui';
 
 function BusyRow({ busy }: { busy: boolean }) {
@@ -20,7 +20,7 @@ function BusyRow({ busy }: { busy: boolean }) {
       onError: (error) => toast(errorMessage(error)),
     });
   return (
-    <View style={[styles.busy, { backgroundColor: colors.s1, borderColor: colors.line }]}>
+    <View style={[styles.busy, surface(colors)]}>
       <View style={styles.busyText}>
         <Text variant="callout" weight="semibold">
           {t('profile.busyTitle')}

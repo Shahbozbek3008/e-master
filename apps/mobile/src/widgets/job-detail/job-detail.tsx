@@ -13,7 +13,7 @@ import { useShare } from '@/features/share';
 import { useRelativeTime } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { radius, space, useColors } from '@/shared/theme';
+import { radius, space, surface, useColors } from '@/shared/theme';
 import { BOTTOM_BAR_HEIGHT, Button, Card, IconButton, Map, MapCircle, MapMarker, MediaPager, PinMark, Section, Text, useSheet } from '@/shared/ui';
 
 const PAGER_HEIGHT = 260;
@@ -77,7 +77,7 @@ export function JobDetailView({ job }: { job: JobDetail }) {
             {job.isOwner && job.status !== 'ACTIVE' && <JobStatusBadge status={job.status} />}
           </View>
 
-          <View style={[styles.facts, { borderColor: colors.line, backgroundColor: colors.s1 }]}>
+          <View style={[styles.facts, surface(colors)]}>
             {facts.map((fact) => (
               <Fact key={fact.label} {...fact} />
             ))}
