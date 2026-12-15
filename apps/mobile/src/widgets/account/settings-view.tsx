@@ -84,7 +84,7 @@ export function SettingsView() {
             tint="accent"
             title={user.name || formatPhone(user.phone)}
             subtitle={[user.name ? formatPhone(user.phone) : null, master ? t('app.settings.roleMaster') : t('app.settings.roleUser')].filter(Boolean).join(' · ')}
-            onPress={() => router.navigate('/account')}
+            onPress={() => (master ? router.navigate('/account') : router.push('/profile/edit'))}
           />
         ) : (
           <ListRow icon={UserRound} tint="accent" title={t('app.settings.signIn')} subtitle={t('app.settings.signInHint')} onPress={() => requireAuth('sign-in')} />

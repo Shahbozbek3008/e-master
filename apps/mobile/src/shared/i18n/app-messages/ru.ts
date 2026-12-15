@@ -167,6 +167,12 @@ export const ru: AppDictionary = {
     emptyMaster: 'Здесь появятся новые заказы в вашем районе.',
     open: 'Уведомления',
   },
+  editProfile: {
+    title: 'Редактировать профиль',
+    personal: 'Личные данные',
+    namePlaceholder: 'Ваши имя и фамилия',
+    phoneHint: 'Чтобы сменить номер, напишите в поддержку.',
+  },
   settings: {
     title: 'Настройки',
     account: 'Аккаунт',

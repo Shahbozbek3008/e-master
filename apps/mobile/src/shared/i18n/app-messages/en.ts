@@ -167,6 +167,12 @@ export const en: AppDictionary = {
     emptyMaster: 'You’ll see new jobs in your district here.',
     open: 'Notifications',
   },
+  editProfile: {
+    title: 'Edit profile',
+    personal: 'Personal details',
+    namePlaceholder: 'Your full name',
+    phoneHint: 'To change your number, contact support.',
+  },
   settings: {
     title: 'Settings',
     account: 'Account',

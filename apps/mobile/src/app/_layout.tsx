@@ -53,6 +53,7 @@ function RootStack() {
         <Stack.Screen name="auth" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="job/new" options={{ presentation: 'modal', title: t('app.postJob.title') }} />
         <Stack.Screen name="job/[id]/edit" options={{ presentation: 'modal', title: t('app.postJob.editTitle') }} />
+        <Stack.Screen name="profile/edit" options={{ presentation: 'modal', title: t('app.editProfile.title') }} />
         <Stack.Screen name="notifications" options={{ presentation: 'modal', title: t('app.notifications.title') }} />
         <Stack.Screen name="gallery" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>

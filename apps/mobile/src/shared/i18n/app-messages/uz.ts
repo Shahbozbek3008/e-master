@@ -165,6 +165,12 @@ export const uz = {
     emptyMaster: 'Tumaningizda yangi e’lon chiqsa, shu yerda ko‘rasiz.',
     open: 'Bildirishnomalar',
   },
+  editProfile: {
+    title: 'Profilni tahrirlash',
+    personal: 'Shaxsiy ma’lumotlar',
+    namePlaceholder: 'Ismingiz va familiyangiz',
+    phoneHint: 'Raqamni o‘zgartirish uchun yordam xizmatiga yozing.',
+  },
   settings: {
     title: 'Sozlamalar',
     account: 'Akkaunt',
