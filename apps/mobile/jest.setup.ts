@@ -49,7 +49,6 @@ jest.mock("@react-native-community/netinfo", () => ({
   fetch: async () => ({ isConnected: true }),
 }));
 
-// Map and bottom sheet are native views; screens under test only need them to render as plain views.
 jest.mock("@maplibre/maplibre-react-native", () => {
   const { View } = require("react-native");
   const Stub = ({ children }: { children?: unknown }) => children ?? null;
