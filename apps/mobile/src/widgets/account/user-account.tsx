@@ -8,7 +8,7 @@ import { useTranslations } from 'use-intl';
 import { MyJobCard, useMyJobs } from '@/entities/job';
 import { useJobActions } from '@/features/manage-job';
 import { useNow } from '@/shared/lib/use-now';
-import { radius, space, useColors } from '@/shared/theme';
+import { icon, radius, space, useColors } from '@/shared/theme';
 import { Button, EmptyState, ErrorState, RefreshIndicator, Skeleton, SkeletonList, Stagger, Text } from '@/shared/ui';
 
 const SEPARATOR = 12;
@@ -33,7 +33,7 @@ export function UserAccount() {
         </Stagger>
       )}
       ItemSeparatorComponent={() => <View style={{ height: SEPARATOR }} />}
-      ListHeaderComponent={items.length > 0 ? <Button label={t('profile.newJob')} icon={<Plus size={18} color={colors.onAccent} />} block onPress={newJob} style={styles.cta} /> : null}
+      ListHeaderComponent={items.length > 0 ? <Button label={t('profile.newJob')} icon={<Plus size={icon.size.md} color={colors.onAccent} />} block onPress={newJob} style={styles.cta} /> : null}
       ListEmptyComponent={
         jobs.isPending ? (
           <SkeletonList count={3} render={() => <Skeleton height={120} radius={radius.xxl} style={{ marginBottom: SEPARATOR }} />} />

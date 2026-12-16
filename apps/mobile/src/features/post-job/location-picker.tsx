@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 import { districtAt, isInsideCountry, regionCenter, regionSpanKm, useDistrictLabel, useRegion } from '@/entities/district';
 import { useLocate } from '@/features/location';
 import { haptics } from '@/shared/lib/haptics';
-import { radius, size, space, useColors } from '@/shared/theme';
+import { icon, radius, size, space, useColors } from '@/shared/theme';
 import { Map, MapMarker, PinMark, Tap, Text, toast, type MapHandle } from '@/shared/ui';
 
 const MAP_HEIGHT = 240;
@@ -62,11 +62,11 @@ export function LocationPicker({ value, onChange, error }: LocationPickerProps) 
           disabled={busy}
           style={[styles.locate, { backgroundColor: colors.s1, borderColor: colors.line2 }]}
         >
-          {busy ? <ActivityIndicator color={colors.fg2} /> : <LocateFixed size={20} color={colors.fg} />}
+          {busy ? <ActivityIndicator color={colors.fg2} /> : <LocateFixed size={icon.size.lg} color={colors.fg} />}
         </Tap>
       </View>
       <View style={styles.status}>
-        <MapPin size={16} color={value ? colors.ok : colors.fg3} />
+        <MapPin size={icon.size.sm} color={value ? colors.ok : colors.fg3} />
         <Text variant="footnote" tone={error ? 'bad' : value ? 'fg' : 'fg3'} style={styles.statusText}>
           {district ? t('app.postJob.pinSet', { district: districtLabel(district) }) : (error ?? t('app.postJob.tapMap'))}
         </Text>

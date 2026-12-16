@@ -1,7 +1,7 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { Children, Fragment, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { type Colors, makeStyles, radius, size, space, surface, useColors } from '@/shared/theme';
+import { type Colors, icon, makeStyles, radius, size, space, surface, useColors } from '@/shared/theme';
 import { Switch } from './switch';
 import { Tap } from './tap';
 import { Text } from './text';
@@ -20,7 +20,7 @@ const TILES: Record<TileTint, (colors: Colors) => [string, string]> = {
 
 const ROW_HEIGHT = size.row;
 const TILE = 30;
-const TILE_ICON = 17;
+const TILE_ICON = icon.size.md;
 const ROW_PADDING = 14;
 const ROW_GAP = 12;
 
@@ -94,7 +94,7 @@ export function ListRow({ title, subtitle, value, icon: Icon, tint = 'neutral', 
         </Text>
       )}
       {toggle && <Switch value={toggle.value} onChange={toggle.onChange} label={title} />}
-      {onPress && !toggle && !destructive && <ChevronRight size={18} color={colors.fg3} />}
+      {onPress && !toggle && !destructive && <ChevronRight size={icon.size.md} color={colors.fg3} />}
     </>
   );
   if (!press) return <View style={styles.row}>{content}</View>;

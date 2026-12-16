@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'use-intl';
 import { regionLabel, useDistrictKindLabel, useLocation } from '@/entities/district';
 import { useFilters } from '@/features/catalog-filters';
 import { haptics } from '@/shared/lib/haptics';
-import { icon, radius, space, textStyle, useColors } from '@/shared/theme';
+import { icon, radius, size, space, textStyle, useColors } from '@/shared/theme';
 import { Sheet, Tap, Text, type SheetHandle } from '@/shared/ui';
 
 const MAX_RESULTS = 40;
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: space[2] },
   row: { minHeight: 52, paddingHorizontal: space[3], paddingVertical: space[1.5], borderRadius: radius.xl, flexDirection: 'row', alignItems: 'center', gap: space[3], overflow: 'hidden' },
   rowText: { flex: 1, minWidth: 0 },
-  back: { minHeight: 44, paddingHorizontal: space[2], flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  back: { minHeight: size.touch, paddingHorizontal: space[2], flexDirection: 'row', alignItems: 'center', gap: space[1] },
   backTitle: { flex: 1 },
   empty: { paddingVertical: space[6] },
 });

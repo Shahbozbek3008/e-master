@@ -5,7 +5,7 @@ import { useTranslations } from 'use-intl';
 import { CategoryIcon } from '@/entities/category';
 import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
-import { makeStyles, media, radius, space, surface, useColors } from '@/shared/theme';
+import { icon, makeStyles, media, radius, space, surface, useColors } from '@/shared/theme';
 import { MediaImage, Tap, Text } from '@/shared/ui';
 
 const THUMB = 88;
@@ -26,7 +26,7 @@ export const JobCard = memo(function JobCard({ job, now, onPress, selected }: Jo
         {job.cover ? (
           <MediaImage source={{ uri: job.cover.posterUrl ?? job.cover.url }} style={styles.cover} />
         ) : (
-          <CategoryIcon category={job.category} color={colors.fg3} size={28} />
+          <CategoryIcon category={job.category} color={colors.fg3} size={icon.size.xxl} />
         )}
         {job.photoCount > 0 && (
           <View style={styles.count}>

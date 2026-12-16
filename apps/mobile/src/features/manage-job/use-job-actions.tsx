@@ -8,6 +8,7 @@ import { api, queryKeys, useErrorMessage } from '@/shared/api';
 import { confirm } from '@/shared/lib/confirm';
 import { haptics } from '@/shared/lib/haptics';
 import { toast, useActionSheet, type ActionOption } from '@/shared/ui';
+import { icon } from '@/shared/theme';
 
 type JobCommand = { kind: 'close'; reason: 'FOUND' | 'NOT_NEEDED' } | { kind: 'extend' } | { kind: 'remove' };
 
@@ -53,18 +54,18 @@ export function useJobActions() {
     (job: MyJob) => {
       const exec = (command: JobCommand) => () => run.mutate({ id: job.id, command });
       const options: ActionOption[] = [
-        ...(job.status === 'ACTIVE' ? [{ label: t('profile.view'), icon: (color: string) => <Eye size={22} color={color} />, onPress: () => router.push(`/jobs/${job.id}`) }] : []),
-        ...(EDITABLE.has(job.status) ? [{ label: t('job.edit'), icon: (color: string) => <Pencil size={22} color={color} />, onPress: () => router.push(`/job/${job.id}/edit`) }] : []),
+        ...(job.status === 'ACTIVE' ? [{ label: t('profile.view'), icon: (color: string) => <Eye size={icon.size.xl} color={color} />, onPress: () => router.push(`/jobs/${job.id}`) }] : []),
+        ...(EDITABLE.has(job.status) ? [{ label: t('job.edit'), icon: (color: string) => <Pencil size={icon.size.xl} color={color} />, onPress: () => router.push(`/job/${job.id}/edit`) }] : []),
         ...(job.status === 'ACTIVE'
           ? [
-              { label: t('profile.closeFound'), icon: (color: string) => <CircleCheck size={22} color={color} />, onPress: exec({ kind: 'close', reason: 'FOUND' }) },
-              { label: t('profile.closeNotNeeded'), icon: (color: string) => <CircleX size={22} color={color} />, onPress: exec({ kind: 'close', reason: 'NOT_NEEDED' }) },
+              { label: t('profile.closeFound'), icon: (color: string) => <CircleCheck size={icon.size.xl} color={color} />, onPress: exec({ kind: 'close', reason: 'FOUND' }) },
+              { label: t('profile.closeNotNeeded'), icon: (color: string) => <CircleX size={icon.size.xl} color={color} />, onPress: exec({ kind: 'close', reason: 'NOT_NEEDED' }) },
             ]
           : []),
         ...(EXTENDABLE.has(job.status) && job.status !== 'ACTIVE'
-          ? [{ label: t('app.myJobs.reopen', { days: JOB_LIFETIME_DAYS }), icon: (color: string) => <CalendarPlus size={22} color={color} />, onPress: exec({ kind: 'extend' }) }]
+          ? [{ label: t('app.myJobs.reopen', { days: JOB_LIFETIME_DAYS }), icon: (color: string) => <CalendarPlus size={icon.size.xl} color={color} />, onPress: exec({ kind: 'extend' }) }]
           : []),
-        { label: t('profile.remove'), destructive: true, icon: (color: string) => <Trash2 size={22} color={color} />, onPress: () => void remove(job.id) },
+        { label: t('profile.remove'), destructive: true, icon: (color: string) => <Trash2 size={icon.size.xl} color={color} />, onPress: () => void remove(job.id) },
       ];
       showActions({ title: job.title, options });
     },

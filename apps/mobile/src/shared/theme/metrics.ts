@@ -20,7 +20,7 @@ export const size = {
 } as const;
 
 export const icon = {
-  size: { xs: 14, sm: 16, md: 18, lg: 20, xl: 22, tab: 24 },
+  size: { xs: 14, sm: 16, md: 18, lg: 20, xl: 22, tab: 24, xxl: 28 },
   stroke: { regular: 1.6, strong: 2.2 },
 } as const;
 
@@ -29,6 +29,16 @@ export const elevation = {
   knob: '0 1px 3px rgba(0,0,0,0.25)',
   floating: '0 10px 30px rgba(0,0,0,0.3)',
 } as const;
+
+/**
+ * hitSlop that grows a control's touch area to the platform minimum (size.touch: 44 pt iOS, 48 dp Android)
+ * without changing how it looks. Pass the control's visual height, and its width when it is narrow too.
+ */
+export function touchSlop(height: number, width: number = size.touch) {
+  const vertical = Math.max(0, Math.ceil((size.touch - height) / 2));
+  const horizontal = Math.max(0, Math.ceil((size.touch - width) / 2));
+  return { top: vertical, bottom: vertical, left: horizontal, right: horizontal };
+}
 
 export const focusRing = (color: string) => `0 0 0 3px ${color}`;
 

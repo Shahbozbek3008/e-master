@@ -1,5 +1,5 @@
 import { useRole } from "@/entities/session";
-import { isIOS, useColors } from "@/shared/theme";
+import { icon, isIOS, useColors } from "@/shared/theme";
 import { IconButton, useStackOptions } from "@/shared/ui";
 import { router, Stack } from "expo-router";
 import { Bell } from "lucide-react-native";
@@ -30,7 +30,7 @@ export default function AccountStack() {
                   label={t("notifications.open")}
                   onPress={() => router.push("/notifications")}
                 >
-                  <Bell size={22} color={colors.fg} />
+                  <Bell size={icon.size.xl} color={colors.fg} />
                 </IconButton>
               )
             : undefined,

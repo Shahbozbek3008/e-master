@@ -16,7 +16,7 @@ export function OfflineBanner() {
   return (
     <Animated.View entering={FadeInUp} exiting={FadeOutUp} accessibilityRole="alert" style={[styles.banner, { paddingTop: insets.top + 6, backgroundColor: colors.warnSoft }]}>
       <View style={styles.row}>
-        <WifiOff size={16} color={colors.warn} strokeWidth={icon.stroke.strong} />
+        <WifiOff size={icon.size.sm} color={colors.warn} strokeWidth={icon.stroke.strong} />
         <Text variant="footnote" weight="medium" tone="warn">
           {t('offline')}
         </Text>

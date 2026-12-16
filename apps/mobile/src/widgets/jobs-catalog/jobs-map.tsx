@@ -8,7 +8,7 @@ import { JobCard } from '@/entities/job';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { useLocate } from '@/features/location';
 import { useNow } from '@/shared/lib/use-now';
-import { radius, size, space, useColors } from '@/shared/theme';
+import { icon, radius, size, space, useColors } from '@/shared/theme';
 import { Map, MapCircle, Tap, Text, type MapHandle } from '@/shared/ui';
 import { PricePin } from './price-pin';
 
@@ -52,7 +52,7 @@ export function JobsMap({ jobs, onOpen, bottomInset }: JobsMapProps) {
       </Map>
       {guest && (
         <Tap accessibilityRole="button" onPress={() => requireAuth('reveal-address')} style={[styles.notice, { backgroundColor: colors.s1, borderColor: colors.line2 }]}>
-          <Lock size={14} color={colors.fg2} />
+          <Lock size={icon.size.xs} color={colors.fg2} />
           <Text variant="footnote" tone="fg2">
             {t('app.jobs.guestNotice')}{' '}
             <Text variant="footnote" weight="semibold" tone="accent">
@@ -69,7 +69,7 @@ export function JobsMap({ jobs, onOpen, bottomInset }: JobsMapProps) {
           disabled={busy}
           style={[styles.locate, { backgroundColor: colors.s1, borderColor: colors.line2 }]}
         >
-          {busy ? <ActivityIndicator color={colors.fg2} /> : <LocateFixed size={20} color={colors.fg} />}
+          {busy ? <ActivityIndicator color={colors.fg2} /> : <LocateFixed size={icon.size.lg} color={colors.fg} />}
         </Tap>
         {selected && <JobCard job={selected} now={now} onPress={onOpen} selected />}
       </View>

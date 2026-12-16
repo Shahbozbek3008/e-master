@@ -54,7 +54,7 @@ export function ReportSheet({ ref, target }: ReportSheetProps) {
               <Text variant="bodyLarge" style={styles.label}>
                 {t(`reportReasons.${item}`)}
               </Text>
-              {selected && <Check size={20} color={colors.accentText} strokeWidth={icon.stroke.strong} />}
+              {selected && <Check size={icon.size.lg} color={colors.accentText} strokeWidth={icon.stroke.strong} />}
             </Tap>
           );
         })}

@@ -10,7 +10,7 @@ import { useShare } from '@/features/share';
 import { usePrice } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { radius, space, surface, useColors } from '@/shared/theme';
+import { icon, radius, space, surface, useColors } from '@/shared/theme';
 import { Avatar, Badge, BOTTOM_BAR_HEIGHT, Button, Chip, IconButton, MediaPager, Section, Text, useSheet } from '@/shared/ui';
 import { useMasterTerms } from './use-master-terms';
 
@@ -35,7 +35,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
           title: master.name,
           headerRight: () => (
             <IconButton label={t('app.share.action')} onPress={() => share.master(master)}>
-              <Share2 size={20} color={colors.accentText} />
+              <Share2 size={icon.size.lg} color={colors.accentText} />
             </IconButton>
           ),
         }}
@@ -57,7 +57,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
           <View style={styles.badges}>
             {master.verified && (
               <View style={styles.verified} accessibilityLabel={t('master.verifiedHint')}>
-                <BadgeCheck size={16} color={colors.ok} />
+                <BadgeCheck size={icon.size.sm} color={colors.ok} />
                 <Text variant="footnote" weight="medium" tone="ok">
                   {t('master.verified')}
                 </Text>
@@ -122,7 +122,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
           <Section title={t('master.details')}>
             {overview.map((line) => (
               <View key={line} style={styles.overview}>
-                <Check size={16} color={colors.ok} style={styles.overviewIcon} />
+                <Check size={icon.size.sm} color={colors.ok} style={styles.overviewIcon} />
                 <Text variant="body" style={styles.overviewText}>
                   {line}
                 </Text>
@@ -140,7 +140,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
             label={t('master.report')}
             variant="ghost"
             compact
-            icon={<Flag size={16} color={colors.fg2} />}
+            icon={<Flag size={icon.size.sm} color={colors.fg2} />}
             onPress={() => requireAuth('report', () => reportSheet.current?.open())}
             style={styles.report}
           />

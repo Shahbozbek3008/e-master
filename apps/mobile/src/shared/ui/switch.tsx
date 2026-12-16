@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { haptics } from '@/shared/lib/haptics';
-import { elevation, media, motion, useColors } from '@/shared/theme';
+import { elevation, media, motion, touchSlop, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 
 const WIDTH = 51;
@@ -31,7 +31,7 @@ export function Switch({ value, onChange, label, disabled }: SwitchProps) {
       accessibilityState={{ checked: value, disabled }}
       disabled={disabled}
       feedback="none"
-      hitSlop={6}
+      hitSlop={touchSlop(HEIGHT, WIDTH)}
       onPress={() => {
         haptics.selection();
         onChange(!value);

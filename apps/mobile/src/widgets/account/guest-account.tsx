@@ -2,7 +2,7 @@ import { FilePlus2, MapPin, Phone, type LucideIcon } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useRequireAuth } from '@/entities/session';
-import { radius, space, useColors } from '@/shared/theme';
+import { icon, radius, space, useColors } from '@/shared/theme';
 import { Button, Text } from '@/shared/ui';
 
 const UNLOCKS: { key: 'phone' | 'post' | 'address'; icon: LucideIcon }[] = [
@@ -29,7 +29,7 @@ export function GuestAccount() {
         {UNLOCKS.map(({ key, icon: Icon }) => (
           <View key={key} style={styles.row}>
             <View style={[styles.icon, { backgroundColor: colors.accentSoft }]}>
-              <Icon size={18} color={colors.accentText} />
+              <Icon size={icon.size.md} color={colors.accentText} />
             </View>
             <Text variant="bodyLarge">{t(`unlocks.${key}`)}</Text>
           </View>

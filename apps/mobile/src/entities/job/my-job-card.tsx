@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useDistrictLabel } from '@/entities/district';
 import { useRelativeTime } from '@/shared/i18n';
-import { makeStyles, space, useColors } from '@/shared/theme';
+import { icon, makeStyles, space, useColors } from '@/shared/theme';
 import { Card, IconButton, Text } from '@/shared/ui';
 import { JobStatusBadge } from './status-badge';
 
@@ -25,7 +25,7 @@ export function MyJobCard({ job, now, onPress, onActions }: MyJobCardProps) {
       <View style={styles.head}>
         <JobStatusBadge status={job.status} />
         <IconButton label={t('profile.actions')} onPress={() => onActions(job)}>
-          <MoreHorizontal size={20} color={colors.fg2} />
+          <MoreHorizontal size={icon.size.lg} color={colors.fg2} />
         </IconButton>
       </View>
       <Text variant="title" weight="semibold" numberOfLines={2}>

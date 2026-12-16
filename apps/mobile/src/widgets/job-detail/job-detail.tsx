@@ -13,7 +13,7 @@ import { useShare } from '@/features/share';
 import { useRelativeTime } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { radius, space, surface, useColors } from '@/shared/theme';
+import { icon, radius, space, surface, useColors } from '@/shared/theme';
 import { BOTTOM_BAR_HEIGHT, Button, Card, IconButton, Map, MapCircle, MapMarker, MediaPager, PinMark, Section, Text, useSheet } from '@/shared/ui';
 
 const PAGER_HEIGHT = 260;
@@ -59,7 +59,7 @@ export function JobDetailView({ job }: { job: JobDetail }) {
           title: t(`categories.${job.category}`),
           headerRight: () => (
             <IconButton label={t('app.share.action')} onPress={() => share.job(job)}>
-              <Share2 size={20} color={colors.accentText} />
+              <Share2 size={icon.size.lg} color={colors.accentText} />
             </IconButton>
           ),
         }}
@@ -107,7 +107,7 @@ export function JobDetailView({ job }: { job: JobDetail }) {
               {job.address ?? (job.approximate ? t('job.addressHidden') : t('app.jobs.approximateAddress', { district: districtLabel(job.district) }))}
             </Text>
             {!job.approximate && (
-              <Button label={t('job.directions')} variant="secondary" compact icon={<Navigation size={16} color={colors.fg} />} onPress={() => void directions(job.location)} style={styles.inline} />
+              <Button label={t('job.directions')} variant="secondary" compact icon={<Navigation size={icon.size.sm} color={colors.fg} />} onPress={() => void directions(job.location)} style={styles.inline} />
             )}
           </Section>
 
@@ -122,10 +122,10 @@ export function JobDetailView({ job }: { job: JobDetail }) {
               <Text variant="callout" weight="semibold">
                 {t('job.ownerActions')}
               </Text>
-              <Button label={t('job.edit')} variant="secondary" compact icon={<Pencil size={16} color={colors.fg} />} onPress={() => router.push(`/job/${job.id}/edit`)} style={styles.ownerButton} />
+              <Button label={t('job.edit')} variant="secondary" compact icon={<Pencil size={icon.size.sm} color={colors.fg} />} onPress={() => router.push(`/job/${job.id}/edit`)} style={styles.ownerButton} />
             </Card>
           ) : (
-            <Button label={t('job.report')} variant="ghost" compact icon={<Flag size={16} color={colors.fg2} />} onPress={() => requireAuth('report', () => reportSheet.current?.open())} style={styles.report} />
+            <Button label={t('job.report')} variant="ghost" compact icon={<Flag size={icon.size.sm} color={colors.fg2} />} onPress={() => requireAuth('report', () => reportSheet.current?.open())} style={styles.report} />
           )}
         </View>
       </ScrollView>

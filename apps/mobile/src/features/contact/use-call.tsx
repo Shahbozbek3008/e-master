@@ -5,7 +5,7 @@ import { useCallback } from 'react';
 import { Linking } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { haptics } from '@/shared/lib/haptics';
-import { isIOS } from '@/shared/theme';
+import { icon, isIOS } from '@/shared/theme';
 import { toast, useActionSheet } from '@/shared/ui';
 
 export function useCall() {
@@ -22,10 +22,10 @@ export function useCall() {
       showActions({
         title: formatPhone(phone),
         options: [
-          { label: t('call'), icon: (color) => <Phone size={22} color={color} />, onPress: dial },
+          { label: t('call'), icon: (color) => <Phone size={icon.size.xl} color={color} />, onPress: dial },
           {
             label: t('copy'),
-            icon: (color) => <Copy size={22} color={color} />,
+            icon: (color) => <Copy size={icon.size.xl} color={color} />,
             onPress: () => {
               void Clipboard.setStringAsync(formatPhone(phone));
               haptics.success();

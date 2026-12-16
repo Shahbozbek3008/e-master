@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useTranslations } from 'use-intl';
 import { useAuthIntent } from '@/entities/session';
 import { useAuthFlow, useCloseAuth } from '@/features/auth';
-import { useColors } from '@/shared/theme';
+import { icon, useColors } from '@/shared/theme';
 import { IconButton, useStackOptions } from '@/shared/ui';
 
 function CloseButton() {
@@ -13,7 +13,7 @@ function CloseButton() {
   const close = useCloseAuth();
   return (
     <IconButton label={t('close')} onPress={close}>
-      <X size={22} color={colors.fg} />
+      <X size={icon.size.xl} color={colors.fg} />
     </IconButton>
   );
 }

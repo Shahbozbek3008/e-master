@@ -38,7 +38,7 @@ export function PushStep() {
         {perks.map((perk) => (
           <View key={perk} style={styles.row}>
             <View style={styles.check}>
-              <Check size={16} color={colors.ok} strokeWidth={icon.stroke.strong} />
+              <Check size={icon.size.sm} color={colors.ok} strokeWidth={icon.stroke.strong} />
             </View>
             <Text variant="bodyLarge" style={styles.text}>
               {perk}

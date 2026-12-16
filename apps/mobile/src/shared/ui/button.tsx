@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { type Colors, size, space, useColors } from '@/shared/theme';
+import { type Colors, size, space, touchSlop, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -39,6 +39,7 @@ export function Button({ label, onPress, variant = 'primary', compact, icon, loa
       disabled={disabled || loading}
       feedback="scale"
       haptic
+      hitSlop={compact ? COMPACT_SLOP : undefined}
       onPress={onPress}
       style={[
         styles.base,
@@ -57,6 +58,8 @@ export function Button({ label, onPress, variant = 'primary', compact, icon, loa
     </Tap>
   );
 }
+
+const COMPACT_SLOP = touchSlop(size.buttonSmall.height);
 
 const styles = StyleSheet.create({
   base: { borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

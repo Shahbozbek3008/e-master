@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { size, space, useColors } from '@/shared/theme';
+import { icon, size, space, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -26,7 +26,7 @@ export function PickerField({ caption, value, active, onPress }: PickerFieldProp
           {value}
         </Text>
       </View>
-      <ChevronDown size={16} color={colors.fg3} />
+      <ChevronDown size={icon.size.sm} color={colors.fg3} />
     </Tap>
   );
 }

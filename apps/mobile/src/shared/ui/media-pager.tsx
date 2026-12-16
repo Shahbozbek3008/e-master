@@ -2,7 +2,7 @@ import type { Media } from '@e-master/api';
 import { Play } from 'lucide-react-native';
 import { useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { media as mediaColors, radius, space } from '@/shared/theme';
+import { icon, media as mediaColors, radius, space } from '@/shared/theme';
 import { MediaImage } from './media-image';
 import { Tap } from './tap';
 import { Text } from './text';
@@ -29,7 +29,7 @@ export function MediaPager({ media, height, onOpen, openLabel }: MediaPagerProps
             <MediaImage source={{ uri: item.posterUrl ?? item.url }} style={StyleSheet.absoluteFill} />
             {item.kind === 'VIDEO' && (
               <View style={styles.play}>
-                <Play size={22} color={mediaColors.fg} fill={mediaColors.fg} />
+                <Play size={icon.size.xl} color={mediaColors.fg} fill={mediaColors.fg} />
               </View>
             )}
           </Tap>

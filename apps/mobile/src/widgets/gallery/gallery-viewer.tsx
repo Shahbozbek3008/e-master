@@ -8,7 +8,7 @@ import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslations } from 'use-intl';
 import { useGallery } from '@/shared/store/gallery';
-import { media as mediaColors, space } from '@/shared/theme';
+import { icon, media as mediaColors, space } from '@/shared/theme';
 import { IconButton, MediaImage, Text } from '@/shared/ui';
 
 function VideoSlide({ media, active }: { media: Media; active: boolean }) {
@@ -54,7 +54,7 @@ export function GalleryViewer() {
       />
       <View style={[styles.top, { paddingTop: insets.top + 4 }]} pointerEvents="box-none">
         <IconButton label={t('ui.close')} onPress={() => router.back()} style={styles.close}>
-          <X size={22} color={mediaColors.fg} />
+          <X size={icon.size.xl} color={mediaColors.fg} />
         </IconButton>
         {media.length > 1 && (
           <Text variant="callout" weight="semibold" style={styles.counter} tabular>

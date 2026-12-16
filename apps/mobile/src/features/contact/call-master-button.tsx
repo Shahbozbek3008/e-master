@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 import { masterQuery } from '@/entities/master';
 import { useRequireAuth, useSession } from '@/entities/session';
 import { useErrorMessage } from '@/shared/api';
-import { useColors } from '@/shared/theme';
+import { icon, touchSlop, useColors } from '@/shared/theme';
 import { Tap, toast } from '@/shared/ui';
 import { useCall } from './use-call';
 
@@ -42,11 +42,11 @@ export function CallMasterButton({ masterId, name }: { masterId: string; name: s
       disabled={busy}
       feedback="scale"
       haptic
-      hitSlop={4}
+      hitSlop={touchSlop(SIZE, SIZE)}
       onPress={() => requireAuth('reveal-phone', () => void reveal())}
       style={[styles.button, { backgroundColor: colors.accentSoft }]}
     >
-      {busy ? <ActivityIndicator color={colors.accentText} /> : <Phone size={18} color={colors.accentText} />}
+      {busy ? <ActivityIndicator color={colors.accentText} /> : <Phone size={icon.size.md} color={colors.accentText} />}
     </Tap>
   );
 }

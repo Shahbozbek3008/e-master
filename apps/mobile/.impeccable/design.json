@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T10:48:48.809Z",
+  "title": "Design System: e-usta mobile",
+  "extensions": {
+    "colorMeta": {
+      "workshop-lamp": {
+        "role": "primary",
+        "displayName": "Workshop Lamp",
+        "canonical": "#F4A93B",
+        "tonalRamp": [
+          "#392A13",
+          "#6C4B1B",
+          "#A66E1B",
+          "#E79215",
+          "#EFAB47",
+          "#EBC285",
+          "#EFDABC",
+          "#F9F3EC"
+        ]
+      },
+      "workshop-lamp-text": {
+        "role": "primary",
+        "displayName": "Lamp Text",
+        "canonical": "#F5B04D",
+        "tonalRamp": [
+          "#392A13",
+          "#6C4B1B",
+          "#A66D1B",
+          "#E79015",
+          "#EFAA47",
+          "#EBC185",
+          "#EFDABC",
+          "#F9F3EC"
+        ]
+      },
+      "night-slate": {
+        "role": "neutral",
+        "displayName": "Night Slate",
+        "canonical": "#17212B",
+        "tonalRamp": [
+          "#20262D",
+          "#364351",
+          "#496178",
+          "#5A7EA1",
+          "#7E9BB7",
+          "#A7B8C9",
+          "#CCD5DE",
+          "#F0F2F4"
+        ]
+      },
+      "slate-surface-1": {
+        "role": "neutral",
+        "displayName": "Slate Surface 1",
+        "canonical": "#1E2A36",
+        "tonalRamp": [
+          "#20262C",
+          "#364350",
+          "#4A6177",
+          "#5C7E9F",
+          "#809BB6",
+          "#A8B8C8",
+          "#CDD5DD",
+          "#F0F2F4"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#F5F5F5",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7E7E7E",
+          "#9B9B9B",
+          "#B8B8B8",
+          "#D5D5D5",
+          "#F2F2F2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F4F4F1",
+        "tonalRamp": [
+          "#292924",
+          "#49493E",
+          "#6A6A57",
+          "#8C8C70",
+          "#A6A690",
+          "#BFBFB1",
+          "#D9D9D2",
+          "#F3F3F1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0B0D12",
+        "tonalRamp": [
+          "#21242B",
+          "#383F4E",
+          "#4E5873",
+          "#61729A",
+          "#8491B1",
+          "#AAB2C6",
+          "#CED2DC",
+          "#F1F2F4"
+        ]
+      },
+      "sage-ok": {
+        "role": "status",
+        "displayName": "Sage",
+        "canonical": "#6DBE94",
+        "tonalRamp": [
+          "#1E2E26",
+          "#325543",
+          "#437E5F",
+          "#51AB7C",
+          "#77BF99",
+          "#A2CEB7",
+          "#CAE0D5",
+          "#F0F5F2"
+        ]
+      },
+      "wheat-warn": {
+        "role": "status",
+        "displayName": "Wheat",
+        "canonical": "#EFC35A",
+        "tonalRamp": [
+          "#382D15",
+          "#69531E",
+          "#A17B20",
+          "#DEA51D",
+          "#E8BA4E",
+          "#E7CB89",
+          "#EDDFBE",
+          "#F8F5EC"
+        ]
+      },
+      "clay-bad": {
+        "role": "status",
+        "displayName": "Clay",
+        "canonical": "#E88676",
+        "tonalRamp": [
+          "#351B17",
+          "#642C23",
+          "#983929",
+          "#D1412A",
+          "#DE6B58",
+          "#E19B8F",
+          "#E9C7C1",
+          "#F7EFED"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "large-title": {
+        "displayName": "Large Title",
+        "purpose": "Onboarding slide titles only."
+      },
+      "h1": {
+        "displayName": "H1",
+        "purpose": "Auth step titles."
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "Detail screen titles."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "Sheet and empty-state titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Navigation bar titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and option names."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Buttons, list rows, inputs, long descriptions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default running text."
+      },
+      "callout": {
+        "displayName": "Callout",
+        "purpose": "Compact buttons, toasts, supporting copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section headings and form labels, sentence case."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Metadata lines and chip labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Timestamps, badges, hints, errors."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Tab labels and photo-count overlays only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-dark",
+        "value": "0 1px 2px rgba(0,0,0,0.28)",
+        "purpose": "Resting surfaces in dark theme."
+      },
+      {
+        "name": "card-light",
+        "value": "0 1px 2px rgba(16,24,32,0.05), 0 4px 16px rgba(16,24,32,0.05)",
+        "purpose": "Resting surfaces in light theme."
+      },
+      {
+        "name": "raised-dark",
+        "value": "0 12px 32px rgba(0,0,0,0.45)",
+        "purpose": "Floating chrome (tab bar), dark."
+      },
+      {
+        "name": "raised-light",
+        "value": "0 12px 32px rgba(16,24,32,0.14)",
+        "purpose": "Floating chrome (tab bar), light."
+      },
+      {
+        "name": "control",
+        "value": "0 1px 3px rgba(0,0,0,0.2)",
+        "purpose": "Selected segment."
+      },
+      {
+        "name": "knob",
+        "value": "0 1px 3px rgba(0,0,0,0.25)",
+        "purpose": "Switch knob."
+      },
+      {
+        "name": "floating",
+        "value": "0 10px 30px rgba(0,0,0,0.3)",
+        "purpose": "Toasts."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgba(244,169,59,0.12)",
+        "purpose": "Focused inputs and active OTP cell."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "150ms",
+        "purpose": "Switch, toast exit."
+      },
+      {
+        "name": "base",
+        "value": "250ms",
+        "purpose": "Toast enter, small transitions."
+      },
+      {
+        "name": "slow",
+        "value": "400ms",
+        "purpose": "List item entrance."
+      },
+      {
+        "name": "emphasis",
+        "value": "600ms",
+        "purpose": "Rare, large moments."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Default easing."
+      },
+      {
+        "name": "ease-decelerate",
+        "value": "cubic-bezier(0, 0, 0, 1)",
+        "purpose": "Entrances."
+      },
+      {
+        "name": "ease-accelerate",
+        "value": "cubic-bezier(0.3, 0, 1, 1)",
+        "purpose": "Exits."
+      },
+      {
+        "name": "spring-press",
+        "value": "damping 18, stiffness 420, mass 0.6",
+        "purpose": "Press scale to 0.97."
+      },
+      {
+        "name": "list-stagger",
+        "value": "40ms (first 8 items)",
+        "purpose": "List entrance stagger."
+      },
+      {
+        "name": "theme-reveal",
+        "value": "420ms cubic-bezier(0.42, 0, 0.58, 1)",
+        "purpose": "Circular theme switch reveal."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one lamp-lit action of a screen region.",
+      "html": "<button class=\"ds-btn-primary\">Ustaga qo‘ng‘iroq</button>",
+      "css": ".ds-btn-primary{font-family: Onest, system-ui, sans-serif;height:50px;padding:0 20px;border-radius:14px;border:1px solid #F4A93B;background:#F4A93B;color:#1A1206;font-size:16px;line-height:24px;font-weight:600;transition: transform 150ms cubic-bezier(0.2,0,0,1);cursor:pointer}.ds-btn-primary:hover{background:#F8BA5E}.ds-btn-primary:active{transform:scale(0.97)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(244,169,59,0.12)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as directions or profile preview.",
+      "html": "<button class=\"ds-btn-secondary\">Yo‘nalish</button>",
+      "css": ".ds-btn-secondary{font-family: Onest, system-ui, sans-serif;height:50px;padding:0 20px;border-radius:14px;border:1px solid rgba(112,132,153,0.28);background:#1E2A36;color:#F5F5F5;font-size:16px;line-height:24px;font-weight:600;transition: transform 150ms cubic-bezier(0.2,0,0,1);cursor:pointer}.ds-btn-secondary:hover{background:#232E3C}.ds-btn-secondary:active{transform:scale(0.97)}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(244,169,59,0.12)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter and skill pills; selected state uses the lamp wash.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">Santexnika</button><button class=\"ds-chip ds-chip-on\">Elektrik</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family: Onest, system-ui, sans-serif;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(112,132,153,0.28);background:#1E2A36;color:#F5F5F5;font-size:13px;line-height:18px;font-weight:500;transition: transform 150ms cubic-bezier(0.2,0,0,1);cursor:pointer}.ds-chip:hover{border-color:#8799AC}.ds-chip:active{transform:scale(0.97)}.ds-chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(244,169,59,0.12)}.ds-chip-on{background:rgba(244,169,59,0.12);border-color:#F4A93B;color:#F5B04D}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "custom",
+      "refersTo": "badge",
+      "description": "Quiet status label: tone text and dot on its own wash.",
+      "html": "<span class=\"ds-badge\"><i class=\"ds-badge-dot\"></i>Bo‘sh</span>",
+      "css": ".ds-badge{font-family: Onest, system-ui, sans-serif;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;background:rgba(109,190,148,0.12);color:#6DBE94;font-size:12px;line-height:16px;font-weight:600}.ds-badge-dot{width:6px;height:6px;border-radius:999px;background:#6DBE94}"
+    },
+    {
+      "name": "Master Card (ledger)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature card with dotted-leader price rows.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-name\">Jasur Toshmatov</div><div class=\"ds-card-meta\">Kafel ishlari · Yunusobod</div><div class=\"ds-card-prices\"><div class=\"ds-row\"><span>Pol kafeli</span><span class=\"ds-dots\"></span><span class=\"ds-price\">dan <b>80 000</b> so‘m/m²</span></div><div class=\"ds-row\"><span>Devor kafeli</span><span class=\"ds-dots\"></span><span class=\"ds-price\">dan <b>110 000</b> so‘m/m²</span></div></div></article>",
+      "css": ".ds-card{font-family: Onest, system-ui, sans-serif;width:320px;padding:14px;border-radius:14px;border:1px solid rgba(112,132,153,0.16);background:#1E2A36;box-shadow:0 1px 2px rgba(0,0,0,0.28);color:#F5F5F5}.ds-card-name{font-size:15px;line-height:22px;font-weight:600}.ds-card-meta{font-size:13px;line-height:18px;color:#AEBBC8}.ds-card-prices{margin-top:12px;padding-top:10px;border-top:1px solid rgba(112,132,153,0.16);display:grid;gap:6px}.ds-row{display:flex;align-items:baseline;gap:8px;font-size:13px;color:#AEBBC8}.ds-dots{flex:1;border-bottom:2px dotted #8799AC;opacity:.6;transform:translateY(-3px)}.ds-price{font-size:12px;color:#8799AC;font-variant-numeric:tabular-nums}.ds-price b{font-size:13px;color:#F5F5F5}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, 48 px field, lamp border and ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Telefon raqam</span><span class=\"ds-field-box\"><span class=\"ds-field-prefix\">+998</span><input class=\"ds-field-input\" placeholder=\"90 123 45 67\"></span></label>",
+      "css": ".ds-field{font-family: Onest, system-ui, sans-serif;display:grid;gap:6px;width:320px}.ds-field-label{font-size:13px;line-height:18px;font-weight:600;color:#AEBBC8}.ds-field-box{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(112,132,153,0.28);background:#1E2A36}.ds-field-box:focus-within{border-color:#F4A93B;box-shadow:0 0 0 3px rgba(244,169,59,0.12)}.ds-field-prefix{color:#AEBBC8;font-size:16px}.ds-field-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#F5F5F5;font:inherit;font-size:16px}.ds-field-input::placeholder{color:#8799AC}"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Grouped settings row with neutral icon tile, value and chevron.",
+      "html": "<div class=\"ds-group\"><button class=\"ds-lrow\"><span class=\"ds-tile\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20M2 12h20\"/></svg></span><span class=\"ds-lrow-title\">Til</span><span class=\"ds-lrow-value\">O‘zbekcha</span><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"#8799AC\" stroke-width=\"1.6\"><path d=\"m9 18 6-6-6-6\"/></svg></button></div>",
+      "css": ".ds-group{width:340px;border-radius:14px;border:1px solid rgba(112,132,153,0.16);background:#1E2A36;overflow:hidden}.ds-lrow{font-family: Onest, system-ui, sans-serif;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 14px;border:0;background:transparent;color:#F5F5F5;font-size:16px;cursor:pointer;text-align:left}.ds-lrow:hover{background:rgba(244,169,59,0.12)}.ds-lrow:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #F4A93B}.ds-tile{width:30px;height:30px;border-radius:8px;background:#2B3846;color:#AEBBC8;display:grid;place-items:center}.ds-lrow-title{flex:1}.ds-lrow-value{color:#8799AC;font-size:15px}"
+    },
+    {
+      "name": "Floating Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Signature floating bar with a lamp-wash lens on the active slot.",
+      "html": "<nav class=\"ds-tabs\"><span class=\"ds-tab ds-tab-on\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z\"/></svg>Ustalar</span><span class=\"ds-tab ds-tab-post\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M12 8v8M8 12h8\"/></svg>E’lon</span><span class=\"ds-tab\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/></svg>Profil</span></nav>",
+      "css": ".ds-tabs{font-family: Onest, system-ui, sans-serif;display:flex;width:340px;height:62px;padding:0 5px;border-radius:24px;border:1px solid rgba(112,132,153,0.16);background:#1E2A36;box-shadow:0 12px 32px rgba(0,0,0,0.45);align-items:center}.ds-tab{flex:1;height:52px;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8799AC;font-size:11px;font-weight:600;transition:background 250ms cubic-bezier(0.2,0,0,1)}.ds-tab:hover{color:#AEBBC8}.ds-tab-on{background:rgba(244,169,59,0.12);color:#F5B04D}.ds-tab-post{color:#F5B04D}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Usta daftari (The Craftsman's Ledger)",
+    "overview": "**Creative North Star: \"Usta daftari\" (The Craftsman's Ledger)**\n\nA good master keeps a small notebook: the job, the address, the price, a phone number. Nothing in it is decorative, everything in it is trusted, and you can find any line in seconds. The app is that notebook made public. Prices are written the way a ledger writes them, as a service name, a dotted leader and a figure (`Pol kafeli ········ 80 000 so'm/m²`), so the eye runs straight from what to how much.\n\nThe world is a workshop after dark. A deep navy slate is the default ground (the app opens dark unless the system asks for light), and a single warm amber, the workshop lamp, marks the one thing you should do next: post a job, call the master, send the code. The light theme is a sheet of off-white paper with near-black ink; it keeps the same lamp, deepened so it still reads as text. Depth comes from stepping the slate (or the paper) up in tone, not from shadows.\n\nThe system rejects category clichés: no gradient heroes, no glow halos, no glassy cards, no rainbow icon tiles, no emoji standing in for icons, no hero-metric dashboards. When something needs emphasis, it gets weight, the lamp colour or position, never ornament.",
+    "keyCharacteristics": [
+      "One accent (workshop lamp amber) carrying every primary action; everything else is slate or paper neutrals plus three quiet status tones.",
+      "Dark by default, light as an equal; both are hand-tuned palettes, never an inversion.",
+      "Ledger-style information: label and value pairs, dotted price leaders, tabular numerals for every price and count.",
+      "Tonal layering (bg → s1 → s2 → s3) for depth; shadows only on things that float.",
+      "Native manners: system sheets and gestures, 44 pt (iOS) / 48 dp (Android) touch size, haptics on every meaningful press, Reduce Motion honoured."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Exactly one amber-filled element per screen region: the next action. If two things are lit, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Palette Rule",
+        "body": "Every colour comes from `useColors()`; components never pick hex values. The only raw colours in UI code are media overlays (`media.*`: scrim, veil and white on photos) and third-party brand marks (the Google logo).",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Status Rule",
+        "body": "Status colour lives in small things (a 6 px dot, a badge label, a toggle track) on its own soft wash. It never fills a large area.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ledger Numerals Rule",
+        "body": "Any figure a user compares (price, budget, count, countdown) is `tabular`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase labels, no letter-spaced eyebrows above headings. A section is introduced by a Label in sentence case, or not at all.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal First Rule",
+        "body": "Separate things with a tone step or a hairline before reaching for a shadow. A shadow means \"this floats above the page\", nothing else.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "No zero-offset coloured halos. Shadows always have a downward offset and a neutral colour.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take every colour from `useColors()` and every status pair from `toneColors()`.",
+      "**Do** build surfaces with `surface(colors)` (cards) or `surface(colors, 'raised')` (floating chrome) instead of hand-writing border and shadow.",
+      "**Do** use `space`, `radius`, `size` and `icon` tokens for every dimension. Icon sizes come from `icon.size` (xs 14 / sm 16 / md 18 / lg 20 / xl 22 / tab 24 / xxl 28; lint rejects raw numbers) and strokes from `icon.stroke` (1.6 regular, 2.2 strong).",
+      "**Do** use Lucide icons only, through the shared `IconProvider` defaults.",
+      "**Do** keep one lamp-filled action per screen region and put it where the thumb is (bottom bar, sheet footer, auth footer).",
+      "**Do** give every pressable element an accessibility role and label, and a touch area of at least `size.touch` (44 pt iOS / 48 dp Android), using `hitSlop={touchSlop(height, width)}` when the visual is smaller (chips, compact buttons, segments, switches already do).",
+      "**Do** set `tabular` on prices, counts, codes and timers.",
+      "**Do** design every list with its skeleton, empty and error state, using the shared components.",
+      "**Do** check both themes; light and dark are equal citizens."
+    ],
+    "donts": [
+      "**Don't** write hex or rgba values in components (media overlays and brand logos excepted).",
+      "**Don't** use gradients, glows, glassy cards or decorative blur; the only blur is the native chrome material on iOS bottom bars.",
+      "**Don't** colour-code icon tiles by decoration (no blue/green/purple settings tiles); tiles are neutral unless they carry the account or a destructive action.",
+      "**Don't** add sparkles, confetti dots or emoji as decoration, in illustrations or in copy.",
+      "**Don't** put white text on the lamp; use `onAccent` (#1A1206).",
+      "**Don't** nest cards inside cards, or add a coloured bar down one side of a card.",
+      "**Don't** use uppercase or letter-spaced eyebrow labels above headings.",
+      "**Don't** add a new text variant, radius or spacing value for one screen; use the nearest token or change the system deliberately in `shared/theme`.",
+      "**Don't** change the base palette (especially dark mode) without the product owner's sign-off."
+    ]
+  }
+}

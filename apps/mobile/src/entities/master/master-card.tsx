@@ -4,7 +4,7 @@ import { memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { useDistrictLabel } from '@/entities/district';
-import { makeStyles, media, radius, space, useColors } from '@/shared/theme';
+import { icon, makeStyles, media, radius, space, useColors } from '@/shared/theme';
 import { Avatar, Badge, Card, MediaImage, Text } from '@/shared/ui';
 import { MasterRating } from './master-rating';
 
@@ -57,7 +57,7 @@ export const MasterCard = memo(function MasterCard({ master, onPress, action }: 
           {cover ? (
             <>
               <MediaImage source={{ uri: cover.posterUrl ?? cover.url }} style={StyleSheet.absoluteFill} />
-              {cover.kind === 'VIDEO' && <Play size={18} color={media.fg} fill={media.fg} />}
+              {cover.kind === 'VIDEO' && <Play size={icon.size.md} color={media.fg} fill={media.fg} />}
             </>
           ) : (
             <Avatar name={master.name} seed={master.id} size={THUMB} radius={0} />
@@ -76,7 +76,7 @@ export const MasterCard = memo(function MasterCard({ master, onPress, action }: 
             {category}
           </Text>
           <View style={styles.areas}>
-            <MapPin size={12} color={colors.fg3} />
+            <MapPin size={icon.size.xs} color={colors.fg3} />
             <Text variant="caption" tone="fg3" numberOfLines={1} style={styles.shrink}>
               {master.districts.map(districtLabel).join(', ')}
             </Text>

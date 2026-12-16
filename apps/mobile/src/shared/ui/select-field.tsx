@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { size, space, useColors } from '@/shared/theme';
+import { icon as iconToken, size, space, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -24,7 +24,7 @@ export function SelectField({ label, value, placeholder, icon, error, onPress }:
         <Text variant="bodyLarge" tone={value ? 'fg' : 'fg3'} numberOfLines={1} style={styles.value}>
           {value ?? placeholder}
         </Text>
-        <ChevronDown size={18} color={colors.fg3} />
+        <ChevronDown size={iconToken.size.md} color={colors.fg3} />
       </Tap>
       {error && (
         <Text variant="caption" tone="bad" accessibilityLiveRegion="polite">

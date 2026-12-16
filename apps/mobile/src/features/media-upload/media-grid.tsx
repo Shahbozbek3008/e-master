@@ -4,6 +4,7 @@ import {
   media,
   radius,
   space,
+  touchSlop,
   useColors,
 } from "@/shared/theme";
 import { MediaImage, Tap, Text, toast, useActionSheet } from "@/shared/ui";
@@ -16,6 +17,8 @@ import type { MediaUploads } from "./use-media-uploads";
 
 const COLUMNS = 4;
 const GAP = 8;
+const REMOVE_SIZE = 22;
+const REMOVE_SLOP = touchSlop(REMOVE_SIZE, REMOVE_SIZE);
 
 type MediaGridProps = { uploads: MediaUploads; max: number; videos?: boolean };
 
@@ -42,12 +45,12 @@ export function MediaGrid({ uploads, max, videos }: MediaGridProps) {
       options: [
         {
           label: t("app.postJob.camera"),
-          icon: (color) => <Camera size={22} color={color} />,
+          icon: (color) => <Camera size={icon.size.xl} color={color} />,
           onPress: () => void pick("camera"),
         },
         {
           label: t("app.postJob.library"),
-          icon: (color) => <ImagePlus size={22} color={color} />,
+          icon: (color) => <ImagePlus size={icon.size.xl} color={color} />,
           onPress: () => void pick("library"),
         },
       ],
@@ -76,17 +79,17 @@ export function MediaGrid({ uploads, max, videos }: MediaGridProps) {
               onPress={() => uploads.retry(item.key)}
               style={styles.veil}
             >
-              <RotateCw size={20} color={media.fg} />
+              <RotateCw size={icon.size.lg} color={media.fg} />
             </Tap>
           )}
           <Tap
             accessibilityRole="button"
             accessibilityLabel={t("postJob.removePhoto")}
-            hitSlop={8}
+            hitSlop={REMOVE_SLOP}
             onPress={() => uploads.remove(item.key)}
             style={styles.remove}
           >
-            <X size={14} color={media.fg} strokeWidth={icon.stroke.strong} />
+            <X size={icon.size.xs} color={media.fg} strokeWidth={icon.stroke.strong} />
           </Tap>
         </View>
       ))}
@@ -97,7 +100,7 @@ export function MediaGrid({ uploads, max, videos }: MediaGridProps) {
           onPress={openPicker}
           style={[styles.cell, cell, styles.add]}
         >
-          <ImagePlus size={22} color={colors.fg2} />
+          <ImagePlus size={icon.size.xl} color={colors.fg2} />
           <Text variant="caption" tone="fg2">
             {t("app.postJob.add")}
           </Text>
@@ -134,8 +137,8 @@ const useStyles = makeStyles((colors) => ({
     position: "absolute" as const,
     top: space[1],
     right: space[1],
-    width: 22,
-    height: 22,
+    width: REMOVE_SIZE,
+    height: REMOVE_SIZE,
     borderRadius: radius.pill,
     backgroundColor: media.scrim,
     alignItems: "center" as const,

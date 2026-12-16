@@ -2,7 +2,7 @@ import { DEFAULT_JOB_SORT, JOB_SORTS, type JobSort } from '@e-master/api';
 import { ArrowDownUp } from 'lucide-react-native';
 import { useTranslations } from 'use-intl';
 import { haptics } from '@/shared/lib/haptics';
-import { size, useColors } from '@/shared/theme';
+import { icon, size, useColors } from '@/shared/theme';
 import { IconButton, SelectSheet, useSheet } from '@/shared/ui';
 
 export function SortButton({ value, onChange }: { value: JobSort; onChange: (sort: JobSort) => void }) {
@@ -19,7 +19,7 @@ export function SortButton({ value, onChange }: { value: JobSort; onChange: (sor
         badgeColor={colors.accent}
         style={{ width: size.control.height, height: size.control.height, borderRadius: size.control.radius, borderWidth: 1, borderColor: active ? colors.accent : colors.line2, backgroundColor: colors.s1 }}
       >
-        <ArrowDownUp size={18} color={active ? colors.accentText : colors.fg2} />
+        <ArrowDownUp size={icon.size.md} color={active ? colors.accentText : colors.fg2} />
       </IconButton>
       <SelectSheet
         ref={sheet}

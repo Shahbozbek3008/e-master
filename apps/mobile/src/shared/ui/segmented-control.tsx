@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { haptics } from '@/shared/lib/haptics';
-import { elevation, radius, space, useColors } from '@/shared/theme';
+import { elevation, radius, space, touchSlop, useColors } from '@/shared/theme';
 import { Tap } from './tap';
 import { Text } from './text';
 
@@ -20,6 +20,7 @@ export function SegmentedControl<T extends string>({ segments, value, onChange, 
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
             feedback="none"
+            hitSlop={SEGMENT_SLOP}
             onPress={() => {
               if (selected) return;
               haptics.selection();
@@ -37,8 +38,11 @@ export function SegmentedControl<T extends string>({ segments, value, onChange, 
   );
 }
 
+const SEGMENT_HEIGHT = 30;
+const SEGMENT_SLOP = touchSlop(SEGMENT_HEIGHT);
+
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', padding: space[0.5], gap: space[0.5], borderRadius: radius.lg },
-  segment: { flex: 1, height: 30, borderRadius: radius.lg - space[0.5], alignItems: 'center', justifyContent: 'center' },
+  segment: { flex: 1, height: SEGMENT_HEIGHT, borderRadius: radius.lg - space[0.5], alignItems: 'center', justifyContent: 'center' },
   selected: { boxShadow: elevation.raised },
 });

@@ -2,7 +2,7 @@ import { Search, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { MAX_FONT_SCALE, radius, space, textStyle, useColors } from '@/shared/theme';
+import { icon, MAX_FONT_SCALE, radius, space, textStyle, touchSlop, useColors } from '@/shared/theme';
 import { Tap } from '@/shared/ui';
 
 const DEBOUNCE = 300;
@@ -21,7 +21,7 @@ export function SearchField({ value, onChange }: { value: string; onChange: (val
   const colors = useColors();
   return (
     <View style={[styles.box, { backgroundColor: colors.s3 }]}>
-      <Search size={18} color={colors.fg3} />
+      <Search size={icon.size.md} color={colors.fg3} />
       <TextInput
         value={value}
         onChangeText={onChange}
@@ -36,8 +36,8 @@ export function SearchField({ value, onChange }: { value: string; onChange: (val
         style={[textStyle('bodyLarge'), styles.input, { color: colors.fg }]}
       />
       {value.length > 0 && (
-        <Tap accessibilityRole="button" accessibilityLabel={t('ui.clear')} hitSlop={10} onPress={() => onChange('')}>
-          <X size={18} color={colors.fg3} />
+        <Tap accessibilityRole="button" accessibilityLabel={t('ui.clear')} hitSlop={touchSlop(icon.size.md, icon.size.md)} onPress={() => onChange('')}>
+          <X size={icon.size.md} color={colors.fg3} />
         </Tap>
       )}
     </View>

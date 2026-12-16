@@ -2,7 +2,7 @@ import type { Contact } from '@e-master/api';
 import { Lock, Phone, Send } from 'lucide-react-native';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
-import { useColors } from '@/shared/theme';
+import { icon, useColors } from '@/shared/theme';
 import { BottomBar, Button, IconButton, Text } from '@/shared/ui';
 import { useCall } from './use-call';
 
@@ -31,15 +31,15 @@ export function ContactBar({ caption, value, contact, locked, revealLabel, onRev
         </Text>
       </View>
       {locked ? (
-        <Button label={revealLabel} icon={<Lock size={16} color={colors.onAccent} />} onPress={onReveal} />
+        <Button label={revealLabel} icon={<Lock size={icon.size.sm} color={colors.onAccent} />} onPress={onReveal} />
       ) : contact ? (
         <>
           {contact.telegram && (
             <IconButton label={t('common.telegram')} onPress={() => void Linking.openURL(`https://t.me/${contact.telegram}`)} style={[styles.telegram, { borderColor: colors.line2 }]}>
-              <Send size={20} color={colors.fg} />
+              <Send size={icon.size.lg} color={colors.fg} />
             </IconButton>
           )}
-          <Button label={t('app.contact.callShort')} icon={<Phone size={16} color={colors.onAccent} />} onPress={() => call(contact.phone)} />
+          <Button label={t('app.contact.callShort')} icon={<Phone size={icon.size.sm} color={colors.onAccent} />} onPress={() => call(contact.phone)} />
         </>
       ) : (
         <Text variant="footnote" tone="fg3" style={styles.unavailable}>

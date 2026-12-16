@@ -36,7 +36,7 @@ export function SelectSheet<T extends string>({ ref, title, options, value, onSe
   };
   const search = searchable && (
     <View style={[styles.search, { backgroundColor: colors.s2, borderColor: colors.line2 }]}>
-      <Search size={17} color={colors.fg3} />
+      <Search size={icon.size.md} color={colors.fg3} />
       <BottomSheetTextInput
         value={query}
         onChangeText={setQuery}
@@ -85,7 +85,7 @@ export function SelectSheet<T extends string>({ ref, title, options, value, onSe
                 <Text variant="bodyLarge" weight={selected ? 'semibold' : 'regular'} style={[styles.label, { color: tint }]} numberOfLines={1}>
                   {option.label}
                 </Text>
-                {selected && <Check size={18} color={colors.accentText} strokeWidth={icon.stroke.strong} />}
+                {selected && <Check size={icon.size.md} color={colors.accentText} strokeWidth={icon.stroke.strong} />}
               </Tap>
             </View>
           );

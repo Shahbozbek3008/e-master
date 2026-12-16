@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 import { useViewer } from '@/entities/session';
 import { ProfileEditor, StatusCard, useMyProfile, useToggleBusy } from '@/features/master-profile';
 import { useErrorMessage } from '@/shared/api';
-import { radius, space, surface, useColors } from '@/shared/theme';
+import { icon, radius, space, surface, useColors } from '@/shared/theme';
 import { Button, ErrorState, Skeleton, Switch, Text, toast } from '@/shared/ui';
 
 function BusyRow({ busy }: { busy: boolean }) {
@@ -58,7 +58,7 @@ export function MasterAccount() {
       <StatusCard profile={data} />
       {data && data.status === 'ACTIVE' && <BusyRow busy={data.busy} />}
       {data && viewer && data.status === 'ACTIVE' && (
-        <Button label={t('profile.preview')} variant="secondary" compact icon={<Eye size={16} color={colors.fg} />} onPress={() => router.push(`/masters/${viewer.id}`)} style={styles.preview} />
+        <Button label={t('profile.preview')} variant="secondary" compact icon={<Eye size={icon.size.sm} color={colors.fg} />} onPress={() => router.push(`/masters/${viewer.id}`)} style={styles.preview} />
       )}
     </View>
   );

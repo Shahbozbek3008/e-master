@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { useTranslations } from 'use-intl';
 import { api, useErrorMessage } from '@/shared/api';
 import { haptics } from '@/shared/lib/haptics';
-import { makeStyles, radius, space, surface, useColors } from '@/shared/theme';
+import { icon, makeStyles, radius, space, surface, useColors } from '@/shared/theme';
 import { Button, Tap, Text, toast } from '@/shared/ui';
 import { AuthStep } from './auth-step';
 import { linkedGoogleTicket, useAuthFlow } from './flow-store';
@@ -60,7 +60,7 @@ export function RoleStep() {
               style={[styles.option, selected && styles.selected]}
             >
               <View style={[styles.icon, selected && styles.iconSelected]}>
-                <Icon size={22} color={selected ? colors.onAccent : colors.fg2} />
+                <Icon size={icon.size.xl} color={selected ? colors.onAccent : colors.fg2} />
               </View>
               <View style={styles.copy}>
                 <Text variant="title" weight="semibold">
