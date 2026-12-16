@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { focusRing, makeStyles, radius, space } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
@@ -35,9 +35,10 @@ export function CodeInput({ length, value, onChange, error, label, disabled }: C
         accessibilityLabel={label}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        style={StyleSheet.absoluteFill}
+        style={styles.input}
         selectionColor="transparent"
         cursorColor="transparent"
+        underlineColorAndroid="transparent"
       />
     </View>
   );
@@ -48,4 +49,8 @@ const useStyles = makeStyles((colors) => ({
   cell: { flex: 1, aspectRatio: 0.86, maxWidth: 56, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.line2, backgroundColor: colors.s1, alignItems: 'center' as const, justifyContent: 'center' as const },
   active: { borderColor: colors.accent, boxShadow: focusRing(colors.accentSoft) },
   error: { borderColor: colors.bad },
+  // The real input sits over the cells so SMS autofill and paste work; only the cells may show digits.
+  // Android draws `color: transparent` input text as black, so the text is also shrunk to 1px and the view faded.
+  // Opacity stays above 0.01: below that iOS stops delivering touches to the view.
+  input: { position: 'absolute' as const, top: 0, right: 0, bottom: 0, left: 0, color: 'transparent', fontSize: 1, opacity: 0.02 },
 }));

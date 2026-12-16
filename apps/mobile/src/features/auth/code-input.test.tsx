@@ -29,3 +29,8 @@ describe('CodeInput', () => {
     expect(screen.getByText('2')).toBeOnTheScreen();
   });
 });
+
+it('keeps the hidden input’s own text invisible so digits only appear in the cells', async () => {
+  const { input } = await setup('123456');
+  expect(input).toHaveStyle({ color: 'transparent', fontSize: 1 });
+});
