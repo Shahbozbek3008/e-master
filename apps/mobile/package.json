@@ -8,7 +8,8 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test": "jest"
   },
   "dependencies": {
     "@e-master/api": "*",
@@ -68,10 +69,15 @@
   },
   "devDependencies": {
     "@e-master/config": "*",
+    "@react-native/jest-preset": "^0.88.2",
+    "@testing-library/react-native": "^14.1.1",
     "@types/geojson": "7946.0.16",
+    "@types/jest": "^30.0.0",
     "@types/react": "19.3.3",
     "eslint": "9.39.5",
     "eslint-config-expo": "58.0.4",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
     "typescript": "5.9.3"
   },
   "expo": {
@@ -79,6 +85,24 @@
       "exclude": [
         "typescript"
       ]
+    }
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
+    ],
+    "testMatch": [
+      "<rootDir>/src/**/*.test.{ts,tsx}"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@shopify/flash-list|lucide-react-native|use-intl|@formatjs/.*|intl-messageformat|@e-master/.*|zustand))"
+    ],
+    "moduleNameMapper": {
+      "^react$": "<rootDir>/node_modules/react",
+      "^react/(.*)$": "<rootDir>/node_modules/react/$1",
+      "^\\./initializers$": "<rootDir>/../../node_modules/react-native-reanimated/src/initializers.ts",
+      "^lucide-react-native$": "<rootDir>/../../node_modules/lucide-react-native/dist/cjs/lucide-react-native.js"
     }
   }
 }

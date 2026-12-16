@@ -1,5 +1,4 @@
 import type { SessionUser } from '@e-master/api';
-import { useQueryClient } from '@tanstack/react-query';
 import { router, useNavigation } from 'expo-router';
 import { useCallback } from 'react';
 import { useTranslations } from 'use-intl';
@@ -35,18 +34,16 @@ export function useFinishAuth() {
 export function useCompleteSignIn() {
   const signIn = useSession((state) => state.signIn);
   const finish = useFinishAuth();
-  const queryClient = useQueryClient();
   return useCallback(
     async (token: string, user: SessionUser, isNew: boolean) => {
       await signIn(token, user);
       haptics.success();
-      void queryClient.invalidateQueries();
       if (isNew && usePrefs.getState().pushAskedAt === null) {
         router.replace('/auth/push');
         return;
       }
       finish(isNew ? user : null);
     },
-    [finish, queryClient, signIn],
+    [finish, signIn],
   );
 }

@@ -20,7 +20,7 @@ export function Chip({ label, selected, onPress, checkable, removeLabel }: ChipP
       <Text variant="footnote" weight="medium" style={{ color }}>
         {label}
       </Text>
-      {removeLabel && <X size={14} strokeWidth={2.5} color={colors.fg3} />}
+      {removeLabel && <X size={14} strokeWidth={icon.stroke.strong} color={colors.fg3} />}
     </>
   );
   if (!onPress) return <View style={[styles.chip, styles.static, skin]}>{content}</View>;

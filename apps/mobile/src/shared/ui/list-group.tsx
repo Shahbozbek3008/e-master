@@ -6,9 +6,10 @@ import { Switch } from './switch';
 import { Tap } from './tap';
 import { Text } from './text';
 
-export type TileTint = 'accent' | 'blue' | 'green' | 'gray' | 'red' | 'purple';
+export type TileTint = 'neutral' | 'accent' | 'blue' | 'green' | 'gray' | 'red' | 'purple';
 
 const TILES: Record<TileTint, (colors: Colors) => [string, string]> = {
+  neutral: (colors) => [colors.s3, colors.fg2],
   accent: (colors) => [colors.accent, colors.onAccent],
   blue: (colors) => [colors.tile.blue, colors.tile.fg],
   green: (colors) => [colors.tile.green, colors.tile.fg],
@@ -65,7 +66,7 @@ type ListRowProps = {
   onPress?: () => void;
 };
 
-export function ListRow({ title, subtitle, value, icon: Icon, tint = 'gray', destructive, toggle, onPress }: ListRowProps) {
+export function ListRow({ title, subtitle, value, icon: Icon, tint = 'neutral', destructive, toggle, onPress }: ListRowProps) {
   const colors = useColors();
   const styles = useStyles();
   const [tileBg, tileFg] = destructive ? [colors.badSoft, colors.bad] : TILES[tint](colors);

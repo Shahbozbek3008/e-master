@@ -1,11 +1,11 @@
-import { DEFAULT_LOCALE, isLocale, type Locale } from '@e-master/i18n';
-import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
-import { zustandStorage } from '@/shared/lib/storage';
+import { zustandStorage } from "@/shared/lib/storage";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@e-master/i18n";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-export type ThemePreference = 'system' | 'light' | 'dark';
+export type ThemePreference = "system" | "light" | "dark";
 
-type PrefsState = {
+interface PrefsState {
   theme: ThemePreference;
   locale: Locale;
   onboarded: boolean;
@@ -16,13 +16,15 @@ type PrefsState = {
   setLocale: (locale: Locale) => void;
   completeOnboarding: () => void;
   markPushAsked: () => void;
-  setNotify: (patch: Partial<Pick<PrefsState, 'notifyNearby' | 'notifyStatus'>>) => void;
-};
+  setNotify: (
+    patch: Partial<Pick<PrefsState, "notifyNearby" | "notifyStatus">>,
+  ) => void;
+}
 
 export const usePrefs = create<PrefsState>()(
   persist(
     (set) => ({
-      theme: 'system',
+      theme: "system",
       locale: DEFAULT_LOCALE,
       onboarded: false,
       pushAskedAt: null,
@@ -35,14 +37,31 @@ export const usePrefs = create<PrefsState>()(
       setNotify: (patch) => set(patch),
     }),
     {
-      name: 'prefs',
+      name: "prefs",
       version: 1,
       migrate: (persisted) => {
         const state = persisted as Partial<PrefsState>;
-        return { ...state, locale: isLocale(state.locale) ? state.locale : DEFAULT_LOCALE } as PrefsState;
+        return {
+          ...state,
+          locale: isLocale(state.locale) ? state.locale : DEFAULT_LOCALE,
+        } as PrefsState;
       },
       storage: createJSONStorage(() => zustandStorage),
-      partialize: ({ theme, locale, onboarded, pushAskedAt, notifyNearby, notifyStatus }) => ({ theme, locale, onboarded, pushAskedAt, notifyNearby, notifyStatus }),
+      partialize: ({
+        theme,
+        locale,
+        onboarded,
+        pushAskedAt,
+        notifyNearby,
+        notifyStatus,
+      }) => ({
+        theme,
+        locale,
+        onboarded,
+        pushAskedAt,
+        notifyNearby,
+        notifyStatus,
+      }),
     },
   ),
 );

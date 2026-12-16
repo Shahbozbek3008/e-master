@@ -92,29 +92,28 @@ export function SettingsView() {
       </ListGroup>
 
       <ListGroup title={t('app.settings.appearance')}>
-        <ListRow icon={Moon} tint="purple" title={t('app.settings.theme')} value={t(`app.settings.themes.${theme}`)} onPress={openThemeSheet} />
+        <ListRow icon={Moon} title={t('app.settings.theme')} value={t(`app.settings.themes.${theme}`)} onPress={openThemeSheet} />
       </ListGroup>
 
       <ListGroup title={t('app.settings.languageRegion')} footer={t('app.settings.regionHint')}>
-        <ListRow icon={Globe} tint="blue" title={t('app.settings.language')} value={LOCALE_LABELS[locale]} onPress={() => languageSheet.current?.open()} />
-        <ListRow icon={MapPinned} tint="green" title={t('app.settings.region')} value={regionText} onPress={() => regionSheet.current?.open()} />
+        <ListRow icon={Globe} title={t('app.settings.language')} value={LOCALE_LABELS[locale]} onPress={() => languageSheet.current?.open()} />
+        <ListRow icon={MapPinned} title={t('app.settings.region')} value={regionText} onPress={() => regionSheet.current?.open()} />
       </ListGroup>
 
       {user && (
         <ListGroup title={t('app.settings.notifications')}>
           <ListRow
             icon={Bell}
-            tint="red"
             title={t('app.settings.push')}
             subtitle={pushOn ? t('app.settings.pushOn') : t('app.settings.pushOff')}
             toggle={{ value: pushOn, onChange: togglePush }}
           />
           {master && (
-            <ListRow icon={MapPin} tint="green" title={t('app.settings.notifyNearby')} toggle={{ value: notifyNearby, onChange: (value) => setNotify({ notifyNearby: value }) }} />
+            <ListRow icon={MapPin} title={t('app.settings.notifyNearby')} toggle={{ value: notifyNearby, onChange: (value) => setNotify({ notifyNearby: value }) }} />
           )}
           <ListRow
             icon={CircleCheck}
-            tint="green"
+           
             title={master ? t('app.settings.notifyProfileStatus') : t('app.settings.notifyJobStatus')}
             subtitle={t('app.settings.notifyStatusHint')}
             toggle={{ value: notifyStatus, onChange: (value) => setNotify({ notifyStatus: value }) }}
@@ -123,9 +122,9 @@ export function SettingsView() {
       )}
 
       <ListGroup title={t('app.settings.help')}>
-        <ListRow icon={Send} tint="blue" title={t('app.settings.support')} onPress={() => void Linking.openURL(links.support)} />
-        <ListRow icon={FileText} tint="gray" title={t('app.settings.terms')} onPress={() => void WebBrowser.openBrowserAsync(links.terms)} />
-        <ListRow icon={Shield} tint="gray" title={t('app.settings.privacy')} onPress={() => void WebBrowser.openBrowserAsync(links.privacy)} />
+        <ListRow icon={Send} title={t('app.settings.support')} onPress={() => void Linking.openURL(links.support)} />
+        <ListRow icon={FileText} title={t('app.settings.terms')} onPress={() => void WebBrowser.openBrowserAsync(links.terms)} />
+        <ListRow icon={Shield} title={t('app.settings.privacy')} onPress={() => void WebBrowser.openBrowserAsync(links.privacy)} />
       </ListGroup>
 
       {user && (

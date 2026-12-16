@@ -103,9 +103,6 @@ const SCENES: Record<SlideKey, (colors: Colors) => ReactNode> = {
       <Path d="M74 64.5h6l13-8v27l-13-8h-6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z" fill={colors.onAccent} />
       <Path d="M78 76.5l2.5 8" stroke={colors.onAccent} strokeWidth={3} strokeLinecap="round" />
       <Path d="M98 64a8 8 0 0 1 0 12" fill="none" stroke={colors.onAccent} strokeWidth={2.4} strokeLinecap="round" />
-      <Path d="M258 46l2.2 5.3 5.3 2.2-5.3 2.2-2.2 5.3-2.2-5.3-5.3-2.2 5.3-2.2z" fill={colors.accent} />
-      <Circle cx={270} cy={72} r={3} fill={colors.accent} opacity={0.6} />
-      <Circle cx={64} cy={160} r={3.5} fill={colors.fg3} opacity={0.4} />
     </>
   ),
   jobs: (colors) => (

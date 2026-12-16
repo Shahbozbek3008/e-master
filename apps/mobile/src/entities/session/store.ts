@@ -1,6 +1,6 @@
 import type { SessionUser } from '@e-master/api';
 import { create } from 'zustand';
-import { api, isUnauthorized, setApiToken } from '@/shared/api';
+import { api, isUnauthorized, queryClient, setApiToken } from '@/shared/api';
 import { secureToken } from '@/shared/lib/secure-token';
 import { storage } from '@/shared/lib/storage';
 
@@ -19,7 +19,13 @@ type SessionState = {
 
 const readCachedUser = (): SessionUser | null => {
   const raw = storage.getString(USER_KEY);
-  return raw ? (JSON.parse(raw) as SessionUser) : null;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as SessionUser;
+  } catch {
+    storage.remove(USER_KEY);
+    return null;
+  }
 };
 
 const cacheUser = (user: SessionUser | null) => {
@@ -27,14 +33,22 @@ const cacheUser = (user: SessionUser | null) => {
   else storage.remove(USER_KEY);
 };
 
-export const useSession = create<SessionState>((set) => ({
+// Almost every query depends on who is asking (own jobs, profile, revealed contacts, isOwner),
+// and the cache is persisted to disk. When the viewer changes, nothing cached for the previous
+// viewer may be shown: reset drops the data (so it is no longer persisted) and refetches what is on screen.
+const resetViewerData = () => void queryClient.resetQueries();
+
+export const useSession = create<SessionState>((set, get) => ({
   status: 'booting',
   user: null,
   signIn: async (token, user) => {
+    const previous = get().user;
     await secureToken.write(token);
     setApiToken(token);
     cacheUser(user);
     set({ status: 'authed', user });
+    if (previous?.id === user.id) void queryClient.invalidateQueries();
+    else resetViewerData();
   },
   updateUser: (user) => {
     cacheUser(user);
@@ -46,6 +60,7 @@ export const useSession = create<SessionState>((set) => ({
     setApiToken(null);
     cacheUser(null);
     set({ status: 'guest', user: null });
+    resetViewerData();
   },
   restore: async () => {
     const token = await secureToken.read();
@@ -61,6 +76,7 @@ export const useSession = create<SessionState>((set) => ({
       if (user) {
         cacheUser(user);
         set({ status: 'authed', user });
+        if (cached && cached.id !== user.id) resetViewerData();
         return;
       }
     } catch (error) {
@@ -70,6 +86,7 @@ export const useSession = create<SessionState>((set) => ({
     setApiToken(null);
     cacheUser(null);
     set({ status: 'guest', user: null });
+    resetViewerData();
   },
 }));
 
