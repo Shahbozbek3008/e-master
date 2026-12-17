@@ -78,6 +78,9 @@ export function createHttpPublicApi(options: HttpOptions): PublicApi {
     masters: {
       list: (query) => request('GET', `/masters${toQuery(query)}`),
       get: (id) => orNull(request('GET', `/masters/${id}`)),
+      reviews: (id, cursor) => request('GET', `/masters/${id}/reviews${toQuery({ cursor })}`),
+      review: (id, input) => request('PUT', `/masters/${id}/review`, input),
+      contacted: (id) => request('POST', `/masters/${id}/contacted`),
     },
     jobs: {
       list: (query) => request('GET', `/jobs${toQuery(query)}`),

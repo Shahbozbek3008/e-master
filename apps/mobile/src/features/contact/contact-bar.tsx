@@ -13,9 +13,11 @@ type ContactBarProps = {
   locked: boolean;
   revealLabel: string;
   onReveal: () => void;
+  /** Called when the viewer calls or writes; masters use it to unlock reviewing. */
+  onContact?: () => void;
 };
 
-export function ContactBar({ caption, value, contact, locked, revealLabel, onReveal }: ContactBarProps) {
+export function ContactBar({ caption, value, contact, locked, revealLabel, onReveal, onContact }: ContactBarProps) {
   const t = useTranslations();
   const colors = useColors();
   const call = useCall();
@@ -35,11 +37,18 @@ export function ContactBar({ caption, value, contact, locked, revealLabel, onRev
       ) : contact ? (
         <>
           {contact.telegram && (
-            <IconButton label={t('common.telegram')} onPress={() => void Linking.openURL(`https://t.me/${contact.telegram}`)} style={[styles.telegram, { borderColor: colors.line2 }]}>
+            <IconButton label={t('common.telegram')} onPress={() => {
+                onContact?.();
+                void Linking.openURL(`https://t.me/${contact.telegram}`);
+              }} style={[styles.telegram, { borderColor: colors.line2 }]}>
               <Send size={icon.size.lg} color={colors.fg} />
             </IconButton>
           )}
-          <Button label={t('app.contact.callShort')} icon={<Phone size={icon.size.sm} color={colors.onAccent} />} onPress={() => call(contact.phone)} />
+          <Button label={t('app.contact.callShort')} icon={<Phone size={icon.size.sm} color={colors.onAccent} />} onPress={() => {
+              onContact?.();
+              call(contact.phone);
+            }}
+          />
         </>
       ) : (
         <Text variant="footnote" tone="fg3" style={styles.unavailable}>

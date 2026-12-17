@@ -5,6 +5,7 @@ export const queryKeys = {
     all: ['masters'] as const,
     list: (query: MastersQuery) => ['masters', 'list', query] as const,
     detail: (id: string) => ['masters', 'detail', id] as const,
+    reviews: (id: string) => ['masters', 'reviews', id] as const,
   },
   jobs: {
     all: ['jobs'] as const,

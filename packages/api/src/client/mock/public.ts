@@ -1,4 +1,4 @@
-import { CATEGORIES, DEFAULT_JOB_SORT, JOB_LIFETIME_DAYS, masterTermsOf } from "../../dicts";
+import { CATEGORIES, DEFAULT_JOB_SORT, JOB_LIFETIME_DAYS, masterTermsOf, REVIEW_SCORES, REVIEW_TEXT_MAX, REVIEW_TEXT_MIN } from "../../dicts";
 import {
   ALL_DISTRICTS,
   DEFAULT_REGION,
@@ -17,6 +17,11 @@ import type {
   MyJob,
   MyMasterProfile,
   Page,
+  Rating,
+  Review,
+  ReviewAccess,
+  ReviewScore,
+  ReviewsPage,
   SessionUser,
 } from "../../model";
 import type { PublicApi } from "../contract";
@@ -25,6 +30,7 @@ import {
   buildMedia,
   type JobRow,
   type MasterRow,
+  type ReviewRow,
   type UserRow,
 } from "./fixtures";
 import { readGoogleIdToken } from "./google";
@@ -131,6 +137,46 @@ export function createMockPublicApi(token: string | null): PublicApi {
 
   const termsOf = masterTermsOf;
 
+  const reviewsOf = (masterId: string) =>
+    db.reviews
+      .filter((item) => item.masterId === masterId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  const ratingOf = (masterId: string): Rating | null => {
+    const rows = reviewsOf(masterId);
+    if (rows.length === 0) return null;
+    const sum = rows.reduce((total, item) => total + item.score, 0);
+    return { average: Math.round((sum / rows.length) * 10) / 10, count: rows.length };
+  };
+
+  const toReview = (row: ReviewRow, viewerId: string | null): Review => ({
+    id: row.id,
+    masterId: row.masterId,
+    authorName: row.authorName,
+    score: row.score,
+    text: row.text,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    mine: viewerId !== null && row.authorId === viewerId,
+  });
+
+  const hasContacted = (userId: string, masterId: string) =>
+    db.contacts.some((item) => item.userId === userId && item.masterId === masterId);
+
+  const reviewAccessOf = (user: UserRow | null, masterId: string): ReviewAccess => {
+    if (!user) return "SIGN_IN";
+    if (user.id === masterId) return "OWN_PROFILE";
+    if (user.role !== "USER") return "NOT_CLIENT";
+    return hasContacted(user.id, masterId) ? "ALLOWED" : "CONTACT_FIRST";
+  };
+
+  /** Short public name: "Nodira X." — never the phone. */
+  const authorNameOf = (user: UserRow) => {
+    const [first, last] = (user.name ?? "").trim().split(/\s+/);
+    if (!first) return "Mijoz";
+    return last ? `${first} ${last[0]}.` : first;
+  };
+
   const masterSummary = (row: MasterRow): MasterSummary => ({
     id: row.userId,
     name: userOf(row.userId).name ?? "",
@@ -142,7 +188,7 @@ export function createMockPublicApi(token: string | null): PublicApi {
     busy: row.busy,
     thumbs: row.media.slice(0, 3),
     services: row.services.slice(0, 3),
-    rating: row.rating,
+    rating: ratingOf(row.userId),
   });
 
   const jobSummary = (row: JobRow, exact: boolean): JobSummary => ({
@@ -309,8 +355,59 @@ export function createMockPublicApi(token: string | null): PublicApi {
           media: row.media,
           services: row.services,
           contact: owner ? { phone: user.phone, telegram: row.telegram } : null,
+          reviewAccess: reviewAccessOf(owner, row.userId),
+          myReview: owner
+            ? (reviewsOf(row.userId)
+                .filter((item) => item.authorId === owner.id)
+                .map((item) => toReview(item, owner.id))[0] ?? null)
+            : null,
         };
         return delay(detail);
+      },
+      reviews: async (id, cursor) => {
+        const viewerId = viewer()?.id ?? null;
+        const rows = reviewsOf(id);
+        const breakdown = Object.fromEntries(
+          REVIEW_SCORES.map((score) => [score, rows.filter((item) => item.score === score).length]),
+        ) as Record<ReviewScore, number>;
+        const page = paginate(rows.map((item) => toReview(item, viewerId)), cursor);
+        const result: ReviewsPage = { ...page, breakdown };
+        return delay(result);
+      },
+      review: async (id, input) => {
+        const user = requireViewer();
+        const master = db.masters.find((item) => item.userId === id && item.status === "ACTIVE");
+        if (!master) throw new ApiError(404, "NOT_FOUND", "Master not found");
+        const access = reviewAccessOf(user, id);
+        if (access !== "ALLOWED")
+          throw new ApiError(403, "FORBIDDEN", "Reviewing is not allowed", { reason: access });
+        const text = input.text.trim();
+        if (!REVIEW_SCORES.includes(input.score) || text.length < REVIEW_TEXT_MIN || text.length > REVIEW_TEXT_MAX)
+          throw new ApiError(422, "VALIDATION", "Invalid review");
+        const now = new Date().toISOString();
+        const existing = db.reviews.find((item) => item.masterId === id && item.authorId === user.id);
+        if (existing) {
+          Object.assign(existing, { score: input.score, text, updatedAt: now, authorName: authorNameOf(user) });
+          return delay(toReview(existing, user.id));
+        }
+        const row: ReviewRow = {
+          id: nextId("rv"),
+          masterId: id,
+          authorId: user.id,
+          authorName: authorNameOf(user),
+          score: input.score,
+          text,
+          createdAt: now,
+          updatedAt: null,
+        };
+        db.reviews.push(row);
+        return delay(toReview(row, user.id));
+      },
+      contacted: async (id) => {
+        const user = requireViewer();
+        if (user.id !== id && !hasContacted(user.id, id))
+          db.contacts.push({ userId: user.id, masterId: id, at: new Date().toISOString() });
+        return delay(undefined);
       },
     },
     jobs: {
@@ -455,7 +552,6 @@ export function createMockPublicApi(token: string | null): PublicApi {
           rejection: null,
           media,
           services: row?.services ?? [],
-          rating: row?.rating ?? null,
         };
         if (row) Object.assign(row, next);
         else db.masters.push(next);

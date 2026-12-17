@@ -1,4 +1,4 @@
-import type { Category, CategoryGroup, JobSort, JobStatus, MasterTerms, ModStatus, PaymentMethod, PriceUnit, RejectReason, ReportReason, ReportStatus, SpokenLanguage, Weekday, WorkTerm } from './model';
+import type { Category, CategoryGroup, JobSort, JobStatus, MasterTerms, ModStatus, PaymentMethod, PriceUnit, RejectReason, ReportReason, ReportStatus, ReviewScore, SpokenLanguage, Weekday, WorkTerm } from './model';
 
 /** Categories by group, in the order pickers show them; the whole job comes first because it is asked for most. */
 export const CATEGORY_GROUPS: { group: CategoryGroup; categories: Category[] }[] = [
@@ -64,6 +64,10 @@ export const REPORT_REASONS: ReportReason[] = ['FRAUD', 'FALSE_INFO', 'RUDE_BEHA
 export const REJECT_REASONS: RejectReason[] = ['INSUFFICIENT_INFO', 'WRONG_CATEGORY', 'SPAM', 'FAKE_CONTENT', 'RULES_VIOLATION'];
 
 export const JOB_LIFETIME_DAYS = 30;
+
+export const REVIEW_SCORES: ReviewScore[] = [1, 2, 3, 4, 5];
+export const REVIEW_TEXT_MIN = 10;
+export const REVIEW_TEXT_MAX = 1000;
 
 export const WEEKDAYS: Weekday[] = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 export const PAYMENT_METHODS: PaymentMethod[] = ['CASH', 'CARD', 'TRANSFER'];

@@ -1,20 +1,25 @@
 import type { MasterDetail } from '@e-master/api';
 import { Stack } from 'expo-router';
 import { BadgeCheck, Check, Flag, Share2 } from 'lucide-react-native';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useRef } from 'react';
+import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
+import { MasterAvailability, MasterRating } from '@/entities/master';
 import { useRequireAuth, useSession } from '@/entities/session';
-import { ContactBar } from '@/features/contact';
+import { ContactBar, useMarkContacted } from '@/features/contact';
 import { ReportSheet } from '@/features/report';
+import { ReviewSheet } from '@/features/review-master';
 import { useShare } from '@/features/share';
 import { usePrice } from '@/shared/i18n';
 import { openGallery } from '@/shared/lib/open-gallery';
 import { useNow } from '@/shared/lib/use-now';
-import { icon, radius, space, surface, useColors } from '@/shared/theme';
-import { Avatar, Badge, BOTTOM_BAR_HEIGHT, Button, Chip, IconButton, MediaPager, Section, Text, useSheet } from '@/shared/ui';
+import { icon, radius, space, surface, touchSlop, useColors } from '@/shared/theme';
+import { Avatar, BOTTOM_BAR_HEIGHT, Button, Chip, IconButton, MediaPager, Section, Text, useSheet } from '@/shared/ui';
+import { ReviewsSection } from './reviews-section';
 import { useMasterTerms } from './use-master-terms';
 
 const PAGER_HEIGHT = 300;
+const RATING_SLOP = touchSlop(20);
 
 export function MasterDetailView({ master }: { master: MasterDetail }) {
   const t = useTranslations();
@@ -25,6 +30,10 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
   const requireAuth = useRequireAuth();
   const guest = useSession((state) => state.status !== 'authed');
   const reportSheet = useSheet();
+  const reviewSheet = useSheet();
+  const markContacted = useMarkContacted();
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const reviewsY = useRef(0);
   const { highlights, overview, areas } = useMasterTerms(master, now);
   const category = t(`categories.${master.category}`);
 
@@ -40,7 +49,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
           ),
         }}
       />
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ paddingBottom: BOTTOM_BAR_HEIGHT + 48 }}>
+      <ScrollView ref={scrollRef} contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ paddingBottom: BOTTOM_BAR_HEIGHT + 48 }}>
         {master.media.length > 0 && <MediaPager media={master.media} height={PAGER_HEIGHT} onOpen={(index) => openGallery(master.media, index)} openLabel={t('app.gallery.open')} />}
         <View style={styles.body}>
           <View style={styles.identity}>
@@ -49,6 +58,17 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
               <Text variant="h2" accessibilityRole="header">
                 {master.name}
               </Text>
+              {master.rating !== undefined && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityHint={t('app.reviews.title')}
+                  hitSlop={RATING_SLOP}
+                  onPress={() => scrollRef.current?.scrollTo({ y: reviewsY.current, animated: true })}
+                  style={styles.rating}
+                >
+                  <MasterRating rating={master.rating} />
+                </Pressable>
+              )}
               <Text variant="callout" tone="fg2">
                 {category} · {t('common.experience', { years: master.experience })}
               </Text>
@@ -63,7 +83,7 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
                 </Text>
               </View>
             )}
-            <Badge label={master.busy ? t('app.masters.availability.busy') : t('app.masters.availability.free')} tone={master.busy ? 'warn' : 'ok'} dot />
+            <MasterAvailability busy={master.busy} />
           </View>
           {master.busy && (
             <Text variant="footnote" tone="fg2">
@@ -136,6 +156,10 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
             </Text>
           </Section>
 
+          <View onLayout={(event) => (reviewsY.current = event.nativeEvent.layout.y)}>
+            <ReviewsSection master={master} now={now} onWrite={() => reviewSheet.current?.open()} />
+          </View>
+
           <Button
             label={t('master.report')}
             variant="ghost"
@@ -153,7 +177,9 @@ export function MasterDetailView({ master }: { master: MasterDetail }) {
         locked={guest}
         revealLabel={t('master.revealPhone')}
         onReveal={() => requireAuth('reveal-phone')}
+        onContact={() => markContacted(master.id)}
       />
+      {master.reviewAccess === 'ALLOWED' && <ReviewSheet ref={reviewSheet} masterId={master.id} masterName={master.name} myReview={master.myReview ?? null} />}
       <ReportSheet ref={reportSheet} target={{ type: 'MASTER', id: master.id, name: master.name }} />
     </View>
   );
@@ -164,6 +190,7 @@ const styles = StyleSheet.create({
   body: { padding: space[4], gap: space[6] },
   identity: { flexDirection: 'row', alignItems: 'center', gap: space[3.5] },
   identityText: { flex: 1, gap: space[0.5] },
+  rating: { alignSelf: 'flex-start' },
   badges: { flexDirection: 'row', alignItems: 'center', gap: space[3], flexWrap: 'wrap', marginTop: -space[3] },
   verified: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },

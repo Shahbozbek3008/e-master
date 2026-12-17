@@ -1,5 +1,5 @@
 import { EMPTY_MASTER_TERMS } from '../../dicts';
-import type { Category, GeoPoint, JobStatus, MasterTerms, Media, ModStatus, PriceUnit, Rating, Rejection, ReportReason, ReportStatus, ReportTarget, Role } from '../../model';
+import type { Category, GeoPoint, JobStatus, MasterTerms, Media, ModStatus, PriceUnit, Rejection, ReportReason, ReportStatus, ReportTarget, ReviewScore, Role } from '../../model';
 
 // New categories have no demo photos yet and borrow the general set.
 const PHOTOS: Partial<Record<Category, string[]>> & { GENERAL: string[] } = {
@@ -50,7 +50,6 @@ export type MasterRow = MasterTerms & {
   rejection: Rejection | null;
   media: Media[];
   services: { id: string; title: string; price: number; unit: PriceUnit }[];
-  rating: Rating | null;
 };
 
 export type JobRow = {
@@ -71,6 +70,21 @@ export type JobRow = {
   createdAt: string;
   expiresAt: string;
 };
+
+/** `authorId` is null for reviews imported from before accounts existed; they keep only the name. */
+export type ReviewRow = {
+  id: string;
+  masterId: string;
+  authorId: string | null;
+  authorName: string;
+  score: ReviewScore;
+  text: string;
+  createdAt: string;
+  updatedAt: string | null;
+};
+
+/** A client called or wrote to a master from the app. A backend keeps this as a contact log. */
+export type ContactRow = { userId: string; masterId: string; at: string };
 
 export type ReportRow = {
   id: string;
@@ -106,13 +120,6 @@ export function seedDatabase() {
     { id: 'u-spam', phone: '+998990000001', name: 'Spam akkaunt', role: 'USER', status: 'BLOCKED', createdAt: ago(3 * DAY) },
   ];
 
-  // Demo review aggregates; a master with no reviews yet has `null`.
-  const ratings: Record<string, Rating> = {
-    'u-master-1': { average: 4.9, count: 27 },
-    'u-master-2': { average: 4.7, count: 14 },
-    'u-master-4': { average: 4.8, count: 41 },
-    'u-master-5': { average: 3.9, count: 6 },
-  };
 
   // Demo work terms; a master who skipped a field keeps the empty default.
   const TERMS: Record<string, Partial<MasterTerms>> = {
@@ -213,7 +220,6 @@ export function seedDatabase() {
     rejection: null,
     media: buildMedia(userId, category, photos, videos),
     services: services.map(([title, price, unit], index) => ({ id: `${userId}-s${index}`, title, price, unit })),
-    rating: ratings[userId] ?? null,
   });
 
   const masters: MasterRow[] = [
@@ -279,7 +285,51 @@ export function seedDatabase() {
     { id: 'r1', reporterId: 'u-owner-2', targetType: 'MASTER', targetId: 'u-master-5', reason: 'FRAUD', comment: 'Kelishilgan narxni ish boshlangandan keyin 2 baravar oshirdi.', status: 'OPEN', createdAt: ago(HOUR) },
   ];
 
-  return { users, masters, jobs, reports };
+  // Demo reviews; a master's rating is computed from these, so u-master-3 has none on purpose.
+  // u-owner-1 has reviewed u-master-1 (to show an editable own review) and u-owner-2 has contacted u-master-2 (can review).
+  const review = (masterId: string, index: number, score: ReviewScore, authorName: string, text: string, age: number, authorId: string | null = null): ReviewRow => ({
+    id: `rv-${masterId}-${index}`,
+    masterId,
+    authorId,
+    authorName,
+    score,
+    text,
+    createdAt: ago(age),
+    updatedAt: null,
+  });
+
+  const REVIEWS: [string, ReviewScore, string, string, number, string?][] = [
+    ['u-master-1', 5, 'Nodira X.', 'Hammomni 4 kunda bitkazdi. Choklar tekis, burchaklar toza. Ishdan keyin hammasini yig‘ishtirib ketdi.', 3 * DAY, 'u-owner-1'],
+    ['u-master-1', 5, 'Sanjar M.', 'Kelishilgan narxdan bir so‘m ham oshirmadi. Kafelni lazer bilan tekislab yotqizdi, natija juda chiroyli.', 9 * DAY],
+    ['u-master-1', 4, 'Dilnoza R.', 'Ish sifati a’lo, faqat bir kunga kechikib boshladi. Oldindan ogohlantirgani yaxshi bo‘ldi.', 16 * DAY],
+    ['u-master-1', 5, 'Otabek Q.', 'Oshxona fartugini mozaika bilan qildirdik. Juda sabrli usta, har bir detalni so‘rab qildi.', 24 * DAY],
+    ['u-master-1', 5, 'Madina S.', 'Issiq pol va kafel birga qilindi. Bir yildan beri hech qanday muammo yo‘q.', 40 * DAY],
+    ['u-master-1', 5, 'Jahongir T.', 'Tavsiya qilaman. Materialni qayerdan arzon olishni ham maslahat berdi.', 55 * DAY],
+    ['u-master-1', 4, 'Lola A.', 'Yaxshi ish. Smesitelni ham o‘rnatib berdi, lekin uni alohida to‘ladik.', 70 * DAY],
+    ['u-master-1', 5, 'Bahrom N.', 'Ikkinchi marta chaqiryapmiz, yana mamnunmiz.', 92 * DAY],
+    ['u-master-2', 5, 'Aziz K.', 'Butun kvartira simini almashtirdi, shitni chiroyli yig‘di va har bir avtomatni yozib qo‘ydi.', 5 * DAY],
+    ['u-master-2', 4, 'Gulnora B.', 'Ishi toza, lekin aytilgan vaqtdan 2 soat kech keldi.', 12 * DAY],
+    ['u-master-2', 5, 'Rustam E.', 'Yerga ulashni to‘g‘ri qilib berdi, avvalgi usta buni umuman qilmagan ekan.', 21 * DAY],
+    ['u-master-2', 5, 'Shahnoza I.', 'Yoritishni loyiha bo‘yicha qildi, narxi oldindan aniq aytildi.', 33 * DAY],
+    ['u-master-2', 4, 'Farrux D.', 'Yaxshi usta. Kabelni devor ichidan olib o‘tishga biroz qimmat oldi.', 47 * DAY],
+    ['u-master-4', 5, 'Kamola Y.', 'Kechasi truba yorilganda 40 daqiqada yetib keldi. Rahmat!', 2 * DAY],
+    ['u-master-4', 5, 'Ulug‘bek H.', 'Kotyol va radiatorlarni ulab berdi, bosimni tekshirib ko‘rsatdi.', 11 * DAY],
+    ['u-master-4', 4, 'Zarina P.', 'Ish yaxshi, lekin keyin chiqindilarni o‘zimiz chiqardik.', 19 * DAY],
+    ['u-master-4', 5, 'Sherzod A.', 'Unitaz va rakovina o‘rnatdi, hech qayerdan suv sizmayapti.', 30 * DAY],
+    ['u-master-4', 5, 'Nilufar O.', 'Narxi adolatli, ishi tez. Kafolat ham berdi.', 52 * DAY],
+    ['u-master-5', 4, 'Javlon S.', 'Devorni yaxshi tekisladi, bo‘yoq rangi aynan kerakli chiqdi.', 6 * DAY],
+    ['u-master-5', 3, 'Iroda M.', 'Ish o‘rtacha. Ikkinchi qatlamda dog‘lar qoldi, qayta bo‘yashga to‘g‘ri keldi.', 14 * DAY],
+    ['u-master-5', 5, 'Bekzod U.', 'Tez va arzon. Kichik xonalar uchun juda mos usta.', 28 * DAY],
+    ['u-master-5', 3, 'Mohira T.', 'Kelishilgan narxni ish boshlangandan keyin oshirdi.', 45 * DAY],
+  ];
+  const reviews: ReviewRow[] = REVIEWS.map(([masterId, score, name, text, age, authorId], index) => review(masterId, index, score, name, text, age, authorId ?? null));
+
+  const contacts: ContactRow[] = [
+    { userId: 'u-owner-1', masterId: 'u-master-1', at: ago(5 * DAY) },
+    { userId: 'u-owner-2', masterId: 'u-master-2', at: ago(DAY) },
+  ];
+
+  return { users, masters, jobs, reports, reviews, contacts };
 }
 
 export type Database = ReturnType<typeof seedDatabase>;

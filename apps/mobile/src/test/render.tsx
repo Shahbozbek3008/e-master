@@ -9,7 +9,8 @@ export const messages = messagesFor(TEST_LOCALE);
 
 /** Renders with the providers every screen relies on: real Uzbek messages and an isolated query client. */
 export async function renderWithApp(ui: ReactElement, options?: RenderOptions) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+  // gcTime: Infinity schedules no garbage-collection timers, which would otherwise keep Jest alive for minutes.
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false, gcTime: Infinity } } });
   const Wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>
       <IntlProvider locale={TEST_LOCALE} messages={messages} timeZone="Asia/Tashkent">

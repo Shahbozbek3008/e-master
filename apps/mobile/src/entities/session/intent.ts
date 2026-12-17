@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { create } from 'zustand';
 import { useSession } from './store';
 
-export type AuthIntent = 'reveal-phone' | 'reveal-address' | 'create-job' | 'report' | 'sign-in';
+export type AuthIntent = 'reveal-phone' | 'reveal-address' | 'create-job' | 'report' | 'review' | 'sign-in';
 
 type PendingIntent = { intent: AuthIntent; run?: () => void };
 

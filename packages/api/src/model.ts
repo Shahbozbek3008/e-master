@@ -44,6 +44,34 @@ export type Service = { id: string; title: string; price: number; unit: PriceUni
 
 export type Rating = { average: number; count: number };
 
+export type ReviewScore = 1 | 2 | 3 | 4 | 5;
+
+/** A client's review of a master's work. */
+export type Review = {
+  id: string;
+  masterId: string;
+  /** Shown as written by the author; never their phone. */
+  authorName: string;
+  score: ReviewScore;
+  text: string;
+  createdAt: string;
+  /** Set when the author edits the review. */
+  updatedAt: string | null;
+  /** True for the viewer's own review. */
+  mine: boolean;
+};
+
+export type ReviewInput = { score: ReviewScore; text: string };
+
+/** Reviews newest first, with how many reviews gave each score. */
+export type ReviewsPage = Page<Review> & { breakdown: Record<ReviewScore, number> };
+
+/**
+ * Whether the viewer may review a master, and if not, why.
+ * Only clients (role USER) who contacted the master (called or wrote from the app) may review, once per master.
+ */
+export type ReviewAccess = 'ALLOWED' | 'SIGN_IN' | 'CONTACT_FIRST' | 'NOT_CLIENT' | 'OWN_PROFILE';
+
 export type Contact ={ phone: string; telegram: string | null };
 
 export type MasterSummary = {
@@ -96,6 +124,10 @@ export type MasterDetail = MasterSummary &
     verified: boolean;
     /** When the master joined e-usta (ISO). */
     memberSince: string;
+    /** Whether the viewer may review this master. Optional until every backend returns it. */
+    reviewAccess?: ReviewAccess;
+    /** The viewer's own review, if they left one. Optional until every backend returns it. */
+    myReview?: Review | null;
   };
 
 export type JobSummary = {

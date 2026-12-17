@@ -9,6 +9,7 @@ import { useErrorMessage } from '@/shared/api';
 import { icon, touchSlop, useColors } from '@/shared/theme';
 import { Tap, toast } from '@/shared/ui';
 import { useCall } from './use-call';
+import { useMarkContacted } from './use-mark-contacted';
 
 const SIZE = 40;
 
@@ -19,6 +20,7 @@ export function CallMasterButton({ masterId, name }: { masterId: string; name: s
   const requireAuth = useRequireAuth();
   const errorMessage = useErrorMessage();
   const call = useCall();
+  const markContacted = useMarkContacted();
   const [busy, setBusy] = useState(false);
 
   const reveal = async () => {
@@ -26,7 +28,10 @@ export function CallMasterButton({ masterId, name }: { masterId: string; name: s
     try {
       const viewer = useSession.getState().user?.id ?? null;
       const master = await queryClient.fetchQuery(masterQuery(masterId, viewer));
-      if (master?.contact) call(master.contact.phone);
+      if (master?.contact) {
+        markContacted(masterId);
+        call(master.contact.phone);
+      }
       else toast(t('app.contact.unavailable'));
     } catch (error) {
       toast(errorMessage(error));

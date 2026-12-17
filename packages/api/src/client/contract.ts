@@ -24,6 +24,9 @@ import type {
   MyJob,
   MyMasterProfile,
   ReportInput,
+  Review,
+  ReviewInput,
+  ReviewsPage,
   Role,
   SessionUser,
 } from '../model';
@@ -49,6 +52,12 @@ export interface PublicApi {
   masters: {
     list(query: MastersQuery): Promise<CatalogPage<MasterSummary>>;
     get(id: string): Promise<MasterDetail | null>;
+    /** Newest first. */
+    reviews(id: string, cursor?: string): Promise<ReviewsPage>;
+    /** Creates the viewer’s review of this master, or replaces it: one review per client per master. */
+    review(id: string, input: ReviewInput): Promise<Review>;
+    /** Records that the viewer called or wrote to the master from the app; this is what unlocks reviewing. */
+    contacted(id: string): Promise<void>;
   };
   jobs: {
     list(query: JobsQuery): Promise<CatalogPage<JobSummary>>;

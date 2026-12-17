@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl';
 import { useDistrictLabel } from '@/entities/district';
 import { icon, makeStyles, media, radius, space, useColors } from '@/shared/theme';
 import { Avatar, Badge, Card, MediaImage, Text } from '@/shared/ui';
+import { MasterAvailability } from './master-availability';
 import { MasterRating } from './master-rating';
 
 const THUMB = 68;
@@ -85,7 +86,7 @@ export const MasterCard = memo(function MasterCard({ master, onPress, action }: 
         {action}
       </View>
       <View style={styles.badges}>
-        {master.busy ? <Badge label={t('masters.busy')} tone="muted" /> : <Badge label={t('masters.available')} tone="ok" dot />}
+        <MasterAvailability busy={master.busy} />
         <Badge label={t('common.experience', { years: master.experience })} tone="muted" />
       </View>
       <View style={styles.prices}>
